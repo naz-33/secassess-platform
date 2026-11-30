@@ -57,53 +57,59 @@ export function LoginPage() {
   };
 
   return (
-    <div className="flex min-h-screen flex-col justify-center bg-slate-950 px-6 py-12 lg:px-8 text-slate-100">
-      <div className="sm:mx-auto sm:w-full sm:max-w-md">
-        <div className="flex justify-center">
-          <img
-            src="/prism-logo.png"
-            alt="PRISM"
-            className="h-24 w-24 object-contain"
-          />
-        </div>
-        <h2 className="mt-4 text-center text-2xl font-bold tracking-tight text-slate-100">
+    <main className="flex min-h-screen flex-col bg-[#090D16] px-6 text-slate-100 sm:px-10 lg:px-[9.1vw]">
+      <header className="mx-auto flex w-full max-w-[680px] flex-col items-center pt-3 text-center sm:pt-4">
+        <img
+          src="/prism-logo.png"
+          alt=""
+          aria-hidden="true"
+          className="h-24 w-24 object-contain sm:h-28 sm:w-28"
+        />
+        <h1 className="mt-1 text-[30px] font-extrabold leading-none tracking-[0.18em] text-white sm:text-[34px]">
           PRISM
-        </h2>
-        <p className="mt-1 text-center text-xs text-slate-400">
+        </h1>
+        <p className="mt-2 max-w-[600px] text-[13px] leading-snug text-slate-400 sm:text-sm">
           An AI-Assisted Platform for Reconnaissance, Inspection, Security Assessment, and Vulnerability Mitigation Planning
-
         </p>
+      </header>
 
-        {/* Mandatory Policy Warning */}
-        <div className="mt-4 rounded-md border border-amber-900/60 bg-amber-950/30 p-2.5 text-center text-xs text-amber-300">
-          Authorized testing only
-        </div>
-      </div>
+      <section className="flex flex-1 justify-center">
+        <div className="w-full max-w-[560px] py-5">
+          <div className="rounded-md border border-white/[0.09] bg-[#0D121F] p-5 sm:p-7">
+          <div className="mb-6 text-center">
+            <p className="mb-2 text-xs font-semibold tracking-[0.14em] text-sky-400">
+              AUTHORIZED WORKSPACE
+            </p>
+            <h2 className="text-[30px] font-semibold leading-tight tracking-tight text-white">
+              Sign in
+            </h2>
+            <p className="mt-1.5 text-sm text-slate-400">
+              Continue to the PRISM assessment platform.
+            </p>
+          </div>
 
-      <div className="mt-6 sm:mx-auto sm:w-full sm:max-w-md">
-        <div className="rounded-xl border border-slate-800 bg-slate-900/90 p-8 shadow-2xl backdrop-blur">
           {sessionExpired && (
-            <div className="mb-4 rounded-md border border-amber-800/80 bg-amber-950/40 p-3 text-xs text-amber-200 flex items-center space-x-2">
+            <div className="mb-4 flex items-center space-x-2 rounded-md border border-amber-800/80 bg-amber-950/40 p-3 text-xs text-amber-200">
               <Clock className="h-4 w-4 shrink-0 text-amber-400" />
               <span>Your session has expired. Please log in again to continue.</span>
             </div>
           )}
 
           {lockedInfo && (
-            <div className="mb-4 rounded-md border border-rose-800 bg-rose-950/50 p-3 text-xs text-rose-200 flex items-start space-x-2">
-              <Lock className="h-4 w-4 shrink-0 text-rose-400 mt-0.5" />
+            <div className="mb-4 flex items-start space-x-2 rounded-md border border-rose-800 bg-rose-950/50 p-3 text-xs text-rose-200">
+              <Lock className="mt-0.5 h-4 w-4 shrink-0 text-rose-400" />
               <span>{lockedInfo}</span>
             </div>
           )}
 
           {errorMessage && (
-            <div className="mb-4 rounded-md border border-rose-800 bg-rose-950/50 p-3 text-xs text-rose-200 flex items-center space-x-2">
+            <div className="mb-4 flex items-center space-x-2 rounded-md border border-rose-800 bg-rose-950/50 p-3 text-xs text-rose-200">
               <AlertCircle className="h-4 w-4 shrink-0 text-rose-400" />
               <span>{errorMessage}</span>
             </div>
           )}
 
-          <form onSubmit={handleSubmit} className="space-y-5">
+          <form onSubmit={handleSubmit} className="space-y-4">
             <Input
               label="Email Address"
               type="email"
@@ -112,6 +118,7 @@ export function LoginPage() {
               placeholder="assessor@example.com"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
+              className="!h-11 !rounded-md !border-slate-700/80 !bg-[#0D1526] !px-4 !shadow-none focus:!border-sky-500 focus:!ring-1 focus:!ring-sky-500"
             />
 
             <Input
@@ -122,21 +129,25 @@ export function LoginPage() {
               placeholder="••••••••••••"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
+              className="!h-11 !rounded-md !border-slate-700/80 !bg-[#0D1526] !px-4 !shadow-none focus:!border-sky-500 focus:!ring-1 focus:!ring-sky-500"
             />
 
             <Button
               type="submit"
-              className="w-full mt-2"
+              className="mt-1 !h-11 w-full !rounded-md !border-[#0EA5E9] !bg-[#0EA5E9] text-sm font-semibold hover:!bg-sky-500"
               isLoading={isSubmitting}
               disabled={isSubmitting}
             >
-              Sign In to Platform
+              Sign In
             </Button>
           </form>
-
-          
+          </div>
         </div>
-      </div>
-    </div>
+      </section>
+
+      <footer className="border-t border-white/[0.06] py-3 text-center text-[11px] text-slate-600">
+        Authorized testing only · Use approved targets
+      </footer>
+    </main>
   );
 }
