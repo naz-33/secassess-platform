@@ -161,7 +161,7 @@ export function DashboardPage() {
             description="Create your first assessment to begin security testing and vulnerability metrics collection."
           />
         ) : (
-          <div className="rounded-lg border border-slate-800 bg-slate-900/60 overflow-hidden">
+          <div className="rounded border border-slate-800 bg-slate-900/60 overflow-hidden">
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs">
                 <thead className="bg-slate-950/70 border-b border-slate-800 text-slate-400">
