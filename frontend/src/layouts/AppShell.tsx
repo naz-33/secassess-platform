@@ -55,9 +55,11 @@ export function AppShell() {
           {/* Logo / Header */}
           <div className="flex items-center h-16 shrink-0 px-5 border-b border-slate-800">
             <div className="flex items-center space-x-2.5">
-              <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-cyan-600/20 border border-cyan-500/40 text-cyan-400">
-                <Shield className="h-5 w-5" />
-              </div>
+              <img
+                src="/prism-logo.png"
+                alt="PRISM"
+                className="h-10 w-10 object-contain"
+              />
               <span className="font-bold text-base tracking-tight text-white">PRISM</span>
             </div>
           </div>

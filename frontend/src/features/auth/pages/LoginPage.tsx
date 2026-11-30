@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
-import { ShieldCheck, Lock, AlertCircle, Clock } from "lucide-react";
+import { Lock, AlertCircle, Clock } from "lucide-react";
 import { useAuth } from "../../../auth";
 import { Button } from "../../../components/Button";
 import { Input } from "../../../components/Input";
@@ -60,9 +60,11 @@ export function LoginPage() {
     <div className="flex min-h-screen flex-col justify-center bg-slate-950 px-6 py-12 lg:px-8 text-slate-100">
       <div className="sm:mx-auto sm:w-full sm:max-w-md">
         <div className="flex justify-center">
-          <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-cyan-600/20 border border-cyan-500/40 text-cyan-400">
-            <ShieldCheck className="h-7 w-7" />
-          </div>
+          <img
+            src="/prism-logo.png"
+            alt="PRISM"
+            className="h-24 w-24 object-contain"
+          />
         </div>
         <h2 className="mt-4 text-center text-2xl font-bold tracking-tight text-slate-100">
           PRISM
