@@ -151,7 +151,7 @@ describe("Scans Feature", () => {
       </div>
     );
 
-    const launchBtn = await screen.findByRole("button", { name: /Launch NMAP Scan/i });
+    const launchBtn = await screen.findByRole("button", { name: /Launch Full Assessment/i });
     await userEvent.click(launchBtn);
 
     await waitFor(() => {
@@ -171,7 +171,7 @@ describe("Scans Feature", () => {
     await userEvent.clear(targetInput);
     await userEvent.type(targetInput, "evil.com");
 
-    const launchBtn = screen.getByRole("button", { name: /Launch NMAP Scan/i });
+    const launchBtn = screen.getByRole("button", { name: /Launch Full Assessment/i });
     await userEvent.click(launchBtn);
 
     await waitFor(() => {

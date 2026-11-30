@@ -20,7 +20,7 @@ export function ScansList({ assessmentId }: ScansListProps) {
     return (
       <EmptyState
         title="No scans executed yet"
-        description="Launch an Nmap reconnaissance scan, DNS query, or Web assessment above to gather data."
+        description="Launch the full assessment pipeline above to gather reconnaissance and web inspection data."
       />
     );
   }
