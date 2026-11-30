@@ -58,7 +58,7 @@ export function AppShell() {
               <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-cyan-600/20 border border-cyan-500/40 text-cyan-400">
                 <Shield className="h-5 w-5" />
               </div>
-              <span className="font-bold text-base tracking-tight text-white">SecAssess</span>
+              <span className="font-bold text-base tracking-tight text-white">PRISM</span>
             </div>
           </div>
 

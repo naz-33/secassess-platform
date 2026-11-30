@@ -65,15 +65,16 @@ export function LoginPage() {
           </div>
         </div>
         <h2 className="mt-4 text-center text-2xl font-bold tracking-tight text-slate-100">
-          SecAssess Platform
+          PRISM
         </h2>
         <p className="mt-1 text-center text-xs text-slate-400">
-          AI-Assisted Security Assessment and Vulnerability Analysis
+          An AI-Assisted Platform for Reconnaissance, Inspection, Security Assessment, and Vulnerability Mitigation Planning
+
         </p>
 
         {/* Mandatory Policy Warning */}
         <div className="mt-4 rounded-md border border-amber-900/60 bg-amber-950/30 p-2.5 text-center text-xs text-amber-300">
-          Authorized testing only: synthetic data on approved targets.
+          Authorized testing only
         </div>
       </div>
 
@@ -131,9 +132,7 @@ export function LoginPage() {
             </Button>
           </form>
 
-          <div className="mt-6 border-t border-slate-800 pt-4 text-center text-xs text-slate-500">
-            Role-Based Access: Admin, Assessor, Viewer.
-          </div>
+          
         </div>
       </div>
     </div>
