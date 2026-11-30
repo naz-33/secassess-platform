@@ -145,7 +145,7 @@ export function AppShell() {
       </aside>
 
       {/* Main Content Area */}
-      <div className="flex flex-col flex-1 min-w-0 overflow-hidden">
+      <div className="flex min-h-0 flex-1 min-w-0 flex-col overflow-hidden">
         {/* Top Header Notice Bar */}
         <header className="h-14 border-b border-slate-800 bg-slate-900/60 px-4 sm:px-6 flex items-center justify-between shrink-0">
           <div className="flex items-center space-x-3">
@@ -211,7 +211,7 @@ export function AppShell() {
         )}
 
         {/* Main Routed Page Content */}
-        <main className="flex-1 overflow-y-auto p-4 sm:p-6 lg:p-8">
+        <main className="min-h-0 flex-1 overflow-y-auto p-4 sm:p-6 lg:p-8">
           <Outlet />
         </main>
       </div>
