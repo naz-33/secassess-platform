@@ -26,36 +26,36 @@ export function TargetsPage() {
   });
 
   return (
-    <div className="space-y-6">
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b border-slate-800 pb-5">
+    <div className="space-y-5">
+      <div className="flex flex-col gap-4 border-b border-white/10 pb-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-100">Assessment Targets</h1>
-          <p className="text-sm text-slate-400 mt-1">
+          <p className="mb-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-sky-400">01 / Reconnaissance</p>
+          <h1 className="text-xl font-semibold tracking-tight text-slate-100">Assessment Targets</h1>
+          <p className="mt-1 text-xs text-slate-400">
             Approved infrastructure and domain boundaries for automated reconnaissance and security testing.
           </p>
         </div>
         <RequireRole roles={["admin", "assessor"]}>
           <Link to="/targets/new">
-            <Button>
-              <Plus className="h-4 w-4 mr-1.5" />
+            <Button size="sm" className="!rounded-md">
+              <Plus className="mr-1.5 h-3.5 w-3.5" />
               New Target
             </Button>
           </Link>
         </RequireRole>
       </div>
 
-      {/* Guidance box */}
-      <div className="rounded-lg border border-amber-900/40 bg-amber-950/20 p-4 text-xs text-amber-200/90 flex items-start space-x-3">
-        <ShieldCheck className="h-5 w-5 text-amber-400 shrink-0 mt-0.5" />
-        <div>
-          <span className="font-semibold text-amber-300">Authorized Testing Boundary Notice: </span>
+      <div className="flex items-start gap-2.5 rounded-md border border-amber-700/60 bg-amber-950/15 p-3 text-xs leading-relaxed text-amber-100/80 shadow-none">
+        <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-amber-400" />
+        <div className="min-w-0">
+          <span className="font-semibold text-amber-300">Authorized Testing Boundary Notice:</span>{" "}
           Only configure instructor-approved testing targets (e.g. synthetic local environments, designated test ranges).
           Do not target public domain endpoints or unauthorized production servers.
         </div>
       </div>
 
       {/* Filter Toolbar */}
-      <div className="flex items-center space-x-3">
+      <div className="flex items-center gap-3">
         <div className="relative flex-1 max-w-md">
           <Search className="absolute left-3 top-2.5 h-4 w-4 text-slate-500" />
           <input
@@ -63,7 +63,7 @@ export function TargetsPage() {
             placeholder="Search targets by name, URL, or description..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="w-full rounded-md border border-slate-700 bg-slate-900 pl-9 pr-4 py-2 text-sm text-slate-100 placeholder-slate-500 focus:border-cyan-500 focus:outline-none focus:ring-1 focus:ring-cyan-500"
+            className="w-full rounded-md border border-white/10 bg-[#11131A] py-2 pl-9 pr-4 text-xs text-slate-100 placeholder-slate-500 focus:border-sky-500/60 focus:outline-none focus:ring-1 focus:ring-sky-500/40"
           />
         </div>
       </div>
@@ -83,21 +83,21 @@ export function TargetsPage() {
       )}
 
       {!isLoading && !error && filteredTargets.length > 0 && (
-        <div className="overflow-hidden rounded-lg border border-slate-800 bg-slate-900/60 shadow">
-          <table className="min-w-full divide-y divide-slate-800 text-left text-sm">
-            <thead className="bg-slate-900 text-xs font-semibold uppercase tracking-wider text-slate-400">
+        <div className="overflow-x-auto">
+          <table className="min-w-full border-collapse text-left text-xs">
+            <thead className="border-b border-white/10 text-[10px] font-semibold uppercase tracking-[0.12em] text-slate-500">
               <tr>
-                <th className="px-6 py-3.5">Target Name</th>
-                <th className="px-6 py-3.5">Base URL</th>
-                <th className="px-6 py-3.5">Scope Rules</th>
-                <th className="px-6 py-3.5">Authorization Note</th>
-                <th className="px-6 py-3.5 text-right">Actions</th>
+                <th className="px-3 py-2.5">Target Name</th>
+                <th className="px-3 py-2.5">Base URL</th>
+                <th className="px-3 py-2.5">Scope Rules</th>
+                <th className="px-3 py-2.5">Authorization Note</th>
+                <th className="px-3 py-2.5 text-right">Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-800 text-slate-300">
+            <tbody className="text-slate-300">
               {filteredTargets.map((target) => (
-                <tr key={target.id} className="hover:bg-slate-850/50 transition-colors">
-                  <td className="px-6 py-4 font-medium text-slate-100">
+                <tr key={target.id} className="border-b border-white/[0.07] transition-colors hover:bg-white/[0.02]">
+                  <td className="px-3 py-3 font-medium text-slate-100">
                     <Link
                       to={`/targets/${target.id}`}
                       className="text-cyan-400 hover:text-cyan-300 hover:underline"
@@ -105,26 +105,26 @@ export function TargetsPage() {
                       {target.name}
                     </Link>
                     {target.description && (
-                      <p className="text-xs text-slate-400 font-normal line-clamp-1 mt-0.5">
+                      <p className="mt-0.5 line-clamp-1 text-[11px] font-normal text-slate-500">
                         {target.description}
                       </p>
                     )}
                   </td>
-                  <td className="px-6 py-4 font-mono text-xs text-slate-300">
+                  <td className="px-3 py-3 font-mono text-[11px] tabular-nums text-slate-300">
                     <span className="break-all">{target.base_url}</span>
                   </td>
-                  <td className="px-6 py-4">
-                    <Badge variant="neutral" size="sm">
+                  <td className="px-3 py-3 font-mono text-[11px] tabular-nums">
+                    <Badge variant="neutral" size="sm" className="!rounded !border-white/10 !bg-white/[0.035] !px-1.5 !py-0.5 !text-[10px] !font-mono !font-normal !text-slate-400">
                       {target.scope_items?.length || 0} items
                     </Badge>
                   </td>
-                  <td className="px-6 py-4 text-xs text-slate-400 max-w-xs truncate">
+                  <td className="max-w-xs truncate px-3 py-3 text-[11px] text-slate-400">
                     {target.authorization_note || "—"}
                   </td>
-                  <td className="px-6 py-4 text-right space-x-2 whitespace-nowrap">
+                  <td className="space-x-1 whitespace-nowrap px-3 py-2 text-right">
                     <Link to={`/targets/${target.id}`}>
-                      <Button size="sm" variant="ghost" title="View details and scope">
-                        <ExternalLink className="h-4 w-4" />
+                      <Button size="sm" variant="ghost" className="!h-7 !w-7 !rounded !p-0" title="View details and scope">
+                        <ExternalLink className="h-3.5 w-3.5" />
                       </Button>
                     </Link>
                     <RequireRole roles={["admin", "assessor"]}>
@@ -132,10 +132,10 @@ export function TargetsPage() {
                         size="sm"
                         variant="ghost"
                         onClick={() => setTargetToDelete(target)}
-                        className="text-rose-400 hover:text-rose-300"
+                        className="!h-7 !w-7 !rounded !p-0 text-rose-400 hover:text-rose-300"
                         title="Delete target"
                       >
-                        <Trash2 className="h-4 w-4" />
+                        <Trash2 className="h-3.5 w-3.5" />
                       </Button>
                     </RequireRole>
                   </td>

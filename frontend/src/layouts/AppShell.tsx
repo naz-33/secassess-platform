@@ -157,7 +157,7 @@ export function AppShell() {
               {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             </button>
             {/* Mandatory authorized testing notice */}
-            <div className="flex items-center space-x-2 text-xs font-medium text-amber-400/90 bg-amber-950/30 px-3 py-1 rounded border border-amber-900/50">
+            <div className="flex items-center gap-2 rounded border border-amber-500/25 bg-amber-500/[0.04] px-2.5 py-1 text-[10px] font-medium text-amber-300">
               <AlertOctagon className="h-3.5 w-3.5 shrink-0" />
               <span>Authorized testing only: synthetic data on approved targets</span>
             </div>
