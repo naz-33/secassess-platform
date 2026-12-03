@@ -16,22 +16,22 @@ export function Badge({
   icon,
 }: BadgeProps) {
   const variantStyles = {
-    success: "bg-emerald-500/10 text-emerald-300 border-emerald-500/25",
-    danger: "bg-rose-500/10 text-rose-300 border-rose-500/25",
-    warning: "bg-amber-500/10 text-amber-300 border-amber-500/25",
-    info: "bg-sky-500/10 text-sky-300 border-sky-500/25",
-    purple: "bg-slate-700/30 text-slate-300 border-white/10",
-    neutral: "bg-white/[0.035] text-slate-400 border-white/10",
+    success: "bg-emerald-500/20 text-emerald-300",
+    danger: "bg-rose-500/20 text-rose-300",
+    warning: "bg-amber-500/20 text-amber-300",
+    info: "bg-cyan-500/20 text-cyan-300",
+    purple: "bg-indigo-500/20 text-indigo-300",
+    neutral: "bg-surface-elevated text-slate-300",
   };
 
   const sizeStyles = {
-    sm: "px-1.5 py-0.5 text-[10px] font-semibold tracking-wide gap-1",
-    md: "px-2 py-0.5 text-[11px] font-semibold tracking-wide gap-1.5",
+    sm: "px-2 py-0.5 text-xs font-semibold tracking-wide gap-1.5",
+    md: "px-2.5 py-1 text-xs font-semibold tracking-wide gap-1.5",
   };
 
   return (
     <span
-      className={`inline-flex items-center rounded border uppercase ${variantStyles[variant]} ${sizeStyles[size]} ${className}`}
+      className={`inline-flex items-center rounded-md uppercase ${variantStyles[variant]} ${sizeStyles[size]} ${className}`}
     >
       {icon && <span className="shrink-0">{icon}</span>}
       <span>{children}</span>

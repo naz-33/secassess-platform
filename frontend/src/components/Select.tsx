@@ -20,7 +20,7 @@ export const Select = React.forwardRef<HTMLSelectElement, SelectProps>(
     return (
       <div className="w-full">
         {label && (
-          <label htmlFor={selectId} className="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">
+          <label htmlFor={selectId} className="block text-sm font-medium text-slate-200 mb-2">
             {label}
             {props.required && <span className="text-rose-400 ml-1">*</span>}
           </label>
@@ -30,13 +30,13 @@ export const Select = React.forwardRef<HTMLSelectElement, SelectProps>(
           id={selectId}
           aria-invalid={!!error}
           aria-describedby={error ? `${selectId}-error` : hint ? `${selectId}-hint` : undefined}
-          className={`block w-full rounded-md border bg-slate-900 px-3 py-2 text-sm text-slate-100 shadow-sm transition-colors focus:outline-none focus:ring-2 focus:ring-cyan-500 disabled:opacity-50 disabled:bg-slate-800 ${
-            error ? "border-rose-500 focus:border-rose-500 focus:ring-rose-500" : "border-slate-700 hover:border-slate-600"
+          className={`block w-full rounded-lg bg-surface-inset px-3.5 py-2.5 text-sm text-slate-100 transition-colors focus:outline-none focus:ring-2 focus:ring-cyan-400/70 disabled:opacity-50 ${
+            error ? "ring-2 ring-rose-500/80 focus:ring-rose-500" : "hover:bg-surface-elevated/60"
           } ${className}`}
           {...props}
         >
           {options.map((opt) => (
-            <option key={opt.value} value={opt.value} className="bg-slate-900 text-slate-100">
+            <option key={opt.value} value={opt.value} className="bg-surface text-slate-100">
               {opt.label}
             </option>
           ))}

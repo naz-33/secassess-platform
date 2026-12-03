@@ -64,152 +64,210 @@ export function AssessmentDetailPage() {
     (s) => s.status === "pending" || s.status === "running"
   ).length;
 
+  const totalScans = scans?.length || 0;
+  const totalAssets = assets?.length || 0;
+  const totalFindings = findingsSummary?.total ?? 0;
+  const unverifiedCount = findingsSummary?.unverified_count ?? 0;
+
   return (
-    <div className="space-y-6">
+    <div className="space-y-8 max-w-7xl mx-auto">
       {/* Header */}
-      <div>
+      <div className="space-y-5">
         <button
           onClick={() => navigate("/assessments")}
-          className="inline-flex items-center text-xs font-semibold uppercase tracking-wider text-slate-400 hover:text-slate-200 mb-3"
+          className="inline-flex items-center text-xs font-semibold uppercase tracking-wider text-slate-400 hover:text-cyan-300 transition-colors"
         >
           <ArrowLeft className="h-4 w-4 mr-1.5" />
           Back to Assessments
         </button>
 
-        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b border-slate-800 pb-5">
+        <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-4">
           <div>
-            <div className="flex items-center space-x-3">
-              <h1 className="text-2xl font-bold tracking-tight text-slate-100">{assessment.name}</h1>
+            <div className="flex flex-wrap items-center gap-3">
+              <h1 className="text-3xl font-extrabold tracking-tight text-white">
+                {assessment.name}
+              </h1>
               <Badge variant={assessment.status === "completed" ? "success" : "info"}>
                 {assessment.status.toUpperCase()}
               </Badge>
               {activeScanCount > 0 && (
-                <Badge variant="warning" icon={<Activity className="h-3 w-3 animate-spin" />}>
+                <Badge variant="warning" icon={<Activity className="h-3.5 w-3.5 animate-spin" />}>
                   {activeScanCount} scan{activeScanCount > 1 ? "s" : ""} active
                 </Badge>
               )}
             </div>
             {target && (
-              <p className="text-xs text-slate-400 mt-1 flex items-center space-x-1.5">
-                <span>Target:</span>
+              <p className="text-sm text-slate-300 mt-2 flex flex-wrap items-center gap-2">
+                <span className="text-slate-400">Target:</span>
                 <Link
                   to={`/targets/${target.id}`}
-                  className="font-medium text-cyan-400 hover:text-cyan-300 hover:underline"
+                  className="font-semibold text-cyan-400 hover:text-cyan-300 hover:underline"
                 >
                   {target.name}
                 </Link>
-                <span className="font-mono text-slate-500">({target.base_url})</span>
+                <span className="font-mono text-xs bg-surface px-2.5 py-0.5 rounded-md text-slate-300">
+                  {target.base_url}
+                </span>
               </p>
             )}
+          </div>
+
+          {/* Interactive Analyst Workflow Stepper */}
+          <div className="flex flex-wrap items-center gap-1.5 bg-surface p-1.5 rounded-xl">
+            <button
+              type="button"
+              onClick={() => handleTabChange("scans")}
+              className="px-3 py-1.5 rounded-lg text-xs font-medium bg-surface-elevated text-slate-200 hover:bg-surface-hover transition-colors"
+            >
+              1. Scan <span className="font-mono text-cyan-400 ml-1 tabular-nums">{totalScans}</span>
+            </button>
+            <span className="text-slate-600 text-xs">→</span>
+            <button
+              type="button"
+              onClick={() => handleTabChange("assets")}
+              className="px-3 py-1.5 rounded-lg text-xs font-medium bg-surface-elevated text-slate-200 hover:bg-surface-hover transition-colors"
+            >
+              2. Map <span className="font-mono text-cyan-400 ml-1 tabular-nums">{totalAssets}</span>
+            </button>
+            <span className="text-slate-600 text-xs">→</span>
+            <button
+              type="button"
+              onClick={() => handleTabChange("findings")}
+              className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors ${
+                unverifiedCount > 0
+                  ? "bg-amber-500/20 text-amber-200 hover:bg-amber-500/30"
+                  : "bg-surface-elevated text-slate-200 hover:bg-surface-hover"
+              }`}
+            >
+              3. Triage{" "}
+              <span className="font-mono ml-1 tabular-nums">
+                {unverifiedCount > 0 ? `${unverifiedCount} pending` : totalFindings}
+              </span>
+            </button>
+            <span className="text-slate-600 text-xs">→</span>
+            <button
+              type="button"
+              onClick={() => handleTabChange("reports")}
+              className="px-3 py-1.5 rounded-lg text-xs font-medium bg-surface-elevated text-slate-200 hover:bg-surface-hover transition-colors"
+            >
+              4. Report
+            </button>
           </div>
         </div>
       </div>
 
-      {/* Tabs */}
-      <div className="border-b border-slate-800">
-        <nav className="flex space-x-6 text-sm font-medium">
-          <button
-            onClick={() => handleTabChange("overview")}
-            className={`flex items-center space-x-2 border-b-2 py-3 px-1 transition-colors ${
-              activeTab === "overview"
-                ? "border-cyan-500 text-cyan-400"
-                : "border-transparent text-slate-400 hover:border-slate-700 hover:text-slate-200"
-            }`}
-          >
-            <Layers className="h-4 w-4" />
-            <span>Overview</span>
-          </button>
+      {/* Segmented Navigation Tabs (Borderless) */}
+      <nav
+        aria-label="Assessment sections"
+        className="flex flex-wrap items-center gap-1.5 bg-surface p-1.5 rounded-xl w-fit"
+      >
+        <button
+          onClick={() => handleTabChange("overview")}
+          className={`flex items-center space-x-2 rounded-lg py-2 px-4 text-sm font-medium transition-colors ${
+            activeTab === "overview"
+              ? "bg-cyan-500 text-slate-950 font-semibold"
+              : "text-slate-300 hover:bg-surface-elevated hover:text-white"
+          }`}
+        >
+          <Layers className="h-4 w-4" />
+          <span>Overview</span>
+        </button>
 
-          <button
-            onClick={() => handleTabChange("scans")}
-            className={`flex items-center space-x-2 border-b-2 py-3 px-1 transition-colors ${
-              activeTab === "scans"
-                ? "border-cyan-500 text-cyan-400"
-                : "border-transparent text-slate-400 hover:border-slate-700 hover:text-slate-200"
-            }`}
-          >
-            <Radar className="h-4 w-4" />
-            <span>Scans ({scans?.length || 0})</span>
-            {activeScanCount > 0 && (
-              <span className="h-2 w-2 rounded-full bg-amber-400 animate-ping" />
-            )}
-          </button>
+        <button
+          onClick={() => handleTabChange("scans")}
+          className={`flex items-center space-x-2 rounded-lg py-2 px-4 text-sm font-medium transition-colors ${
+            activeTab === "scans"
+              ? "bg-cyan-500 text-slate-950 font-semibold"
+              : "text-slate-300 hover:bg-surface-elevated hover:text-white"
+          }`}
+        >
+          <Radar className="h-4 w-4" />
+          <span>Scans ({totalScans})</span>
+          {activeScanCount > 0 && (
+            <span className="h-2 w-2 rounded-full bg-amber-400 animate-ping" />
+          )}
+        </button>
 
-          <button
-            onClick={() => handleTabChange("assets")}
-            className={`flex items-center space-x-2 border-b-2 py-3 px-1 transition-colors ${
-              activeTab === "assets"
-                ? "border-cyan-500 text-cyan-400"
-                : "border-transparent text-slate-400 hover:border-slate-700 hover:text-slate-200"
-            }`}
-          >
-            <Server className="h-4 w-4" />
-            <span>Assets ({assets?.length || 0})</span>
-          </button>
+        <button
+          onClick={() => handleTabChange("assets")}
+          className={`flex items-center space-x-2 rounded-lg py-2 px-4 text-sm font-medium transition-colors ${
+            activeTab === "assets"
+              ? "bg-cyan-500 text-slate-950 font-semibold"
+              : "text-slate-300 hover:bg-surface-elevated hover:text-white"
+          }`}
+        >
+          <Server className="h-4 w-4" />
+          <span>Assets ({totalAssets})</span>
+        </button>
 
-          <button
-            onClick={() => handleTabChange("findings")}
-            className={`flex items-center space-x-2 border-b-2 py-3 px-1 transition-colors ${
-              activeTab === "findings"
-                ? "border-cyan-500 text-cyan-400"
-                : "border-transparent text-slate-400 hover:border-slate-700 hover:text-slate-200"
-            }`}
-          >
-            <Terminal className="h-4 w-4" />
-            <span>Findings ({findingsSummary?.total ?? 0})</span>
-            {findingsSummary?.unverified_count ? (
-              <span className="text-[10px] bg-amber-950 text-amber-300 border border-amber-800 px-1.5 py-0.2 rounded">
-                {findingsSummary.unverified_count} unverified
-              </span>
-            ) : null}
-          </button>
+        <button
+          onClick={() => handleTabChange("findings")}
+          className={`flex items-center space-x-2 rounded-lg py-2 px-4 text-sm font-medium transition-colors ${
+            activeTab === "findings"
+              ? "bg-cyan-500 text-slate-950 font-semibold"
+              : "text-slate-300 hover:bg-surface-elevated hover:text-white"
+          }`}
+        >
+          <Terminal className="h-4 w-4" />
+          <span>Findings ({totalFindings})</span>
+          {unverifiedCount > 0 && (
+            <span
+              className={`text-xs font-semibold px-2 py-0.5 rounded-md tabular-nums ${
+                activeTab === "findings"
+                  ? "bg-slate-950/20 text-slate-950"
+                  : "bg-amber-500/20 text-amber-300"
+              }`}
+            >
+              {unverifiedCount} unverified
+            </span>
+          )}
+        </button>
 
-          <button
-            onClick={() => handleTabChange("reports")}
-            className={`flex items-center space-x-2 border-b-2 py-3 px-1 transition-colors ${
-              activeTab === "reports"
-                ? "border-cyan-500 text-cyan-400"
-                : "border-transparent text-slate-400 hover:border-slate-700 hover:text-slate-200"
-            }`}
-          >
-            <FileText className="h-4 w-4" />
-            <span>Reports</span>
-          </button>
-        </nav>
-      </div>
+        <button
+          onClick={() => handleTabChange("reports")}
+          className={`flex items-center space-x-2 rounded-lg py-2 px-4 text-sm font-medium transition-colors ${
+            activeTab === "reports"
+              ? "bg-cyan-500 text-slate-950 font-semibold"
+              : "text-slate-300 hover:bg-surface-elevated hover:text-white"
+          }`}
+        >
+          <FileText className="h-4 w-4" />
+          <span>Reports</span>
+        </button>
+      </nav>
 
       {/* Tab Content */}
       {activeTab === "overview" && (
-        <div className="space-y-6">
-          {/* Quick Scan Launcher Card */}
-          <RequireRole roles={["admin", "assessor"]}>
-            <div className="rounded-lg border border-slate-800 bg-slate-900/60 p-6">
-              <h2 className="text-base font-bold text-slate-100 mb-4 flex items-center space-x-2">
-                <Radar className="h-5 w-5 text-cyan-400" />
-                <span>Launch Assessment Scans</span>
-              </h2>
-              <ScanLauncher assessmentId={assessment.id} defaultTarget={target?.base_url} />
-            </div>
-          </RequireRole>
-
-          {/* Consolidated Assessment Dashboard */}
+        <div className="space-y-8">
+          {/* Consolidated Assessment Dashboard First */}
           <AssessmentDashboardView
             assessmentId={assessment.id}
             onNavigateTab={handleTabChange}
           />
+
+          {/* Quick Scan Launcher Section */}
+          <RequireRole roles={["admin", "assessor"]}>
+            <section className="space-y-4">
+              <div className="flex items-center space-x-2.5">
+                <Radar className="h-5 w-5 text-cyan-400" />
+                <h2 className="text-lg font-bold text-white">Launch Assessment Scans</h2>
+              </div>
+              <ScanLauncher assessmentId={assessment.id} defaultTarget={target?.base_url} />
+            </section>
+          </RequireRole>
         </div>
       )}
 
       {activeTab === "scans" && (
-        <div className="space-y-6">
+        <div className="space-y-8">
           <RequireRole roles={["admin", "assessor"]}>
-            <div className="rounded-lg border border-slate-800 bg-slate-900/60 p-6">
-              <h2 className="text-base font-bold text-slate-100 mb-4 flex items-center space-x-2">
+            <section className="space-y-4">
+              <div className="flex items-center space-x-2.5">
                 <Radar className="h-5 w-5 text-cyan-400" />
-                <span>Trigger New Scan</span>
-              </h2>
+                <h2 className="text-lg font-bold text-white">Trigger New Scan</h2>
+              </div>
               <ScanLauncher assessmentId={assessment.id} defaultTarget={target?.base_url} />
-            </div>
+            </section>
           </RequireRole>
           <ScansList assessmentId={assessment.id} />
         </div>

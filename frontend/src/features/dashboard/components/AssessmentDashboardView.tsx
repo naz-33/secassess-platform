@@ -56,67 +56,77 @@ export function AssessmentDashboardView({ assessmentId, onNavigateTab }: Assessm
       {unverifiedCount > 0 && (
         <div
           role="alert"
-          className="rounded-lg border border-amber-800/80 bg-amber-950/40 p-4 text-amber-200 flex items-start space-x-3"
+          className="rounded-xl border-l-4 border-amber-400 bg-amber-500/10 p-4 text-amber-100 flex items-center justify-between gap-4"
         >
-          <AlertTriangle className="h-5 w-5 text-amber-400 shrink-0 mt-0.5" />
-          <div className="text-xs sm:text-sm">
-            <span className="font-semibold text-amber-300">
-              {unverifiedCount} {unverifiedCount === 1 ? "finding has" : "findings have"} not been verified.
-            </span>{" "}
-            They are not confirmed vulnerabilities. Verification by an authorized assessor is required before inclusion in official reports.
+          <div className="flex items-start space-x-3">
+            <AlertTriangle className="h-5 w-5 text-amber-400 shrink-0 mt-0.5" />
+            <div className="text-sm">
+              <span className="font-semibold text-amber-300">
+                {unverifiedCount} {unverifiedCount === 1 ? "finding has" : "findings have"} not been verified.
+              </span>{" "}
+              They are not confirmed vulnerabilities. Verification by an authorized assessor is required before inclusion in official reports.
+            </div>
           </div>
+          {onNavigateTab && (
+            <button
+              onClick={() => onNavigateTab("findings")}
+              className="shrink-0 rounded-lg bg-amber-400 px-3.5 py-1.5 text-xs font-bold text-slate-950 hover:bg-amber-300 transition-colors"
+            >
+              Review Now →
+            </button>
+          )}
         </div>
       )}
 
-      {/* Top Stat Cards */}
+      {/* Top Stat Cards (Tonal Blocks, Zero Borders) */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
         {/* Total Findings */}
-        <div className="rounded-lg border border-slate-800 bg-slate-900/60 p-4">
-          <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+        <div className="rounded-xl bg-surface p-5">
+          <span className="text-xs font-semibold uppercase tracking-wider text-slate-400">
             Total Findings
           </span>
-          <p className="text-2xl font-bold text-slate-100 mt-1">{totalFindings}</p>
-          <span className="text-[11px] text-slate-500">Candidate + Confirmed</span>
+          <p className="text-3xl font-extrabold text-white mt-2 tabular-nums">{totalFindings}</p>
+          <span className="text-xs text-slate-400 mt-1 block">Candidate + Confirmed</span>
         </div>
 
         {/* Confirmed */}
-        <div className="rounded-lg border border-slate-800 bg-slate-900/60 p-4">
+        <div className="rounded-xl bg-surface p-5">
           <div className="flex items-center justify-between">
-            <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+            <span className="text-xs font-semibold uppercase tracking-wider text-slate-400">
               Confirmed
             </span>
             <CheckCircle2 className="h-4 w-4 text-emerald-400" />
           </div>
-          <p className="text-2xl font-bold text-emerald-400 mt-1">{confirmedCount}</p>
-          <span className="text-[11px] text-slate-500">Official vulnerabilities</span>
+          <p className="text-3xl font-extrabold text-emerald-400 mt-2 tabular-nums">{confirmedCount}</p>
+          <span className="text-xs text-slate-400 mt-1 block">Official vulnerabilities</span>
         </div>
 
         {/* Unverified */}
-        <div className="rounded-lg border border-slate-800 bg-slate-900/60 p-4">
+        <div className="rounded-xl bg-surface p-5">
           <div className="flex items-center justify-between">
-            <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+            <span className="text-xs font-semibold uppercase tracking-wider text-slate-400">
               Unverified
             </span>
             <Clock className="h-4 w-4 text-amber-400" />
           </div>
-          <p className="text-2xl font-bold text-amber-400 mt-1">{unverifiedCount}</p>
-          <span className="text-[11px] text-slate-500">Pending review</span>
+          <p className="text-3xl font-extrabold text-amber-400 mt-2 tabular-nums">{unverifiedCount}</p>
+          <span className="text-xs text-slate-400 mt-1 block">Pending review</span>
         </div>
 
         {/* Verification Progress */}
-        <div className="rounded-lg border border-slate-800 bg-slate-900/60 p-4">
+        <div className="rounded-xl bg-surface p-5">
           <div className="flex items-center justify-between">
-            <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
-              Verification Progress
+            <span className="text-xs font-semibold uppercase tracking-wider text-slate-400">
+              Verification
             </span>
-            <span className="text-xs font-semibold text-cyan-400">{progressPercent}%</span>
+            <span className="text-sm font-bold text-cyan-400 tabular-nums">{progressPercent}%</span>
           </div>
-          <p className="text-sm font-semibold text-slate-200 mt-2">
+          <p className="text-sm font-semibold text-slate-200 mt-3 tabular-nums">
             {confirmedCount} of {totalFindings} verified
           </p>
-          <div className="w-full bg-slate-800 rounded-full h-1.5 mt-2 overflow-hidden">
+          <div className="w-full bg-surface-inset rounded-full h-2 mt-2.5 overflow-hidden">
             <div
-              className="bg-cyan-500 h-1.5 rounded-full transition-all duration-300"
+              className="bg-cyan-400 h-2 rounded-full transition-all duration-300"
               style={{ width: `${progressPercent}%` }}
             />
           </div>
@@ -136,23 +146,25 @@ export function AssessmentDashboardView({ assessmentId, onNavigateTab }: Assessm
       {/* Assets & Scans Summary Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         {/* Discovered Assets by Type */}
-        <div className="rounded-lg border border-slate-800 bg-slate-900/60 p-5 space-y-3">
-          <div className="flex items-center justify-between border-b border-slate-800 pb-3">
-            <div className="flex items-center space-x-2">
+        <div className="rounded-xl bg-surface p-6 space-y-4">
+          <div className="flex items-center justify-between">
+            <div className="flex items-center space-x-2.5">
               <Server className="h-4 w-4 text-cyan-400" />
-              <h3 className="text-sm font-semibold text-slate-100">Discovered Assets</h3>
+              <h3 className="text-base font-bold text-white">Discovered Assets</h3>
             </div>
-            <span className="text-xs font-mono text-slate-400">{assets.total} total</span>
+            <span className="text-xs font-mono bg-surface-elevated px-2.5 py-1 rounded-md text-slate-300 tabular-nums">
+              {assets.total} total
+            </span>
           </div>
 
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-1 text-center">
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
             {["host", "port", "service", "endpoint"].map((type) => (
               <div
                 key={type}
-                className="bg-slate-800/50 p-2.5 rounded border border-slate-700/50"
+                className="bg-surface-elevated p-3 rounded-lg"
               >
-                <div className="text-[11px] uppercase tracking-wider text-slate-400">{type}</div>
-                <div className="text-lg font-bold text-slate-100 mt-0.5">
+                <div className="text-xs uppercase tracking-wider text-slate-400">{type}</div>
+                <div className="text-xl font-bold text-white mt-1 tabular-nums">
                   {assets.by_type?.[type] || 0}
                 </div>
               </div>
@@ -162,49 +174,51 @@ export function AssessmentDashboardView({ assessmentId, onNavigateTab }: Assessm
           {onNavigateTab && (
             <button
               onClick={() => onNavigateTab("assets")}
-              className="text-xs text-cyan-400 hover:text-cyan-300 inline-flex items-center space-x-1 pt-1"
+              className="text-sm font-medium text-cyan-400 hover:text-cyan-300 inline-flex items-center space-x-1.5 pt-1"
             >
               <span>Explore all assessment assets</span>
-              <ArrowRight className="h-3 w-3" />
+              <ArrowRight className="h-4 w-4" />
             </button>
           )}
         </div>
 
         {/* Scan Status & Tools */}
-        <div className="rounded-lg border border-slate-800 bg-slate-900/60 p-5 space-y-3">
-          <div className="flex items-center justify-between border-b border-slate-800 pb-3">
-            <div className="flex items-center space-x-2">
+        <div className="rounded-xl bg-surface p-6 space-y-4">
+          <div className="flex items-center justify-between">
+            <div className="flex items-center space-x-2.5">
               <Radar className="h-4 w-4 text-cyan-400" />
-              <h3 className="text-sm font-semibold text-slate-100">Scan Executions</h3>
+              <h3 className="text-base font-bold text-white">Scan Executions</h3>
             </div>
-            <span className="text-xs font-mono text-slate-400">{scans.total} total</span>
+            <span className="text-xs font-mono bg-surface-elevated px-2.5 py-1 rounded-md text-slate-300 tabular-nums">
+              {scans.total} total
+            </span>
           </div>
 
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-1 text-center">
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
             {["nmap", "dns", "zap", "curl"].map((tool) => (
               <div
                 key={tool}
-                className="bg-slate-800/50 p-2.5 rounded border border-slate-700/50"
+                className="bg-surface-elevated p-3 rounded-lg"
               >
-                <div className="text-[11px] uppercase tracking-wider text-slate-400">{tool}</div>
-                <div className="text-lg font-bold text-slate-100 mt-0.5">
+                <div className="text-xs uppercase tracking-wider text-slate-400">{tool}</div>
+                <div className="text-xl font-bold text-white mt-1 tabular-nums">
                   {scans.by_tool?.[tool] || 0}
                 </div>
               </div>
             ))}
           </div>
 
-          <div className="flex items-center justify-between pt-1 text-xs text-slate-400">
-            <span>
-              Status: {scans.by_status?.completed || 0} completed, {scans.by_status?.failed || 0} failed
+          <div className="flex items-center justify-between pt-1 text-xs text-slate-300">
+            <span className="tabular-nums">
+              {scans.by_status?.completed || 0} completed · {scans.by_status?.failed || 0} failed
             </span>
             {onNavigateTab && (
               <button
                 onClick={() => onNavigateTab("scans")}
-                className="text-cyan-400 hover:text-cyan-300 inline-flex items-center space-x-1"
+                className="text-sm font-medium text-cyan-400 hover:text-cyan-300 inline-flex items-center space-x-1.5"
               >
                 <span>View scan logs</span>
-                <ArrowRight className="h-3 w-3" />
+                <ArrowRight className="h-4 w-4" />
               </button>
             )}
           </div>

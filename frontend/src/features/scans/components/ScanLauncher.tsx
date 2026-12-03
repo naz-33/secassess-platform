@@ -9,6 +9,8 @@ import {
   Loader2,
   CheckCircle2,
   XCircle,
+  SlidersHorizontal,
+  ChevronDown,
 } from "lucide-react";
 import { fetchScanDetail } from "../../assessments/api";
 import { useTriggerReconScan, useTriggerWebAssessment, useAssessmentScans } from "../../assessments/hooks";
@@ -98,7 +100,26 @@ export function ScanLauncher({
   const [timing, setTiming] = useState("-T3");
   const [serviceVersion, setServiceVersion] = useState(true);
   const [dnsRecordTypes, setDnsRecordTypes] = useState<string[]>(["A", "AAAA", "MX", "NS"]);
+  const [reconPreset, setReconPreset] = useState<"quick" | "standard" | "deep">("standard");
+  const [showAdvancedRecon, setShowAdvancedRecon] = useState(false);
   const [reconSequence, setReconSequence] = useState<ReconSequenceState>(INITIAL_RECON_SEQUENCE);
+
+  const applyReconPreset = (preset: "quick" | "standard" | "deep") => {
+    setReconPreset(preset);
+    if (preset === "quick") {
+      setTopPorts(100);
+      setTiming("-T4");
+      setServiceVersion(false);
+    } else if (preset === "standard") {
+      setTopPorts(100);
+      setTiming("-T3");
+      setServiceVersion(true);
+    } else {
+      setTopPorts(1000);
+      setTiming("-T3");
+      setServiceVersion(true);
+    }
+  };
 
   // Web application assessment card state
   const [selectedCategories, setSelectedCategories] = useState<string[]>(
@@ -352,11 +373,11 @@ export function ScanLauncher({
   const hasEnoughCategories = selectedCategories.length >= 3;
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-6">
       {isAnyScanRunning && !reconSequence.isRunning && (
         <div
           role="status"
-          className="rounded border border-amber-500/20 bg-amber-950/20 p-4 text-xs text-amber-200 flex items-center space-x-3"
+          className="rounded-xl border-l-4 border-amber-400 bg-amber-500/10 p-4 text-sm text-amber-100 flex items-center space-x-3"
         >
           <AlertTriangle className="h-5 w-5 text-amber-400 shrink-0" />
           <div>
@@ -366,37 +387,66 @@ export function ScanLauncher({
         </div>
       )}
 
-      {/* 1. RECONNAISSANCE CARD */}
+      {/* 1. RECONNAISSANCE CARD (Borderless Tonal Surface) */}
       <form
         onSubmit={handleReconSubmit}
-        className="rounded border border-white/[0.08] bg-[#11131A] p-5 space-y-4"
+        className="rounded-2xl bg-surface p-6 space-y-5"
       >
-        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 border-b border-white/[0.08] pb-3">
-          <div className="flex items-center space-x-2">
-            <Radar className="h-4 w-4 text-sky-400 shrink-0" />
-            <h3 className="text-xs font-bold uppercase tracking-[0.12em] text-slate-200">
-              1. Reconnaissance
-            </h3>
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div className="flex items-center space-x-3">
+            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-cyan-500/15 text-cyan-400">
+              <Radar className="h-4 w-4" />
+            </span>
+            <div>
+              <h3 className="text-base font-bold text-white">
+                1. Reconnaissance
+              </h3>
+              <p className="text-xs text-slate-400">
+                Selected tools execute sequentially on this assessment
+              </p>
+            </div>
           </div>
-          <span className="text-[11px] text-slate-400">
-            Selected tools execute sequentially on this assessment
-          </span>
+
+          {/* Quick Presets */}
+          <div className="flex items-center gap-1.5 bg-surface-inset p-1 rounded-lg self-start sm:self-auto">
+            {(
+              [
+                { id: "quick", label: "Quick" },
+                { id: "standard", label: "Standard" },
+                { id: "deep", label: "Deep" },
+              ] as const
+            ).map((p) => (
+              <button
+                key={p.id}
+                type="button"
+                disabled={isReconRunning}
+                onClick={() => applyReconPreset(p.id)}
+                className={`px-3 py-1 rounded-md text-xs font-semibold transition-colors ${
+                  reconPreset === p.id
+                    ? "bg-cyan-500 text-slate-950"
+                    : "text-slate-300 hover:text-white hover:bg-surface-elevated"
+                }`}
+              >
+                {p.label}
+              </button>
+            ))}
+          </div>
         </div>
 
         {/* Tool Selection Checkboxes + Target Input */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 items-start">
-          <div className="rounded border border-white/[0.08] bg-[#090A0F]/60 p-3.5 space-y-2.5">
-            <span className="block text-xs font-semibold uppercase tracking-wider text-slate-300">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-5 items-start">
+          <div className="rounded-xl bg-surface-inset p-4 space-y-3">
+            <span className="block text-xs font-semibold uppercase tracking-wider text-slate-400">
               Reconnaissance Scanners
             </span>
-            <div className="space-y-2 text-xs text-slate-200">
+            <div className="space-y-2.5 text-sm text-slate-100">
               <label className="flex items-center cursor-pointer">
                 <input
                   type="checkbox"
                   checked={runNmap}
                   onChange={(event) => setRunNmap(event.target.checked)}
                   disabled={isReconRunning}
-                  className="mr-2.5 rounded text-sky-600 focus:ring-sky-500"
+                  className="mr-3 h-4 w-4 rounded"
                 />
                 <span>Nmap Port &amp; Service Scan</span>
               </label>
@@ -406,7 +456,7 @@ export function ScanLauncher({
                   checked={runDns}
                   onChange={(event) => setRunDns(event.target.checked)}
                   disabled={isReconRunning}
-                  className="mr-2.5 rounded text-sky-600 focus:ring-sky-500"
+                  className="mr-3 h-4 w-4 rounded"
                 />
                 <span>DNS Record Resolution</span>
               </label>
@@ -426,79 +476,103 @@ export function ScanLauncher({
           />
         </div>
 
-        {/* Conditional Nmap Options */}
-        {runNmap && (
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 rounded border border-white/[0.08] bg-[#090A0F]/60 p-4">
-            <div>
-              <label
-                htmlFor="nmap-top-ports"
-                className="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5"
-              >
-                Top Ports Count (1-1000)
-              </label>
-              <input
-                id="nmap-top-ports"
-                type="number"
-                min={1}
-                max={1000}
-                value={topPorts}
-                disabled={isReconRunning}
-                onChange={(event) => setTopPorts(Number(event.target.value))}
-                className="w-full rounded border border-slate-700 bg-[#090A0F] px-3 py-2 text-sm text-slate-100 disabled:opacity-50"
+        {/* Progressive Disclosure Toggle for Advanced Flags */}
+        {(runNmap || runDns) && (
+          <div>
+            <button
+              type="button"
+              onClick={() => setShowAdvancedRecon((prev) => !prev)}
+              className="inline-flex items-center gap-2 text-xs font-semibold text-slate-300 hover:text-cyan-300 transition-colors"
+            >
+              <SlidersHorizontal className="h-3.5 w-3.5" />
+              <span>Customize scan flags</span>
+              <span className="font-mono text-slate-400">
+                ({topPorts} ports · {timing}{serviceVersion ? " · -sV" : ""})
+              </span>
+              <ChevronDown
+                className={`h-3.5 w-3.5 transition-transform ${
+                  showAdvancedRecon ? "rotate-180" : ""
+                }`}
               />
-            </div>
-            <Select
-              label="Timing Template"
-              options={[
-                { label: "-T0 (Paranoid)", value: "-T0" },
-                { label: "-T1 (Sneaky)", value: "-T1" },
-                { label: "-T2 (Polite)", value: "-T2" },
-                { label: "-T3 (Normal - Recommended)", value: "-T3" },
-                { label: "-T4 (Aggressive)", value: "-T4" },
-              ]}
-              value={timing}
-              disabled={isReconRunning}
-              onChange={(event) => setTiming(event.target.value)}
-            />
-            <label className="inline-flex items-center text-xs text-slate-300 cursor-pointer pt-5">
-              <input
-                type="checkbox"
-                checked={serviceVersion}
-                disabled={isReconRunning}
-                onChange={(event) => setServiceVersion(event.target.checked)}
-                className="mr-2 rounded text-sky-600 focus:ring-sky-500"
-              />
-              Service Version Detection (-sV)
-            </label>
-          </div>
-        )}
+            </button>
 
-        {/* Conditional DNS Options */}
-        {runDns && (
-          <div className="rounded border border-white/[0.08] bg-[#090A0F]/60 p-4">
-            <span className="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">
-              DNS Query Types
-            </span>
-            <div className="flex flex-wrap gap-4 text-xs text-slate-300">
-              {DNS_RECORD_OPTION_TYPES.map((type) => (
-                <label key={type} className="inline-flex items-center cursor-pointer">
-                  <input
-                    type="checkbox"
-                    checked={dnsRecordTypes.includes(type)}
-                    disabled={isReconRunning}
-                    onChange={(event) => {
-                      setDnsRecordTypes(
-                        event.target.checked
-                          ? [...dnsRecordTypes, type]
-                          : dnsRecordTypes.filter((current) => current !== type)
-                      );
-                    }}
-                    className="mr-1.5 rounded text-sky-600 focus:ring-sky-500"
-                  />
-                  {type}
-                </label>
-              ))}
-            </div>
+            {showAdvancedRecon && (
+              <div className="mt-4 space-y-4">
+                {runNmap && (
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-4 rounded-xl bg-surface-inset p-4">
+                    <div>
+                      <label
+                        htmlFor="nmap-top-ports"
+                        className="block text-sm font-medium text-slate-200 mb-2"
+                      >
+                        Top Ports Count (1-1000)
+                      </label>
+                      <input
+                        id="nmap-top-ports"
+                        type="number"
+                        min={1}
+                        max={1000}
+                        value={topPorts}
+                        disabled={isReconRunning}
+                        onChange={(event) => setTopPorts(Number(event.target.value))}
+                        className="w-full rounded-lg bg-surface-elevated px-3.5 py-2.5 text-sm text-slate-100 focus:outline-none focus:ring-2 focus:ring-cyan-400/70 disabled:opacity-50"
+                      />
+                    </div>
+                    <Select
+                      label="Timing Template"
+                      options={[
+                        { label: "-T0 (Paranoid)", value: "-T0" },
+                        { label: "-T1 (Sneaky)", value: "-T1" },
+                        { label: "-T2 (Polite)", value: "-T2" },
+                        { label: "-T3 (Normal - Recommended)", value: "-T3" },
+                        { label: "-T4 (Aggressive)", value: "-T4" },
+                      ]}
+                      value={timing}
+                      disabled={isReconRunning}
+                      onChange={(event) => setTiming(event.target.value)}
+                    />
+                    <label className="inline-flex items-center text-sm text-slate-200 cursor-pointer pt-7">
+                      <input
+                        type="checkbox"
+                        checked={serviceVersion}
+                        disabled={isReconRunning}
+                        onChange={(event) => setServiceVersion(event.target.checked)}
+                        className="mr-2.5 h-4 w-4 rounded"
+                      />
+                      Service Version Detection (-sV)
+                    </label>
+                  </div>
+                )}
+
+                {runDns && (
+                  <div className="rounded-xl bg-surface-inset p-4">
+                    <span className="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-3">
+                      DNS Query Types
+                    </span>
+                    <div className="flex flex-wrap gap-5 text-sm text-slate-200">
+                      {DNS_RECORD_OPTION_TYPES.map((type) => (
+                        <label key={type} className="inline-flex items-center cursor-pointer">
+                          <input
+                            type="checkbox"
+                            checked={dnsRecordTypes.includes(type)}
+                            disabled={isReconRunning}
+                            onChange={(event) => {
+                              setDnsRecordTypes(
+                                event.target.checked
+                                  ? [...dnsRecordTypes, type]
+                                  : dnsRecordTypes.filter((current) => current !== type)
+                              );
+                            }}
+                            className="mr-2 h-4 w-4 rounded"
+                          />
+                          <span className="font-mono">{type}</span>
+                        </label>
+                      ))}
+                    </div>
+                  </div>
+                )}
+              </div>
+            )}
           </div>
         )}
 
@@ -636,44 +710,48 @@ export function ScanLauncher({
         </div>
       </form>
 
-      {/* 2. WEB APPLICATION SECURITY ASSESSMENT CARD */}
+      {/* 2. WEB APPLICATION SECURITY ASSESSMENT CARD (Borderless Tonal Surface) */}
       <form
         onSubmit={handleWebSubmit}
-        className="rounded border border-white/[0.08] bg-[#11131A] p-5 space-y-4"
+        className="rounded-2xl bg-surface p-6 space-y-5"
       >
-        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 border-b border-white/[0.08] pb-3">
-          <div className="flex items-center space-x-2">
-            <Globe className="h-4 w-4 text-sky-400 shrink-0" />
-            <h3 className="text-xs font-bold uppercase tracking-[0.12em] text-slate-200">
-              2. Web Application Security Assessment
-            </h3>
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+          <div className="flex items-center space-x-3">
+            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-cyan-500/15 text-cyan-400">
+              <Globe className="h-4 w-4" />
+            </span>
+            <div>
+              <h3 className="text-base font-bold text-white">
+                2. Web Application Security Assessment
+              </h3>
+              <p className="text-xs text-slate-400">
+                HTTP security checks &amp; passive analysis
+              </p>
+            </div>
           </div>
-          <span className="text-[11px] text-slate-400">
-            HTTP security checks &amp; passive analysis
-          </span>
         </div>
 
-        <div className="rounded border border-sky-500/20 bg-sky-950/10 p-3 text-xs text-sky-200/90 flex items-start space-x-2">
-          <ShieldCheck className="h-4 w-4 text-sky-400 shrink-0 mt-0.5" />
+        <div className="rounded-xl border-l-4 border-cyan-400 bg-cyan-500/10 p-4 text-sm text-cyan-100 flex items-start space-x-3">
+          <ShieldCheck className="h-5 w-5 text-cyan-400 shrink-0 mt-0.5" />
           <span>
             Active exploitation and destructive payloads remain disabled. Non-destructive HTTP probes and passive analysis run together against approved targets.
           </span>
         </div>
 
-        <div className="rounded border border-white/[0.08] bg-[#090A0F]/60 p-4 space-y-3">
+        <div className="rounded-xl bg-surface-inset p-4 space-y-3">
           <div className="flex items-center justify-between gap-2">
             <span className="block text-xs font-semibold uppercase tracking-wider text-slate-400">
               Evaluation Categories
             </span>
             <span
-              className={`text-[11px] font-mono ${
-                hasEnoughCategories ? "text-slate-400" : "text-amber-300"
+              className={`text-xs font-mono tabular-nums ${
+                hasEnoughCategories ? "text-slate-300" : "text-amber-300 font-semibold"
               }`}
             >
               {selectedCategories.length}/{WEB_CATEGORIES.length} selected (min 3 required)
             </span>
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-slate-300">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm text-slate-200">
             {WEB_CATEGORIES.map((category) => (
               <label key={category.id} className="inline-flex items-center cursor-pointer">
                 <input
@@ -687,7 +765,7 @@ export function ScanLauncher({
                         : selectedCategories.filter((current) => current !== category.id)
                     );
                   }}
-                  className="mr-2 rounded text-sky-600 focus:ring-sky-500"
+                  className="mr-2.5 h-4 w-4 rounded"
                 />
                 {category.label}
               </label>
@@ -695,23 +773,23 @@ export function ScanLauncher({
           </div>
         </div>
 
-        <div className="rounded border border-white/[0.08] bg-[#090A0F]/60 p-4 space-y-3">
-          <label className="inline-flex items-center text-xs font-semibold text-slate-200 cursor-pointer">
+        <div className="rounded-xl bg-surface-inset p-4 space-y-4">
+          <label className="inline-flex items-center text-sm font-semibold text-slate-100 cursor-pointer">
             <input
               type="checkbox"
               checked={includeZap}
               disabled={isWebRunning}
               onChange={(event) => setIncludeZap(event.target.checked)}
-              className="mr-2 rounded text-sky-600 focus:ring-sky-500"
+              className="mr-2.5 h-4 w-4 rounded"
             />
             Include OWASP ZAP Automated Scan
           </label>
           {includeZap && (
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 border-t border-white/[0.08]">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
               <div>
                 <label
                   htmlFor="zap-spider-depth"
-                  className="block text-xs text-slate-400 mb-1"
+                  className="block text-sm font-medium text-slate-300 mb-1.5"
                 >
                   Spider Max Depth (1-3)
                 </label>
@@ -723,13 +801,13 @@ export function ScanLauncher({
                   value={spiderMaxDepth}
                   disabled={isWebRunning}
                   onChange={(event) => setSpiderMaxDepth(Number(event.target.value))}
-                  className="w-full rounded border border-slate-700 bg-[#090A0F] px-3 py-2 text-xs text-slate-100 disabled:opacity-50"
+                  className="w-full rounded-lg bg-surface-elevated px-3.5 py-2.5 text-sm text-slate-100 focus:outline-none focus:ring-2 focus:ring-cyan-400/70 disabled:opacity-50"
                 />
               </div>
               <div>
                 <label
                   htmlFor="zap-spider-duration"
-                  className="block text-xs text-slate-400 mb-1"
+                  className="block text-sm font-medium text-slate-300 mb-1.5"
                 >
                   Spider Duration (Minutes)
                 </label>
@@ -741,7 +819,7 @@ export function ScanLauncher({
                   value={spiderMaxDuration}
                   disabled={isWebRunning}
                   onChange={(event) => setSpiderMaxDuration(Number(event.target.value))}
-                  className="w-full rounded border border-slate-700 bg-[#090A0F] px-3 py-2 text-xs text-slate-100 disabled:opacity-50"
+                  className="w-full rounded-lg bg-surface-elevated px-3.5 py-2.5 text-sm text-slate-100 focus:outline-none focus:ring-2 focus:ring-cyan-400/70 disabled:opacity-50"
                 />
               </div>
             </div>
