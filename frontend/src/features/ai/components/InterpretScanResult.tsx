@@ -67,7 +67,7 @@ export function InterpretScanResult({ analysis, assessmentId }: InterpretScanRes
   return (
     <AIResultFrame analysis={analysis} title="AI Scan Interpretation">
       {/* Plain text summary */}
-      <div className="space-y-1.5 bg-slate-900/60 p-4 rounded-md border border-slate-800">
+      <div className="space-y-1.5 bg-surface-inset p-4 rounded-xl">
         <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-400">
           Technical Summary
         </h3>
@@ -84,7 +84,7 @@ export function InterpretScanResult({ analysis, assessmentId }: InterpretScanRes
           </h3>
           <div className="space-y-2">
             {keyObservations.map((obs, i) => (
-              <div key={i} className="p-3 rounded-md bg-slate-900/40 border border-slate-800 text-xs space-y-1">
+              <div key={i} className="p-3.5 rounded-xl bg-surface-inset text-xs space-y-1">
                 <p className="font-semibold text-slate-100">{obs.observation}</p>
                 <p className="text-slate-400 text-[11px]">{obs.why_it_matters}</p>
                 {obs.evidence_ids && obs.evidence_ids.length > 0 && (
@@ -94,7 +94,7 @@ export function InterpretScanResult({ analysis, assessmentId }: InterpretScanRes
                       <a
                         key={eid}
                         href={`#evidence-${eid}`}
-                        className="text-[10px] font-mono text-cyan-400 hover:text-cyan-300 hover:underline bg-slate-950 px-1.5 py-0.5 rounded border border-slate-800"
+                        className="text-[10px] font-mono text-cyan-400 hover:text-cyan-300 hover:underline bg-surface-elevated px-1.5 py-0.5 rounded-md"
                       >
                         {eid.slice(0, 8)}
                       </a>
@@ -119,7 +119,7 @@ export function InterpretScanResult({ analysis, assessmentId }: InterpretScanRes
         </div>
 
         {promoteError && (
-          <div role="alert" className="p-2.5 rounded bg-rose-950/50 border border-rose-800 text-xs text-rose-300 flex items-center gap-2">
+          <div role="alert" className="p-3 rounded-xl border-l-4 border-rose-400 bg-rose-500/10 text-xs text-rose-200 flex items-center gap-2">
             <AlertCircle className="h-4 w-4 shrink-0" />
             <span>{promoteError}</span>
           </div>
@@ -135,7 +135,7 @@ export function InterpretScanResult({ analysis, assessmentId }: InterpretScanRes
               return (
                 <div
                   key={idx}
-                  className="p-4 rounded-lg bg-slate-900/60 border border-slate-800 space-y-3"
+                  className="p-4 rounded-xl bg-surface-inset space-y-3"
                 >
                   <div className="flex flex-wrap items-start justify-between gap-2">
                     <div>
@@ -190,7 +190,7 @@ export function InterpretScanResult({ analysis, assessmentId }: InterpretScanRes
                   )}
 
                   {(cf.recommended_fix || cf.remediation) && (
-                    <div className="p-2 rounded bg-slate-950/70 border border-slate-800 text-xs text-slate-300">
+                    <div className="p-3 rounded-lg bg-surface-elevated text-xs text-slate-300">
                       <span className="text-[10px] uppercase font-semibold text-slate-400 block mb-0.5">
                         Suggested Remediation:
                       </span>
@@ -205,7 +205,7 @@ export function InterpretScanResult({ analysis, assessmentId }: InterpretScanRes
                         <a
                           key={eid}
                           href={`#evidence-${eid}`}
-                          className="font-mono text-cyan-400 hover:underline text-[10px] bg-slate-950 px-1 py-0.5 rounded border border-slate-800"
+                          className="font-mono text-cyan-400 hover:underline text-[10px] bg-surface-elevated px-1.5 py-0.5 rounded-md"
                         >
                           {eid.slice(0, 8)}
                         </a>

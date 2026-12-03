@@ -228,33 +228,33 @@ export function AssessmentDashboardView({ assessmentId, onNavigateTab }: Assessm
       {/* AI Summary & Latest Report */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         {/* AI Summary Card */}
-        <div className="rounded-lg border border-slate-800 bg-slate-900/60 p-5 space-y-4">
-          <div className="flex items-center justify-between border-b border-slate-800 pb-3">
-            <div className="flex items-center space-x-2">
+        <div className="rounded-xl bg-surface p-6 space-y-4">
+          <div className="flex items-center justify-between">
+            <div className="flex items-center space-x-2.5">
               <Sparkles className="h-4 w-4 text-cyan-400" />
-              <h3 className="text-sm font-semibold text-slate-100">AI Analysis Posture</h3>
+              <h3 className="text-base font-bold text-white">AI Analysis Posture</h3>
             </div>
             <Badge variant={ai.has_approved_executive_summary ? "success" : "neutral"}>
               {ai.has_approved_executive_summary ? "Summary Approved" : "No Approved Summary"}
             </Badge>
           </div>
 
-          <div className="space-y-2 text-xs">
-            <div className="flex justify-between py-1 border-b border-slate-800/60">
+          <div className="space-y-1 text-xs">
+            <div className="flex justify-between py-2 border-b border-white/[0.04]">
               <span className="text-slate-400">Total Analyses Performed:</span>
-              <span className="font-semibold text-slate-200">{ai.total}</span>
+              <span className="font-semibold text-slate-200 tabular-nums">{ai.total}</span>
             </div>
-            <div className="flex justify-between py-1 border-b border-slate-800/60">
+            <div className="flex justify-between py-2 border-b border-white/[0.04]">
               <span className="text-slate-400">Approved Analyses:</span>
-              <span className="font-semibold text-slate-200">{ai.approved_count}</span>
+              <span className="font-semibold text-slate-200 tabular-nums">{ai.approved_count}</span>
             </div>
-            <div className="flex justify-between py-1 border-b border-slate-800/60">
+            <div className="flex justify-between py-2 border-b border-white/[0.04]">
               <span className="text-slate-400">AI-Promoted Findings:</span>
-              <span className="font-semibold text-slate-200">
+              <span className="font-semibold text-slate-200 tabular-nums">
                 {ai.ai_promoted_findings_count} ({ai.ai_promoted_confirmed_count} confirmed)
               </span>
             </div>
-            <div className="flex justify-between py-1">
+            <div className="flex justify-between py-2">
               <span className="text-slate-400">Executive Summary Ready:</span>
               <span className="font-semibold text-slate-200">
                 {ai.has_approved_executive_summary ? "Yes" : "No"}
@@ -264,11 +264,11 @@ export function AssessmentDashboardView({ assessmentId, onNavigateTab }: Assessm
         </div>
 
         {/* Latest Report Card */}
-        <div className="rounded-lg border border-slate-800 bg-slate-900/60 p-5 space-y-4">
-          <div className="flex items-center justify-between border-b border-slate-800 pb-3">
-            <div className="flex items-center space-x-2">
+        <div className="rounded-xl bg-surface p-6 space-y-4">
+          <div className="flex items-center justify-between">
+            <div className="flex items-center space-x-2.5">
               <FileText className="h-4 w-4 text-cyan-400" />
-              <h3 className="text-sm font-semibold text-slate-100">Latest Report</h3>
+              <h3 className="text-base font-bold text-white">Latest Report</h3>
             </div>
             {reports && (
               <Badge variant={reports.status === "completed" ? "success" : "info"}>
@@ -278,21 +278,21 @@ export function AssessmentDashboardView({ assessmentId, onNavigateTab }: Assessm
           </div>
 
           {reports ? (
-            <div className="space-y-2 text-xs">
-              <div className="flex justify-between py-1 border-b border-slate-800/60">
+            <div className="space-y-1 text-xs">
+              <div className="flex justify-between py-2 border-b border-white/[0.04]">
                 <span className="text-slate-400">Status:</span>
                 <span className="font-semibold text-slate-200 capitalize">{reports.status}</span>
               </div>
-              <div className="flex justify-between py-1 border-b border-slate-800/60">
+              <div className="flex justify-between py-2 border-b border-white/[0.04]">
                 <span className="text-slate-400">Generated At:</span>
                 <span className="font-mono text-slate-300">
                   {reports.generated_at ? new Date(reports.generated_at).toLocaleString() : "In progress"}
                 </span>
               </div>
               {reports.sha256 && (
-                <div className="py-1">
-                  <span className="text-slate-400 block mb-0.5">SHA-256 Digest:</span>
-                  <span className="font-mono text-[10px] text-slate-400 truncate block bg-slate-950 p-1.5 rounded border border-slate-800">
+                <div className="py-2">
+                  <span className="text-slate-400 block mb-1">SHA-256 Digest:</span>
+                  <span className="font-mono text-[11px] text-slate-300 truncate block bg-surface-inset p-2 rounded-lg">
                     {reports.sha256}
                   </span>
                 </div>
@@ -300,20 +300,20 @@ export function AssessmentDashboardView({ assessmentId, onNavigateTab }: Assessm
               {onNavigateTab && (
                 <button
                   onClick={() => onNavigateTab("reports")}
-                  className="text-xs text-cyan-400 hover:text-cyan-300 inline-flex items-center space-x-1 pt-1"
+                  className="text-sm font-medium text-cyan-400 hover:text-cyan-300 inline-flex items-center space-x-1.5 pt-2"
                 >
                   <span>Go to Assessment Reports tab</span>
-                  <ArrowRight className="h-3 w-3" />
+                  <ArrowRight className="h-4 w-4" />
                 </button>
               )}
             </div>
           ) : (
-            <div className="py-6 text-center text-xs text-slate-500">
+            <div className="py-6 text-center text-xs text-slate-400">
               <p>No report has been compiled yet for this assessment.</p>
               {onNavigateTab && (
                 <button
                   onClick={() => onNavigateTab("reports")}
-                  className="text-cyan-400 hover:text-cyan-300 underline mt-2 block mx-auto"
+                  className="text-cyan-400 hover:text-cyan-300 font-medium mt-2 block mx-auto"
                 >
                   Generate First Report
                 </button>
@@ -324,14 +324,14 @@ export function AssessmentDashboardView({ assessmentId, onNavigateTab }: Assessm
       </div>
 
       {/* Recent Activity List */}
-      <div className="rounded-lg border border-slate-800 bg-slate-900/60 p-5 space-y-3">
-        <div className="flex items-center space-x-2 border-b border-slate-800 pb-3">
+      <div className="rounded-xl bg-surface p-6 space-y-3">
+        <div className="flex items-center space-x-2.5 pb-1">
           <Activity className="h-4 w-4 text-cyan-400" />
-          <h3 className="text-sm font-semibold text-slate-100">Recent Assessment Activity</h3>
+          <h3 className="text-base font-bold text-white">Recent Assessment Activity</h3>
         </div>
 
         {recent_activity && recent_activity.length > 0 ? (
-          <div className="divide-y divide-slate-800/60 text-xs">
+          <div className="divide-y divide-white/[0.04] text-xs">
             {recent_activity.slice(0, 8).map((act) => (
               <div key={act.id} className="py-2.5 flex items-center justify-between">
                 <div>

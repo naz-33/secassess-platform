@@ -85,10 +85,10 @@ export function AssetsTable({ assessmentId }: AssetsTableProps) {
               setTypeFilter(typeFilter === item.type ? "all" : item.type);
               setCurrentPage(1);
             }}
-            className={`flex items-center justify-between p-3 rounded-lg border text-left transition-all ${
+            className={`flex items-center justify-between p-4 rounded-xl text-left transition-colors ${
               typeFilter === item.type
-                ? "border-cyan-500 bg-cyan-950/30 text-white"
-                : "border-slate-800 bg-slate-900/60 text-slate-300 hover:border-slate-700"
+                ? "bg-cyan-500/15 text-white ring-2 ring-cyan-400/60"
+                : "bg-surface text-slate-300 hover:bg-surface-elevated"
             }`}
           >
             <div className="flex items-center space-x-2">
@@ -109,9 +109,9 @@ export function AssetsTable({ assessmentId }: AssetsTableProps) {
           description="Discovered network hosts, open ports, application banners, and endpoints will appear here after running scans."
         />
       ) : (
-        <div className="overflow-hidden rounded border border-slate-800 bg-slate-900/60 shadow">
-          <table className="min-w-full divide-y divide-slate-800 text-left text-sm">
-            <thead className="bg-slate-900 text-xs font-semibold uppercase tracking-wider text-slate-400">
+        <div className="overflow-hidden rounded-2xl bg-surface">
+          <table className="min-w-full text-left text-sm">
+            <thead className="bg-surface-inset text-xs font-semibold uppercase tracking-wider text-slate-400">
               <tr>
                 <th className="px-6 py-3.5">Type</th>
                 <th className="px-6 py-3.5">Asset Value</th>
@@ -119,9 +119,9 @@ export function AssetsTable({ assessmentId }: AssetsTableProps) {
                 <th className="px-6 py-3.5">Discovered At</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-800 text-slate-300">
+            <tbody className="divide-y divide-white/[0.04] text-slate-300">
               {paginatedAssets.map((asset) => (
-                <tr key={asset.id} className="hover:bg-slate-850/50">
+                <tr key={asset.id} className="hover:bg-surface-elevated/60 transition-colors">
                   <td className="px-6 py-4">{getTypeBadge(asset.type)}</td>
                   <td className="px-6 py-4 font-mono text-xs font-medium text-slate-100 break-all">
                     {asset.value}

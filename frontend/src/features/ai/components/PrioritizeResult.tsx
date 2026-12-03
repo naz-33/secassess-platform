@@ -26,7 +26,7 @@ export function PrioritizeResult({ analysis, assessmentId }: PrioritizeResultPro
   return (
     <AIResultFrame analysis={analysis} title="AI Risk Prioritization">
       {/* Overall Strategic Risk Narrative */}
-      <div className="space-y-1.5 bg-slate-900/60 p-4 rounded-md border border-slate-800">
+      <div className="space-y-1.5 bg-surface-inset p-4 rounded-xl">
         <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-400">
           Executive Risk Narrative
         </h3>
@@ -54,11 +54,11 @@ export function PrioritizeResult({ analysis, assessmentId }: PrioritizeResultPro
             {prioritized.map((item) => (
               <div
                 key={item.finding_id || item.rank}
-                className="p-4 rounded-lg bg-slate-900/60 border border-slate-800 space-y-2.5"
+                className="p-4 rounded-xl bg-surface-inset space-y-2.5"
               >
-                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800/80 pb-2">
+                <div className="flex flex-wrap items-center justify-between gap-2 pb-1">
                   <div className="flex items-center gap-2">
-                    <span className="flex h-6 w-6 items-center justify-center rounded-full bg-purple-900/60 border border-purple-700/80 text-xs font-bold text-purple-200">
+                    <span className="flex h-6 w-6 items-center justify-center rounded-full bg-indigo-500/25 text-xs font-bold text-indigo-200">
                       #{item.rank}
                     </span>
                     <Link
@@ -91,7 +91,7 @@ export function PrioritizeResult({ analysis, assessmentId }: PrioritizeResultPro
                 </div>
 
                 {item.remediation_steps && (
-                  <div className="p-2.5 rounded bg-slate-950/70 border border-slate-800 text-xs text-slate-300">
+                  <div className="p-3 rounded-lg bg-surface-elevated text-xs text-slate-300">
                     <span className="text-[10px] uppercase font-semibold text-slate-400 block mb-0.5">
                       Remediation Sequence:
                     </span>
@@ -105,7 +105,7 @@ export function PrioritizeResult({ analysis, assessmentId }: PrioritizeResultPro
                     {item.references.map((ref, idx) => (
                       <span
                         key={idx}
-                        className="font-mono text-[10px] bg-slate-950 text-slate-300 px-1.5 py-0.5 rounded border border-slate-800"
+                        className="font-mono text-[10px] bg-surface-elevated text-slate-300 px-2 py-0.5 rounded-md"
                       >
                         {ref}
                       </span>

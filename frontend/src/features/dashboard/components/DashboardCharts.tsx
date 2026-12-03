@@ -34,10 +34,10 @@ export function SeverityDistributionChart({ confirmedBySeverity }: SeverityChart
   const total = data.reduce((acc, d) => acc + d.count, 0);
 
   return (
-    <div className="rounded-lg border border-slate-800 bg-slate-900/60 p-5 space-y-4">
-      <div className="flex items-center justify-between border-b border-slate-800 pb-3">
+    <div className="rounded-xl bg-surface p-6 space-y-4">
+      <div className="flex items-center justify-between">
         <div>
-          <h2 className="text-sm font-semibold text-slate-100">
+          <h2 className="text-base font-bold text-white">
             Confirmed Severity Distribution
           </h2>
           <p className="text-xs text-slate-400">
@@ -89,10 +89,10 @@ export function SeverityDistributionChart({ confirmedBySeverity }: SeverityChart
           {data.map((d) => (
             <div
               key={d.key}
-              className="rounded bg-slate-800/60 p-2 border border-slate-700/60"
+              className="rounded-lg bg-surface-elevated p-2.5"
             >
               <div className="text-[11px] font-medium text-slate-400">{d.severity}</div>
-              <div className="text-base font-bold text-slate-100 mt-0.5">{d.count}</div>
+              <div className="text-base font-bold text-white mt-0.5 tabular-nums">{d.count}</div>
             </div>
           ))}
         </div>
@@ -125,10 +125,10 @@ export function CategoryDistributionChart({ confirmedByCategory }: CategoryChart
   const total = data.reduce((acc, d) => acc + d.count, 0);
 
   return (
-    <div className="rounded-lg border border-slate-800 bg-slate-900/60 p-5 space-y-4">
-      <div className="flex items-center justify-between border-b border-slate-800 pb-3">
+    <div className="rounded-xl bg-surface p-6 space-y-4">
+      <div className="flex items-center justify-between">
         <div>
-          <h2 className="text-sm font-semibold text-slate-100">
+          <h2 className="text-base font-bold text-white">
             Confirmed Findings by Category
           </h2>
           <p className="text-xs text-slate-400">
@@ -178,16 +178,16 @@ export function CategoryDistributionChart({ confirmedByCategory }: CategoryChart
           </div>
 
           {/* Accessible Table Fallback */}
-          <div className="max-h-32 overflow-y-auto border border-slate-800 rounded bg-slate-950/40 p-2 text-xs">
+          <div className="max-h-32 overflow-y-auto rounded-lg bg-surface-inset p-3 text-xs">
             <table className="w-full text-left">
               <thead>
-                <tr className="text-slate-400 border-b border-slate-800">
-                  <th className="pb-1 font-medium">Category</th>
-                  <th className="pb-1 text-right font-medium">Confirmed Count</th>
-                  <th className="pb-1 text-right font-medium">Percentage</th>
+                <tr className="text-slate-400">
+                  <th className="pb-1.5 font-medium">Category</th>
+                  <th className="pb-1.5 text-right font-medium">Confirmed Count</th>
+                  <th className="pb-1.5 text-right font-medium">Percentage</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-800/60 text-slate-300">
+              <tbody className="divide-y divide-white/[0.04] text-slate-300">
                 {data.map((item) => (
                   <tr key={item.category}>
                     <td className="py-1 font-mono text-[11px] truncate max-w-[140px]">
