@@ -64,16 +64,16 @@ export function Modal({ isOpen, onClose, title, children, maxWidth = "md" }: Mod
       <div
         ref={modalRef}
         tabIndex={-1}
-        className={`w-full ${maxWidthStyles[maxWidth]} rounded-lg border border-slate-800 bg-slate-900 p-6 shadow-2xl focus:outline-none text-slate-100`}
+        className={`w-full ${maxWidthStyles[maxWidth]} rounded-2xl bg-surface p-6 shadow-2xl focus:outline-none text-slate-100`}
       >
-        <div className="flex items-center justify-between border-b border-slate-800 pb-3 mb-4">
-          <h2 id="modal-title" className="text-lg font-semibold text-slate-100">
+        <div className="flex items-center justify-between pb-3 mb-4">
+          <h2 id="modal-title" className="text-lg font-bold text-white">
             {title}
           </h2>
           <button
             type="button"
             onClick={onClose}
-            className="rounded p-1 text-slate-400 hover:bg-slate-800 hover:text-slate-200 focus:outline-none focus:ring-2 focus:ring-cyan-500"
+            className="rounded-lg p-1.5 text-slate-400 hover:bg-surface-elevated hover:text-white focus:outline-none focus:ring-2 focus:ring-cyan-400/70"
             aria-label="Close dialog"
           >
             <X className="h-5 w-5" />
@@ -116,11 +116,11 @@ export function ConfirmDialog({
         <p className="text-sm text-slate-300">
           {description || "Are you sure you want to perform this action? This cannot be undone."}
         </p>
-        <div className="rounded-md border border-slate-700 bg-slate-950 p-3">
+        <div className="rounded-xl bg-surface-inset p-3.5">
           <span className="text-xs font-semibold text-slate-400 uppercase">Target Item:</span>
           <p className="text-sm font-mono text-cyan-400 break-all">{itemName}</p>
         </div>
-        <div className="flex justify-end space-x-3 pt-3 border-t border-slate-800">
+        <div className="flex justify-end space-x-3 pt-2">
           <Button variant="secondary" onClick={onClose} disabled={isLoading}>
             {cancelText}
           </Button>

@@ -50,15 +50,15 @@ export function CodeBlock({
 
   if (!text) {
     return (
-      <div className="rounded-md border border-slate-800 bg-slate-950 p-4 font-mono text-xs text-slate-500">
+      <div className="rounded-xl bg-surface-inset p-4 font-mono text-xs text-slate-500">
         (No raw output captured)
       </div>
     );
   }
 
   return (
-    <div className={`relative rounded-md border border-slate-800 bg-slate-950 shadow-inner ${className}`}>
-      <div className="flex items-center justify-between border-b border-slate-800 px-4 py-2 bg-slate-900/60 text-xs text-slate-400">
+    <div className={`relative rounded-xl bg-surface-inset overflow-hidden ${className}`}>
+      <div className="flex items-center justify-between px-4 py-2.5 bg-surface-elevated text-xs text-slate-400">
         <span className="font-mono">{text.length.toLocaleString()} characters (stored raw & unchanged)</span>
         <div className="flex items-center space-x-2">
           {text.length > maxDisplayLength && (
