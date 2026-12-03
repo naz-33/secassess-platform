@@ -1,6 +1,17 @@
 import pytest
-from app.modules.scans import validate_scan_target
-from app.modules.scans.adapters import NmapAdapter, DnsAdapter
+from app.modules.scans import (
+    validate_scan_target,
+    validate_scan_url,
+    validate_scan_host_port,
+)
+from app.modules.scans.adapters import (
+    NmapAdapter,
+    DnsAdapter,
+    WhoisAdapter,
+    WhatWebAdapter,
+    SslscanAdapter,
+    NiktoAdapter,
+)
 
 
 def test_target_validation_valid_inputs():
@@ -149,3 +160,47 @@ def test_dns_parser_deduplicates_host_addresses():
         ("host", "172.18.0.10"),
         ("host", "fd00::10"),
     ]
+
+
+def test_url_and_host_port_validators():
+    assert validate_scan_url("http://juice-shop:3000") == "http://juice-shop:3000"
+    assert validate_scan_url("localhost:8080") == "http://localhost:8080"
+    assert validate_scan_url("example.com") == "http://example.com"
+    assert validate_scan_host_port("https://example.com:8443") == ("example.com", 8443)
+    assert validate_scan_host_port("http://juice-shop:3000") == ("juice-shop", 3000)
+    assert validate_scan_host_port("example.com") == ("example.com", 443)
+
+    with pytest.raises(ValueError, match="Credentials"):
+        validate_scan_url("http://user:pass@localhost:3000")
+    with pytest.raises(ValueError, match="between 1 and 65535"):
+        validate_scan_host_port("localhost", explicit_port=70000)
+
+
+def test_additional_scan_adapters_safe_commands_and_option_allowlists():
+    whois_cmd = WhoisAdapter().build_command("http://example.com")
+    assert whois_cmd[-1] == "example.com"
+    with pytest.raises(ValueError, match="Disallowed WHOIS"):
+        WhoisAdapter().build_command("example.com", {"arbitrary": True})
+
+    whatweb_cmd = WhatWebAdapter().build_command("http://juice-shop:3000", {"aggression": 1, "follow_redirect": "same-site"})
+    assert "--log-json=-" in whatweb_cmd
+    assert whatweb_cmd[-1] == "http://juice-shop:3000"
+    with pytest.raises(ValueError, match="aggression"):
+        WhatWebAdapter().build_command("http://juice-shop:3000", {"aggression": 4})
+    with pytest.raises(ValueError, match="follow_redirect"):
+        WhatWebAdapter().build_command("http://juice-shop:3000", {"follow_redirect": "always"})
+
+    sslscan_cmd = SslscanAdapter().build_command("https://app.local:8443", {"show_sigs": True})
+    assert "--xml=-" in sslscan_cmd
+    assert "--show-sigs" in sslscan_cmd
+    assert sslscan_cmd[-1] == "app.local:8443"
+    with pytest.raises(ValueError, match="Disallowed sslscan"):
+        SslscanAdapter().build_command("app.local", {"raw_flag": "--tls10"})
+
+    nikto_cmd = NiktoAdapter().build_command("http://juice-shop:3000", {"tuning": "123b", "max_time": 30})
+    assert "-Format" in nikto_cmd and "json" in nikto_cmd
+    assert "-maxtime" in nikto_cmd and "30s" in nikto_cmd
+    with pytest.raises(ValueError, match="Nikto tuning"):
+        NiktoAdapter().build_command("http://juice-shop:3000", {"tuning": "a"})
+    with pytest.raises(ValueError, match="max_time"):
+        NiktoAdapter().build_command("http://juice-shop:3000", {"max_time": 999})

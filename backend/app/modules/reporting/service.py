@@ -151,6 +151,7 @@ class ReportingService:
                 "assessment_id": str(assessment_id),
                 "format": created.format.value,
                 "version": created.version,
+                "include_unverified_appendix": request.include_unverified_appendix,
             },
             user_id=user.id,
         )
@@ -319,6 +320,7 @@ class ReportingService:
                 "generator_version": "1.0.0",
                 "template_version": "1.0.0",
                 "generated_at": datetime.now(timezone.utc).isoformat(),
+                "include_unverified_appendix": include_unverified_appendix,
                 "findings": [
                     {
                         "id": str(f.id),
@@ -353,6 +355,7 @@ class ReportingService:
                 "exercised_owasp": exercised_owasp,
                 "exercised_categories": exercised_cats,
                 "confirmed_findings": confirmed_dicts,
+                "include_unverified_appendix": include_unverified_appendix,
                 "non_confirmed_findings": non_confirmed_dicts if include_unverified_appendix else [],
                 "assets": [
                     {"type": a.type.value if hasattr(a.type, "value") else str(a.type), "value": a.value, "details": a.details}
@@ -420,6 +423,7 @@ class ReportingService:
                     "version": report.version,
                     "confirmed_count": len(confirmed_findings),
                     "unverified_count": unverified_count,
+                    "include_unverified_appendix": include_unverified_appendix,
                     "sha256": sha256_hash,
                 },
                 user_id=report.generated_by,

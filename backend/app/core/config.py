@@ -66,6 +66,10 @@ class Settings(BaseSettings):
     NSLOOKUP_PATH: str = "nslookup"
     CURL_PATH: str = "curl"
     TESTSSL_PATH: str = "testssl.sh"
+    WHOIS_PATH: str = "whois"
+    WHATWEB_PATH: str = "whatweb"
+    SSLSCAN_PATH: str = "sslscan"
+    NIKTO_PATH: str = "nikto"
     SCAN_TIMEOUT_SECONDS: int = 120
     MAX_CONCURRENT_SCANS: int = 2
 

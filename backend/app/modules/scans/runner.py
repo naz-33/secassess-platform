@@ -19,7 +19,15 @@ from app.modules.scans.artifacts import save_raw_artifact, to_raw_bytes
 from app.modules.scans.models import Scan, ScanStatus, ScanTool
 from app.modules.scans.repository import ScanRepository
 from app.modules.scans.validator import validate_scan_target
-from app.modules.scans.adapters import ToolAdapter, NmapAdapter, DnsAdapter
+from app.modules.scans.adapters import (
+    ToolAdapter,
+    NmapAdapter,
+    DnsAdapter,
+    WhoisAdapter,
+    WhatWebAdapter,
+    SslscanAdapter,
+    NiktoAdapter,
+)
 
 
 class ScanRunner:
@@ -28,6 +36,10 @@ class ScanRunner:
     ADAPTERS: Dict[str, Type[ToolAdapter]] = {
         ScanTool.NMAP.value: NmapAdapter,
         ScanTool.DNS.value: DnsAdapter,
+        ScanTool.WHOIS.value: WhoisAdapter,
+        ScanTool.WHATWEB.value: WhatWebAdapter,
+        ScanTool.SSLSCAN.value: SslscanAdapter,
+        ScanTool.NIKTO.value: NiktoAdapter,
     }
 
     def __init__(self, db: Session):
@@ -91,7 +103,12 @@ class ScanRunner:
                 for command in argv
             )
         else:
-            argv = adapter.build_command(valid_host, options or {})
+            adapter_target = (
+                str(target_to_scan).strip()
+                if getattr(adapter, "accepts_url", False)
+                else valid_host
+            )
+            argv = adapter.build_command(adapter_target, options or {})
             command_str = " ".join(shlex.quote(arg) for arg in argv)
 
         # 6. Validate scope using TargetService (MANDATORY SCOPE CHECK)
@@ -242,6 +259,8 @@ class ScanRunner:
                 command_plan = adapter.build_commands("localhost")
         else:
             command_argv = argv if argv and isinstance(argv[0], str) else []
+            if not command_argv and scan.command:
+                command_argv = shlex.split(scan.command)
             if not command_argv:
                 command_argv = adapter.build_command("localhost")
             command_plan = [command_argv]
@@ -352,16 +371,19 @@ class ScanRunner:
             try:
                 parsed_assets = adapter.parse(parse_output)
             except Exception as parse_err:
-                scan.status = ScanStatus.FAILED
-                scan.error = f"Output parsing error: {parse_err}"
-                scan.finished_at = datetime.now(timezone.utc)
-                self.repository.update(scan)
-                self.audit_service.log_action(
-                    action="scan_failed",
-                    detail={"scan_id": str(scan.id), "error": scan.error},
-                    user_id=user_id,
-                )
-                return scan
+                if execution_errors:
+                    parsed_assets = []
+                else:
+                    scan.status = ScanStatus.FAILED
+                    scan.error = f"Output parsing error: {parse_err}"
+                    scan.finished_at = datetime.now(timezone.utc)
+                    self.repository.update(scan)
+                    self.audit_service.log_action(
+                        action="scan_failed",
+                        detail={"scan_id": str(scan.id), "error": scan.error},
+                        user_id=user_id,
+                    )
+                    return scan
 
             # Store discovered assets in database
             self.recon_service.create_assets_from_scan(

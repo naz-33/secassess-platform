@@ -184,3 +184,54 @@ def test_assessments_and_scans_api_lifecycle(client: TestClient):
         json=invalid_tool_payload,
     )
     assert tool_res.status_code == 422
+
+    # 14. List supported scan tools via /api/v1/scans/tools
+    tools_res = client.get("/api/v1/scans/tools")
+    assert tools_res.status_code == 200
+    tool_names = {item["tool"] for item in tools_res.json()}
+    assert {"nmap", "dns", "whois", "whatweb", "sslscan", "nikto"}.issubset(tool_names)
+
+    # 15. Trigger additional scanning tools (whois, whatweb, sslscan, nikto) with mocked subprocess
+    tool_mock_outputs = [
+        ("whois", "http://localhost:3000", {}, "Domain Name: EXAMPLE.COM\nName Server: NS1.EXAMPLE.COM\n"),
+        (
+            "whatweb",
+            "http://localhost:3000/api",
+            {"aggression": 1},
+            '[{"target":"http://localhost:3000/api","http_status":200,"plugins":{"HTTPServer":{"string":["Express"]}}}]',
+        ),
+        (
+            "sslscan",
+            "http://localhost:3000",
+            {"port": 3000},
+            '<document><ssltest host="localhost" port="3000"><protocol type="tls" version="1.2" enabled="1"/></ssltest></document>',
+        ),
+        (
+            "nikto",
+            "http://localhost:3000/api",
+            {"tuning": "123b", "max_time": 30},
+            '{"host":"localhost","ip":"127.0.0.1","port":"3000","banner":"Express","vulnerabilities":[{"id":"1","OSVDB":"0","method":"GET","url":"/api","msg":"Exposed API"}]}',
+        ),
+    ]
+    for tool_name, scan_target, scan_opts, stdout_payload in tool_mock_outputs:
+        mock_tool_proc = MagicMock(stdout=stdout_payload, stderr="", returncode=0)
+        with patch("subprocess.run", return_value=mock_tool_proc):
+            t_res = client.post(
+                f"/api/v1/assessments/{assessment_id}/scans",
+                json={"tool": tool_name, "target": scan_target, "options": scan_opts},
+            )
+            assert t_res.status_code == 202, f"Failed triggering {tool_name}: {t_res.text}"
+            t_scan_id = t_res.json()["id"]
+            t_detail = client.get(f"/api/v1/assessments/{assessment_id}/scans/{t_scan_id}")
+            assert t_detail.status_code == 200
+            assert t_detail.json()["status"] == "completed"
+            assert t_detail.json()["raw_output"] == stdout_payload
+
+    # Out-of-scope target is also rejected for newly added tools before subprocess execution
+    with patch("subprocess.run") as mock_subprocess:
+        oob_res = client.post(
+            f"/api/v1/assessments/{assessment_id}/scans",
+            json={"tool": "whatweb", "target": "http://localhost:3000/admin"},
+        )
+        assert oob_res.status_code == 403
+        mock_subprocess.assert_not_called()

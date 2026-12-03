@@ -117,8 +117,9 @@ class DocxReportGenerator:
         self._render_conclusion()
 
         # Appendices
-        # 11. Appendix A: Findings Not Confirmed
-        self._render_appendix_a()
+        # 11. Appendix A: Findings Not Confirmed (explicit opt-in only)
+        if self.data.get("include_unverified_appendix", False):
+            self._render_appendix_a()
 
         # 12. Appendix B: Verification and Severity History
         self._render_appendix_b()

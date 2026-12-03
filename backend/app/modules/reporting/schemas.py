@@ -7,7 +7,7 @@ from app.modules.reporting.models import ReportFormat, ReportStatus
 
 class ReportGenerateRequest(BaseModel):
     format: str = "docx"  # "docx" or "pdf"
-    include_unverified_appendix: bool = True
+    include_unverified_appendix: bool = False
     title: Optional[str] = None
     notes: Optional[str] = None
 
@@ -38,6 +38,6 @@ class ReportRead(BaseModel):
 # Backwards compatibility
 class ReportCreate(BaseModel):
     format: str = "docx"
-    include_unverified_appendix: bool = True
+    include_unverified_appendix: bool = False
     title: Optional[str] = None
     notes: Optional[str] = None
