@@ -59,17 +59,17 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
           };
 
           const borders = {
-            success: "border-emerald-800 bg-slate-900/95 text-emerald-100",
-            error: "border-rose-800 bg-slate-900/95 text-rose-100",
-            warning: "border-amber-800 bg-slate-900/95 text-amber-100",
-            info: "border-cyan-800 bg-slate-900/95 text-cyan-100",
+            success: "border-l-4 border-emerald-400 bg-surface-elevated text-emerald-100",
+            error: "border-l-4 border-rose-400 bg-surface-elevated text-rose-100",
+            warning: "border-l-4 border-amber-400 bg-surface-elevated text-amber-100",
+            info: "border-l-4 border-cyan-400 bg-surface-elevated text-cyan-100",
           };
 
           return (
             <div
               key={toast.id}
               role="alert"
-              className={`pointer-events-auto flex items-start space-x-3 rounded-lg border p-4 shadow-xl backdrop-blur transition-all ${borders[toast.type]}`}
+              className={`pointer-events-auto flex items-start space-x-3 rounded-xl p-4 shadow-2xl backdrop-blur transition-all ${borders[toast.type]}`}
             >
               {icons[toast.type]}
               <div className="flex-1 text-sm">

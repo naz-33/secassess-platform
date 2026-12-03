@@ -50,7 +50,7 @@ export function ExplainFindingResult({ analysis }: ExplainFindingResultProps) {
   return (
     <AIResultFrame analysis={analysis} title="AI Deep Explanation & Remediation">
       {/* Technical Mechanism */}
-      <div className="space-y-1.5 bg-slate-900/60 p-4 rounded-md border border-slate-800">
+      <div className="space-y-1.5 bg-surface-inset p-4 rounded-xl">
         <div className="flex items-center justify-between">
           <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-400">
             Vulnerability Mechanism
@@ -69,14 +69,14 @@ export function ExplainFindingResult({ analysis }: ExplainFindingResultProps) {
 
       {/* Impact and exploitability */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
-        <div className="p-3.5 rounded-md bg-slate-900/40 border border-slate-800 space-y-1">
+        <div className="p-4 rounded-xl bg-surface-inset space-y-1">
           <span className="text-[10px] uppercase font-semibold text-slate-400 block">
             Likely Impact
           </span>
           <p className="text-slate-200 whitespace-pre-wrap font-sans">{likelyImpact}</p>
         </div>
 
-        <div className="p-3.5 rounded-md bg-slate-900/40 border border-slate-800 space-y-1">
+        <div className="p-4 rounded-xl bg-surface-inset space-y-1">
           <span className="text-[10px] uppercase font-semibold text-slate-400 block">
             Exploitability & Prerequisites
           </span>
@@ -86,7 +86,7 @@ export function ExplainFindingResult({ analysis }: ExplainFindingResultProps) {
 
       {/* Remediation code / config steps */}
       {remediationSteps.length > 0 && (
-        <div className="space-y-2 bg-slate-900/60 p-4 rounded-md border border-slate-800">
+        <div className="space-y-2 bg-surface-inset p-4 rounded-xl">
           <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-400">
             Concrete Remediation Advice
           </h3>
@@ -113,7 +113,7 @@ export function ExplainFindingResult({ analysis }: ExplainFindingResultProps) {
           {references.map((ref, idx) => (
             <span
               key={idx}
-              className="font-mono text-[10px] bg-slate-950 text-slate-300 px-1.5 py-0.5 rounded border border-slate-800"
+              className="font-mono text-[10px] bg-surface-elevated text-slate-300 px-2 py-0.5 rounded-md"
             >
               {ref}
             </span>

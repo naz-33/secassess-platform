@@ -57,16 +57,16 @@ export function ExecutiveSummaryResult({ analysis }: ExecutiveSummaryResultProps
   return (
     <AIResultFrame analysis={analysis} title="AI Executive Summary Draft">
       {/* Review Status & Gate Notice */}
-      <div className="flex flex-wrap items-center justify-between gap-3 p-3 rounded-md bg-slate-900/80 border border-slate-800">
+      <div className="flex flex-wrap items-center justify-between gap-3 p-3.5 rounded-xl bg-surface-inset">
         <div className="flex items-center gap-2">
           <span className="text-xs font-semibold text-slate-300">Review Status:</span>
           <span
-            className={`px-2 py-0.5 rounded text-xs font-semibold uppercase tracking-wider border ${
+            className={`px-2 py-0.5 rounded-md text-xs font-semibold uppercase tracking-wider ${
               reviewStatus === "approved"
-                ? "bg-emerald-950 text-emerald-300 border-emerald-800"
+                ? "bg-emerald-500/20 text-emerald-300"
                 : reviewStatus === "rejected"
-                ? "bg-rose-950 text-rose-300 border-rose-800"
-                : "bg-amber-950 text-amber-300 border-amber-800"
+                ? "bg-rose-500/20 text-rose-300"
+                : "bg-amber-500/20 text-amber-300"
             }`}
           >
             {reviewStatus.replace("_", " ")}
@@ -78,7 +78,7 @@ export function ExecutiveSummaryResult({ analysis }: ExecutiveSummaryResultProps
       </div>
 
       {reviewError && (
-        <div role="alert" className="p-2.5 rounded bg-rose-950/50 border border-rose-800 text-xs text-rose-300 flex items-center gap-2">
+        <div role="alert" className="p-3 rounded-xl border-l-4 border-rose-400 bg-rose-500/10 text-xs text-rose-200 flex items-center gap-2">
           <AlertCircle className="h-4 w-4 shrink-0" />
           <span>{reviewError}</span>
         </div>
@@ -86,14 +86,14 @@ export function ExecutiveSummaryResult({ analysis }: ExecutiveSummaryResultProps
 
       {/* Side-by-Side / Tabbed Original vs Edited View */}
       <div className="space-y-3">
-        <div className="flex border-b border-slate-800 text-xs font-semibold">
+        <div className="flex flex-wrap items-center gap-1.5 bg-surface-inset p-1.5 rounded-xl w-fit text-xs font-semibold">
           <button
             type="button"
             onClick={() => setActiveTab("original")}
-            className={`py-2 px-4 border-b-2 transition-colors ${
+            className={`py-1.5 px-3.5 rounded-lg transition-colors ${
               activeTab === "original"
-                ? "border-purple-400 text-purple-300"
-                : "border-transparent text-slate-400 hover:text-slate-200"
+                ? "bg-cyan-500 text-slate-950"
+                : "text-slate-300 hover:bg-surface-elevated hover:text-white"
             }`}
           >
             Original AI Draft (Preserved)
@@ -101,10 +101,10 @@ export function ExecutiveSummaryResult({ analysis }: ExecutiveSummaryResultProps
           <button
             type="button"
             onClick={() => setActiveTab("edited")}
-            className={`py-2 px-4 border-b-2 transition-colors ${
+            className={`py-1.5 px-3.5 rounded-lg transition-colors ${
               activeTab === "edited"
-                ? "border-cyan-400 text-cyan-300"
-                : "border-transparent text-slate-400 hover:text-slate-200"
+                ? "bg-cyan-500 text-slate-950"
+                : "text-slate-300 hover:bg-surface-elevated hover:text-white"
             }`}
           >
             Assessor Edited Version
@@ -112,7 +112,7 @@ export function ExecutiveSummaryResult({ analysis }: ExecutiveSummaryResultProps
         </div>
 
         {activeTab === "original" ? (
-          <div className="p-4 rounded-md bg-slate-900/60 border border-slate-800 space-y-3 text-xs">
+          <div className="p-4 rounded-xl bg-surface-inset space-y-3 text-xs">
             <div>
               <span className="text-[10px] uppercase font-semibold text-slate-400 block mb-1">
                 Executive Narrative
@@ -122,7 +122,7 @@ export function ExecutiveSummaryResult({ analysis }: ExecutiveSummaryResultProps
               </p>
             </div>
             {scopeMethod && (
-              <div className="pt-2 border-t border-slate-800/60">
+              <div className="pt-2 border-t border-white/[0.04]">
                 <span className="text-[10px] uppercase font-semibold text-slate-400 block mb-1">
                   Scope & Methodology
                 </span>
@@ -130,7 +130,7 @@ export function ExecutiveSummaryResult({ analysis }: ExecutiveSummaryResultProps
               </div>
             )}
             {keyRisks && (
-              <div className="pt-2 border-t border-slate-800/60">
+              <div className="pt-2 border-t border-white/[0.04]">
                 <span className="text-[10px] uppercase font-semibold text-slate-400 block mb-1">
                   Key Identified Risks
                 </span>
@@ -138,7 +138,7 @@ export function ExecutiveSummaryResult({ analysis }: ExecutiveSummaryResultProps
               </div>
             )}
             {nextSteps && (
-              <div className="pt-2 border-t border-slate-800/60">
+              <div className="pt-2 border-t border-white/[0.04]">
                 <span className="text-[10px] uppercase font-semibold text-slate-400 block mb-1">
                   Recommended Next Steps
                 </span>
@@ -153,7 +153,7 @@ export function ExecutiveSummaryResult({ analysis }: ExecutiveSummaryResultProps
               value={editedText}
               onChange={(e) => setEditedText(e.target.value)}
               placeholder="Refine and edit executive summary narrative..."
-              className="w-full rounded-md border border-slate-800 bg-slate-950 px-3 py-2 text-xs text-slate-100 placeholder-slate-500 focus:border-cyan-500 focus:outline-none focus:ring-1 focus:ring-cyan-500 font-sans leading-relaxed"
+              className="w-full rounded-lg bg-surface-inset px-3.5 py-2.5 text-xs text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-cyan-400/70 font-sans leading-relaxed"
             />
             <p className="text-[11px] text-slate-500">
               The original AI generated draft remains immutable in the audit log.
@@ -164,7 +164,7 @@ export function ExecutiveSummaryResult({ analysis }: ExecutiveSummaryResultProps
 
       {/* Assessor Review Form Controls */}
       <RequireRole roles={["admin", "assessor"]}>
-        <div className="p-4 rounded-lg bg-slate-900/60 border border-slate-800 space-y-3">
+        <div className="p-4 rounded-xl bg-surface-inset space-y-3">
           <label htmlFor="summary-review-notes" className="block text-xs font-semibold uppercase tracking-wider text-slate-400">
             Assessor Review Rationale / Notes (Optional)
           </label>
@@ -174,7 +174,7 @@ export function ExecutiveSummaryResult({ analysis }: ExecutiveSummaryResultProps
             value={reviewNotes}
             onChange={(e) => setReviewNotes(e.target.value)}
             placeholder="Document auditor sign-off or grounds for rejection..."
-            className="w-full rounded-md border border-slate-800 bg-slate-950 px-3 py-2 text-xs text-slate-100 placeholder-slate-500 focus:border-cyan-500 focus:outline-none focus:ring-1 focus:ring-cyan-500"
+            className="w-full rounded-lg bg-surface-elevated px-3.5 py-2.5 text-xs text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-cyan-400/70"
           />
 
           <div className="flex flex-wrap items-center justify-end gap-2.5 pt-1">
