@@ -98,6 +98,25 @@ class ExecutiveSummaryResponse(BaseModel):
     disclaimer: str = Field(default="AI-generated. Must be verified by an assessor against the evidence.")
 
 
+class SummaryAndPrioritizeResponse(BaseModel):
+    """Combined LLM schema producing both executive summary and risk prioritization in one call."""
+
+    executive_summary: str = Field(..., description="Concise, non-technical overview of posture.")
+    scope_and_method: str = Field(..., description="Description of testing scope and methods.")
+    key_risks: List[str] = Field(default_factory=list, description="Key confirmed risks.")
+    recommended_next_steps: List[str] = Field(default_factory=list, description="Actionable next steps.")
+    summary_caveats: List[str] = Field(default_factory=list, description="Executive summary boundaries and constraints.")
+    summary_confidence: ConfidenceLevel = Field(..., description="Confidence rating for executive summary.")
+
+    overall_risk_narrative: str = Field(..., description="High-level narrative of risk exposure.")
+    prioritized_findings: List[PrioritizedFinding] = Field(default_factory=list)
+    prioritization_caveats: List[str] = Field(default_factory=list, description="Prioritization caveats.")
+    prioritization_confidence: ConfidenceLevel = Field(..., description="Confidence rating for prioritization.")
+
+    ai_generated: bool = Field(default=True)
+    disclaimer: str = Field(default="AI-generated. Must be verified by an assessor against the evidence.")
+
+
 # =====================================================================
 # API Request / Response DTOs
 # =====================================================================
@@ -152,3 +171,10 @@ class AIStatusRead(BaseModel):
     model: str
     limits: Dict[str, int]
     remaining_budget: Dict[str, int]
+
+
+class CombinedSummaryPrioritizeRead(BaseModel):
+    """Combined response returning both Executive Summary and Prioritization records from one LLM call."""
+
+    summary: AIAnalysisRead
+    prioritization: AIAnalysisRead

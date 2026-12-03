@@ -2,6 +2,7 @@ import { apiClient } from "../../api/client";
 import type {
   AIStatusRead,
   AIAnalysisRead,
+  CombinedSummaryPrioritizeRead,
   AIFunction,
   AIAnalysisStatus,
   AIReviewStatus,
@@ -47,6 +48,16 @@ export const aiApi = {
   summarizeAssessment: async (assessmentId: string, force = false): Promise<AIAnalysisRead> => {
     return apiClient<AIAnalysisRead>(
       `/api/v1/assessments/${assessmentId}/ai/summary${force ? "?force=true" : ""}`,
+      { method: "POST" }
+    );
+  },
+
+  summarizeAndPrioritize: async (
+    assessmentId: string,
+    force = false
+  ): Promise<CombinedSummaryPrioritizeRead> => {
+    return apiClient<CombinedSummaryPrioritizeRead>(
+      `/api/v1/assessments/${assessmentId}/ai/summary-and-prioritize${force ? "?force=true" : ""}`,
       { method: "POST" }
     );
   },

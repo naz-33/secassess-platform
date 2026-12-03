@@ -45,7 +45,9 @@ from app.modules.ai_analysis.schemas import (
     PrioritizationResponse,
     FindingExplanationResponse,
     ExecutiveSummaryResponse,
+    SummaryAndPrioritizeResponse,
     AIAnalysisRead,
+    CombinedSummaryPrioritizeRead,
     AIStatusRead,
     PromoteSuggestionRequest,
     ReviewAnalysisRequest,
@@ -78,6 +80,26 @@ def _execute_ai_analysis_background_worker(analysis_id: uuid.UUID) -> None:
         service._run_analysis_pipeline(analysis_id)
     except Exception as exc:
         logger.exception("Unexpected error in AI background worker for %s: %s", analysis_id, exc)
+    finally:
+        db.close()
+
+
+def _execute_combined_summary_prioritize_background_worker(
+    summary_id: uuid.UUID,
+    prioritize_id: uuid.UUID,
+) -> None:
+    """Isolated background worker executing combined summary + prioritization in a single LLM call."""
+    db = SessionLocal()
+    try:
+        service = AIAnalysisService(db)
+        service._run_combined_summary_prioritize_pipeline(summary_id, prioritize_id)
+    except Exception as exc:
+        logger.exception(
+            "Unexpected error in combined AI background worker (%s, %s): %s",
+            summary_id,
+            prioritize_id,
+            exc,
+        )
     finally:
         db.close()
 
@@ -427,6 +449,126 @@ class AIAnalysisService:
             return self._to_read_dto(refreshed or created)
 
         return self._to_read_dto(created)
+
+    def trigger_summary_and_prioritize(
+        self,
+        assessment_id: uuid.UUID,
+        user: User,
+        force: bool = False,
+        background_tasks: Optional[BackgroundTasks] = None,
+    ) -> CombinedSummaryPrioritizeRead:
+        """Draft executive summary AND prioritize risks in a single Gemini call."""
+        assessment = self.assessment_service.get_assessment(assessment_id)
+        if not assessment:
+            raise NotFoundException("Assessment", assessment_id)
+
+        target = self.target_service.get_target(assessment.target_id)
+        scope_items = self.target_service.list_scope_items(assessment.target_id) if target else []
+        findings = self.finding_service.list_findings(assessment_id, limit=200)
+
+        confirmed_count = sum(1 for f in findings if f.status == FindingStatus.CONFIRMED)
+        unverified_count = sum(1 for f in findings if f.status == FindingStatus.UNVERIFIED)
+        false_positive_count = sum(1 for f in findings if f.status == FindingStatus.FALSE_POSITIVE)
+
+        findings_items = []
+        for f in findings:
+            findings_items.append(
+                f"- [{f.status.value.upper()}] ID: {f.id} | Title: {f.title} | Category: {f.category} | "
+                f"Effective Severity: {f.effective_severity.value} | URL: {f.affected_url or 'N/A'}\n"
+                f"  Description: {f.description[:250]}"
+            )
+        findings_block = "\n".join(findings_items) or "No findings recorded for this assessment."
+
+        raw_context = (
+            f"Assessment: {assessment.name}\n"
+            f"Target: {target.name if target else 'N/A'} ({target.base_url if target else 'N/A'})\n"
+            f"Scope Items: {len(scope_items)}\n"
+            f"Confirmed Count: {confirmed_count}\n"
+            f"Unverified Count: {unverified_count}\n"
+            f"False Positive Count: {false_positive_count}\n"
+            f"Findings:\n{findings_block}"
+        )
+
+        redacted = redact_text(
+            raw_context,
+            max_chars=settings.AI_MAX_INPUT_CHARS,
+            redact_internal_ips=settings.AI_REDACT_INTERNAL_IPS,
+        )
+        combined_hash = hashlib.sha256(f"combined:{redacted.text}".encode("utf-8")).hexdigest()
+
+        if not force:
+            cached_summary = self.repository.find_cached_analysis(
+                assessment_id=assessment_id,
+                function=AIFunction.SUMMARIZE,
+                input_hash=combined_hash,
+                prompt_version=PROMPT_VERSION,
+            )
+            cached_prio = self.repository.find_cached_analysis(
+                assessment_id=assessment_id,
+                function=AIFunction.PRIORITIZE,
+                input_hash=combined_hash,
+                prompt_version=PROMPT_VERSION,
+            )
+            if cached_summary and cached_prio:
+                return CombinedSummaryPrioritizeRead(
+                    summary=self._to_read_dto(cached_summary),
+                    prioritization=self._to_read_dto(cached_prio),
+                )
+
+        self._assert_quota(assessment_id, user)
+
+        summary_analysis = self.repository.create(
+            AIAnalysis(
+                assessment_id=assessment_id,
+                function=AIFunction.SUMMARIZE,
+                status=AIAnalysisStatus.PENDING,
+                requested_by=user.id,
+                model=settings.GEMINI_MODEL,
+                prompt_version=PROMPT_VERSION,
+                prompt_summary=f"Combined executive summary for assessment {assessment_id} ({confirmed_count} confirmed)",
+                input_hash=combined_hash,
+                redaction_report=redacted.report.to_dict(),
+            )
+        )
+        prioritize_analysis = self.repository.create(
+            AIAnalysis(
+                assessment_id=assessment_id,
+                function=AIFunction.PRIORITIZE,
+                status=AIAnalysisStatus.PENDING,
+                requested_by=user.id,
+                model=settings.GEMINI_MODEL,
+                prompt_version=PROMPT_VERSION,
+                prompt_summary=f"Combined risk prioritization for assessment {assessment_id} ({len(findings)} findings)",
+                input_hash=combined_hash,
+                redaction_report=redacted.report.to_dict(),
+            )
+        )
+
+        self._audit_start(summary_analysis, user)
+        self._audit_start(prioritize_analysis, user)
+
+        if background_tasks is not None:
+            background_tasks.add_task(
+                _execute_combined_summary_prioritize_background_worker,
+                summary_analysis.id,
+                prioritize_analysis.id,
+            )
+        else:
+            self._run_combined_summary_prioritize_pipeline(
+                summary_analysis.id,
+                prioritize_analysis.id,
+            )
+            refreshed_summary = self.repository.get_by_id(summary_analysis.id) or summary_analysis
+            refreshed_prio = self.repository.get_by_id(prioritize_analysis.id) or prioritize_analysis
+            return CombinedSummaryPrioritizeRead(
+                summary=self._to_read_dto(refreshed_summary),
+                prioritization=self._to_read_dto(refreshed_prio),
+            )
+
+        return CombinedSummaryPrioritizeRead(
+            summary=self._to_read_dto(summary_analysis),
+            prioritization=self._to_read_dto(prioritize_analysis),
+        )
 
     # =========================================================================
     # Retrieval, Review, and Candidate Promotion
@@ -884,6 +1026,151 @@ class AIAnalysisService:
         analysis.input_tokens = in_tok
         analysis.output_tokens = out_tok
         analysis.latency_ms = lat
+
+    def _run_combined_summary_prioritize_pipeline(
+        self,
+        summary_id: uuid.UUID,
+        prioritize_id: uuid.UUID,
+    ) -> None:
+        """Execute combined summary + prioritization in one Gemini call and update both records."""
+        summary_analysis = self.repository.get_by_id(summary_id)
+        prioritize_analysis = self.repository.get_by_id(prioritize_id)
+        if not summary_analysis or not prioritize_analysis:
+            return
+
+        try:
+            template = _load_prompt_template("summary_and_prioritize")
+            assessment = self.assessment_service.get_assessment(summary_analysis.assessment_id)
+            if not assessment:
+                raise NotFoundException("Assessment", summary_analysis.assessment_id)
+
+            target = self.target_service.get_target(assessment.target_id)
+            scope_items = self.target_service.list_scope_items(assessment.target_id) if target else []
+            findings = self.finding_service.list_findings(summary_analysis.assessment_id, limit=200)
+            valid_finding_ids = {str(f.id) for f in findings}
+
+            confirmed_count = sum(1 for f in findings if f.status == FindingStatus.CONFIRMED)
+            unverified_count = sum(1 for f in findings if f.status == FindingStatus.UNVERIFIED)
+            false_positive_count = sum(1 for f in findings if f.status == FindingStatus.FALSE_POSITIVE)
+
+            findings_snippets = []
+            for f in findings:
+                findings_snippets.append(
+                    f"- [{f.status.value.upper()}] Finding ID: {f.id}\n"
+                    f"  Title: {f.title}\n  Category: {f.category}\n"
+                    f"  Effective Severity: {f.effective_severity.value}\n"
+                    f"  URL: {f.affected_url or 'N/A'}\n  Description: {f.description[:300]}"
+                )
+            findings_data = "\n".join(findings_snippets) or "No findings recorded."
+
+            prompt_body = template.format(
+                assessment_id=assessment.id,
+                assessment_name=assessment.name,
+                target_name=target.name if target else "Unknown",
+                target_base_url=target.base_url if target else "N/A",
+                scope_overview=f"{len(scope_items)} assets configured in scope",
+                confirmed_count=confirmed_count,
+                unverified_count=unverified_count,
+                false_positive_count=false_positive_count,
+                total_findings=len(findings),
+                findings_data=findings_data,
+            )
+            redacted_prompt = redact_text(
+                prompt_body,
+                max_chars=settings.AI_MAX_INPUT_CHARS,
+                redact_internal_ips=settings.AI_REDACT_INTERNAL_IPS,
+            )
+
+            _, response_dict, in_tok, out_tok, lat = call_gemini_api(
+                redacted_prompt=redacted_prompt,
+                system_instruction=(
+                    "You are a Principal Security Auditor and Offensive Security Consultant. "
+                    "Ground the executive summary strictly in [CONFIRMED] findings only, and rank "
+                    "discovered findings using only provided finding IDs."
+                ),
+                response_schema=SummaryAndPrioritizeResponse,
+                on_api_call=lambda: self._record_api_call(summary_analysis),
+            )
+
+            disclaimer = response_dict.get(
+                "disclaimer",
+                "AI-generated. Must be verified by an assessor against the evidence.",
+            )
+
+            summary_json = {
+                "executive_summary": response_dict.get("executive_summary", ""),
+                "scope_and_method": response_dict.get("scope_and_method", ""),
+                "key_risks": response_dict.get("key_risks", []),
+                "recommended_next_steps": response_dict.get("recommended_next_steps", []),
+                "caveats": response_dict.get("summary_caveats", []),
+                "confidence": response_dict.get("summary_confidence", "medium"),
+                "ai_generated": True,
+                "disclaimer": disclaimer,
+            }
+
+            prioritize_json = {
+                "overall_risk_narrative": response_dict.get("overall_risk_narrative", ""),
+                "prioritized_findings": response_dict.get("prioritized_findings", []),
+                "caveats": response_dict.get("prioritization_caveats", []),
+                "confidence": response_dict.get("prioritization_confidence", "medium"),
+                "ai_generated": True,
+                "disclaimer": disclaimer,
+            }
+            self._ground_prioritization(prioritize_json, valid_finding_ids)
+
+            summary_analysis.response_json = summary_json
+            summary_analysis.input_tokens = in_tok
+            summary_analysis.output_tokens = out_tok
+            summary_analysis.latency_ms = lat
+            summary_analysis.status = AIAnalysisStatus.COMPLETED
+            self.repository.update(summary_analysis)
+
+            prioritize_analysis.response_json = prioritize_json
+            prioritize_analysis.input_tokens = 0
+            prioritize_analysis.output_tokens = 0
+            prioritize_analysis.latency_ms = lat
+            prioritize_analysis.status = AIAnalysisStatus.COMPLETED
+            self.repository.update(prioritize_analysis)
+
+            for record in (summary_analysis, prioritize_analysis):
+                self.audit_service.log_action(
+                    action="ai_analysis_completed",
+                    detail={
+                        "analysis_id": str(record.id),
+                        "function": record.function.value,
+                        "model": record.model,
+                        "input_tokens": record.input_tokens,
+                        "output_tokens": record.output_tokens,
+                        "latency_ms": record.latency_ms,
+                        "combined_call": True,
+                    },
+                    user_id=record.requested_by,
+                )
+
+        except Exception as exc:
+            cleaned_err = str(exc)
+            if settings.GEMINI_API_KEY:
+                cleaned_err = cleaned_err.replace(settings.GEMINI_API_KEY, "[REDACTED_API_KEY]")
+            logger.error(
+                "Combined AI analysis pipeline failed (%s, %s): %s",
+                summary_id,
+                prioritize_id,
+                cleaned_err,
+            )
+            for record in (summary_analysis, prioritize_analysis):
+                record.status = AIAnalysisStatus.FAILED
+                record.error = cleaned_err
+                self.repository.update(record)
+                self.audit_service.log_action(
+                    action="ai_analysis_failed",
+                    detail={
+                        "analysis_id": str(record.id),
+                        "function": record.function.value,
+                        "error_class": exc.__class__.__name__,
+                        "combined_call": True,
+                    },
+                    user_id=record.requested_by,
+                )
 
     # =========================================================================
     # Citation & Grounding Validators

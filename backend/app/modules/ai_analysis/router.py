@@ -16,6 +16,7 @@ from app.modules.ai_analysis.models import (
 )
 from app.modules.ai_analysis.schemas import (
     AIAnalysisRead,
+    CombinedSummaryPrioritizeRead,
     AIStatusRead,
     PromoteSuggestionRequest,
     ReviewAnalysisRequest,
@@ -120,6 +121,28 @@ def summarize_assessment(
     """Draft an executive summary grounded exclusively in confirmed assessment findings."""
     service = AIAnalysisService(db)
     return service.trigger_executive_summary(
+        assessment_id=assessment_id,
+        user=current_user,
+        force=force,
+        background_tasks=background_tasks,
+    )
+
+
+@router.post(
+    "/assessments/{assessment_id}/ai/summary-and-prioritize",
+    response_model=CombinedSummaryPrioritizeRead,
+    status_code=status.HTTP_202_ACCEPTED,
+)
+def summarize_and_prioritize_assessment(
+    assessment_id: uuid.UUID,
+    force: bool = Query(default=False, description="Bypass cache and force re-analysis"),
+    background_tasks: BackgroundTasks = None,
+    current_user: User = Depends(require_roles("assessor", "admin")),
+    db: Session = Depends(get_db),
+) -> CombinedSummaryPrioritizeRead:
+    """Generate both Executive Summary and Risk Prioritization in a single Gemini API call."""
+    service = AIAnalysisService(db)
+    return service.trigger_summary_and_prioritize(
         assessment_id=assessment_id,
         user=current_user,
         force=force,

@@ -3,6 +3,7 @@ import { aiApi, AIAnalysesListParams } from "./api";
 import type {
   AIStatusRead,
   AIAnalysisRead,
+  CombinedSummaryPrioritizeRead,
   PromoteSuggestionRequest,
   ReviewAnalysisRequest,
   FindingRead,
@@ -96,6 +97,18 @@ export function useSummarizeAssessment(assessmentId: string) {
     mutationFn: ({ force }) => aiApi.summarizeAssessment(assessmentId, force),
     onSuccess: (data) => {
       queryClient.setQueryData(aiKeys.analysis(data.id), data);
+      queryClient.invalidateQueries({ queryKey: aiKeys.analyses() });
+    },
+  });
+}
+
+export function useSummarizeAndPrioritize(assessmentId: string) {
+  const queryClient = useQueryClient();
+  return useMutation<CombinedSummaryPrioritizeRead, ApiError, { force?: boolean }>({
+    mutationFn: ({ force }) => aiApi.summarizeAndPrioritize(assessmentId, force),
+    onSuccess: (data) => {
+      queryClient.setQueryData(aiKeys.analysis(data.summary.id), data.summary);
+      queryClient.setQueryData(aiKeys.analysis(data.prioritization.id), data.prioritization);
       queryClient.invalidateQueries({ queryKey: aiKeys.analyses() });
     },
   });

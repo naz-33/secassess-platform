@@ -9,7 +9,7 @@ import { Button } from "../../../components/Button";
 import { LoadingState, ErrorState } from "../../../components/StatusStates";
 import { PrioritizeResult } from "../../ai/components/PrioritizeResult";
 import { ExecutiveSummaryResult } from "../../ai/components/ExecutiveSummaryResult";
-import { usePrioritizeFindings, useSummarizeAssessment, useAIStatus } from "../../ai/hooks";
+import { useSummarizeAndPrioritize, useAIStatus } from "../../ai/hooks";
 import { RequireRole } from "../../../auth/RequireRole";
 import { useToast } from "../../../components/Toast";
 import type { FindingSeverity, FindingStatus, FindingSource, AIAnalysisRead } from "../../../api/types";
@@ -26,8 +26,7 @@ export function FindingsListPage({ assessmentId }: FindingsListPageProps) {
   const { data: aiStatus } = useAIStatus();
   const isAiConfigured = Boolean(aiStatus?.configured && aiStatus?.enabled);
 
-  const prioritizeMutation = usePrioritizeFindings(assessmentId);
-  const summarizeMutation = useSummarizeAssessment(assessmentId);
+  const combinedAiMutation = useSummarizeAndPrioritize(assessmentId);
 
   const [activePrioritizeAnalysis, setActivePrioritizeAnalysis] = useState<AIAnalysisRead | null>(null);
   const [activeSummaryAnalysis, setActiveSummaryAnalysis] = useState<AIAnalysisRead | null>(null);
@@ -79,32 +78,22 @@ export function FindingsListPage({ assessmentId }: FindingsListPageProps) {
 
   const categories = Array.from(new Set((findings || []).map((f) => f.category))).filter(Boolean);
 
-  const handlePrioritize = async (force = false) => {
+  const handleSummaryAndPrioritize = async (force = false) => {
     try {
       setAiError(null);
-      const res = await prioritizeMutation.mutateAsync({ force });
-      setActivePrioritizeAnalysis(res);
-      success(force ? "Prioritization rerun triggered." : "AI risk prioritization ready.");
+      const res = await combinedAiMutation.mutateAsync({ force });
+      setActiveSummaryAnalysis(res.summary);
+      setActivePrioritizeAnalysis(res.prioritization);
+      success(
+        force
+          ? "Executive summary & risk priorities regenerated (1 AI call)."
+          : "Executive summary & risk priorities ready (1 AI call)."
+      );
     } catch (err: unknown) {
       if (err instanceof ApiError) {
         setAiError(err.message);
       } else {
-        setAiError("Failed to prioritize findings.");
-      }
-    }
-  };
-
-  const handleSummarize = async (force = false) => {
-    try {
-      setAiError(null);
-      const res = await summarizeMutation.mutateAsync({ force });
-      setActiveSummaryAnalysis(res);
-      success(force ? "Executive summary regenerated." : "AI executive summary drafted.");
-    } catch (err: unknown) {
-      if (err instanceof ApiError) {
-        setAiError(err.message);
-      } else {
-        setAiError("Failed to draft executive summary.");
+        setAiError("Failed to generate executive summary and risk prioritization.");
       }
     }
   };
@@ -123,33 +112,23 @@ export function FindingsListPage({ assessmentId }: FindingsListPageProps) {
           </p>
         </div>
 
-        {/* AI Action Buttons */}
+        {/* Combined AI Action Button (1 LLM call for both Summary & Risk Priorities) */}
         <RequireRole roles={["admin", "assessor"]}>
           <div className="flex items-center gap-2">
             <Button
               size="sm"
-              variant="outline"
-              onClick={() => handlePrioritize(false)}
-              disabled={!isAiConfigured || prioritizeMutation.isPending}
-              isLoading={prioritizeMutation.isPending}
-              title={!isAiConfigured ? "AI not configured on server" : "Prioritize findings by risk and blast radius"}
-              className="text-xs h-8"
+              variant="secondary"
+              onClick={() => handleSummaryAndPrioritize(false)}
+              disabled={!isAiConfigured || combinedAiMutation.isPending}
+              isLoading={combinedAiMutation.isPending}
+              title={
+                !isAiConfigured
+                  ? "AI not configured on server"
+                  : "Generate executive summary and risk prioritization in a single AI call"
+              }
             >
-              <Sparkles className="h-3.5 w-3.5 text-purple-400 mr-1" />
-              <span>Prioritize Risks</span>
-            </Button>
-
-            <Button
-              size="sm"
-              variant="outline"
-              onClick={() => handleSummarize(false)}
-              disabled={!isAiConfigured || summarizeMutation.isPending}
-              isLoading={summarizeMutation.isPending}
-              title={!isAiConfigured ? "AI not configured on server" : "Draft executive summary of confirmed findings"}
-              className="text-xs h-8"
-            >
-              <Sparkles className="h-3.5 w-3.5 text-purple-400 mr-1" />
-              <span>Executive Summary</span>
+              <Sparkles className="h-4 w-4 text-cyan-400" />
+              <span>Summary &amp; Prioritize Risks</span>
             </Button>
           </div>
         </RequireRole>
@@ -168,39 +147,27 @@ export function FindingsListPage({ assessmentId }: FindingsListPageProps) {
         </div>
       )}
 
-      {/* Active AI Prioritize Panel */}
-      {activePrioritizeAnalysis && (
-        <div className="space-y-2">
+      {/* Active Combined AI Results */}
+      {(activePrioritizeAnalysis || activeSummaryAnalysis) && (
+        <div className="space-y-4">
           <div className="flex justify-end">
             <Button
               size="sm"
               variant="ghost"
-              onClick={() => handlePrioritize(true)}
-              className="text-xs h-7 gap-1 text-purple-300 hover:text-white"
+              onClick={() => handleSummaryAndPrioritize(true)}
+              disabled={combinedAiMutation.isPending}
+              className="text-xs text-cyan-300 hover:text-white"
             >
-              <RefreshCw className="h-3 w-3 mr-1" />
-              <span>Rerun Prioritization (force=true)</span>
+              <RefreshCw className="h-3.5 w-3.5" />
+              <span>Regenerate Summary &amp; Risks (force=true)</span>
             </Button>
           </div>
-          <PrioritizeResult analysis={activePrioritizeAnalysis} assessmentId={assessmentId} />
-        </div>
-      )}
-
-      {/* Active AI Summary Panel */}
-      {activeSummaryAnalysis && (
-        <div className="space-y-2">
-          <div className="flex justify-end">
-            <Button
-              size="sm"
-              variant="ghost"
-              onClick={() => handleSummarize(true)}
-              className="text-xs h-7 gap-1 text-purple-300 hover:text-white"
-            >
-              <RefreshCw className="h-3 w-3 mr-1" />
-              <span>Regenerate Summary (force=true)</span>
-            </Button>
-          </div>
-          <ExecutiveSummaryResult analysis={activeSummaryAnalysis} />
+          {activeSummaryAnalysis && (
+            <ExecutiveSummaryResult analysis={activeSummaryAnalysis} />
+          )}
+          {activePrioritizeAnalysis && (
+            <PrioritizeResult analysis={activePrioritizeAnalysis} assessmentId={assessmentId} />
+          )}
         </div>
       )}
 

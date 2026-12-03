@@ -49,6 +49,11 @@ export type NoteEvidenceCreate = Schemas["NoteEvidenceCreate"];
 
 export type AIStatusRead = Schemas["AIStatusRead"];
 export type AIAnalysisRead = Schemas["AIAnalysisRead"];
+
+export interface CombinedSummaryPrioritizeRead {
+  summary: AIAnalysisRead;
+  prioritization: AIAnalysisRead;
+}
 export type AIFunction = Schemas["AIFunction"];
 export type AIAnalysisStatus = Schemas["AIAnalysisStatus"];
 export type AIReviewStatus = Schemas["AIReviewStatus"];
