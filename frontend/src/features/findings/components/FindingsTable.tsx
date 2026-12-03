@@ -23,7 +23,7 @@ export function FindingsTable({ findings, assessmentId, showAssessmentColumn = f
   }
 
   return (
-    <div className="overflow-x-auto rounded-lg border border-slate-800 bg-slate-900/60">
+    <div className="overflow-x-auto rounded border border-slate-800 bg-slate-900/60">
       <table className="w-full text-left border-collapse text-xs">
         <thead>
           <tr className="border-b border-slate-800 bg-slate-950/60 text-slate-400 uppercase tracking-wider font-semibold">

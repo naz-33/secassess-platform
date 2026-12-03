@@ -109,7 +109,7 @@ export function AssetsTable({ assessmentId }: AssetsTableProps) {
           description="Discovered network hosts, open ports, application banners, and endpoints will appear here after running scans."
         />
       ) : (
-        <div className="overflow-hidden rounded-lg border border-slate-800 bg-slate-900/60 shadow">
+        <div className="overflow-hidden rounded border border-slate-800 bg-slate-900/60 shadow">
           <table className="min-w-full divide-y divide-slate-800 text-left text-sm">
             <thead className="bg-slate-900 text-xs font-semibold uppercase tracking-wider text-slate-400">
               <tr>

@@ -27,8 +27,12 @@ export async function fetchAssessmentScans(assessmentId: string): Promise<ScanRe
   return apiClient<ScanRead[]>(`/api/v1/assessments/${assessmentId}/scans`);
 }
 
-export async function fetchScanDetail(assessmentId: string, scanId: string): Promise<ScanRead> {
-  return apiClient<ScanRead>(`/api/v1/assessments/${assessmentId}/scans/${scanId}`);
+export async function fetchScanDetail(
+  assessmentId: string,
+  scanId: string,
+  signal?: AbortSignal
+): Promise<ScanRead> {
+  return apiClient<ScanRead>(`/api/v1/assessments/${assessmentId}/scans/${scanId}`, { signal });
 }
 
 export async function triggerReconScan(

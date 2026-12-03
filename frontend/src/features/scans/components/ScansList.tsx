@@ -20,7 +20,7 @@ export function ScansList({ assessmentId }: ScansListProps) {
     return (
       <EmptyState
         title="No scans executed yet"
-        description="Launch an Nmap reconnaissance scan, DNS query, or Web assessment above to gather data."
+        description="Launch reconnaissance or web assessment scans above to gather target and vulnerability data."
       />
     );
   }
@@ -74,7 +74,7 @@ export function ScansList({ assessmentId }: ScansListProps) {
 
   return (
     <div className="space-y-4">
-      <div className="overflow-hidden rounded-lg border border-slate-800 bg-slate-900/60 shadow">
+      <div className="overflow-hidden rounded border border-slate-800 bg-slate-900/60 shadow">
         <table className="min-w-full divide-y divide-slate-800 text-left text-sm">
           <thead className="bg-slate-900 text-xs font-semibold uppercase tracking-wider text-slate-400">
             <tr>

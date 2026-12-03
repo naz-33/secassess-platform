@@ -11,7 +11,6 @@ import {
   LogOut,
   Menu,
   X,
-  AlertOctagon,
 } from "lucide-react";
 import { useAuth } from "../auth";
 import { Badge } from "../components/Badge";
@@ -55,10 +54,12 @@ export function AppShell() {
           {/* Logo / Header */}
           <div className="flex items-center h-16 shrink-0 px-5 border-b border-slate-800">
             <div className="flex items-center space-x-2.5">
-              <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-cyan-600/20 border border-cyan-500/40 text-cyan-400">
-                <Shield className="h-5 w-5" />
-              </div>
-              <span className="font-bold text-base tracking-tight text-white">SecAssess</span>
+              <img
+                src="/prism-logo.png"
+                alt="PRISM"
+                className="h-10 w-10 object-contain"
+              />
+              <span className="font-bold text-base tracking-tight text-white">PRISM</span>
             </div>
           </div>
 
@@ -143,7 +144,7 @@ export function AppShell() {
       </aside>
 
       {/* Main Content Area */}
-      <div className="flex flex-col flex-1 min-w-0 overflow-hidden">
+      <div className="flex min-h-0 flex-1 min-w-0 flex-col overflow-hidden">
         {/* Top Header Notice Bar */}
         <header className="h-14 border-b border-slate-800 bg-slate-900/60 px-4 sm:px-6 flex items-center justify-between shrink-0">
           <div className="flex items-center space-x-3">
@@ -154,11 +155,6 @@ export function AppShell() {
             >
               {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             </button>
-            {/* Mandatory authorized testing notice */}
-            <div className="flex items-center space-x-2 text-xs font-medium text-amber-400/90 bg-amber-950/30 px-3 py-1 rounded border border-amber-900/50">
-              <AlertOctagon className="h-3.5 w-3.5 shrink-0" />
-              <span>Authorized testing only: synthetic data on approved targets</span>
-            </div>
           </div>
 
           <div className="flex items-center space-x-3">
@@ -209,7 +205,7 @@ export function AppShell() {
         )}
 
         {/* Main Routed Page Content */}
-        <main className="flex-1 overflow-y-auto p-4 sm:p-6 lg:p-8">
+        <main className="min-h-0 flex-1 overflow-y-auto p-4 sm:p-6 lg:p-8">
           <Outlet />
         </main>
       </div>

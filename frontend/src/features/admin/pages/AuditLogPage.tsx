@@ -161,7 +161,7 @@ export function AuditLogPage() {
       </div>
 
       {/* Logs Table (Read-Only) */}
-      <div className="rounded-lg border border-slate-800 bg-slate-900/60 overflow-hidden">
+      <div className="rounded border border-slate-800 bg-slate-900/60 overflow-hidden">
         {logs && logs.length > 0 ? (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
