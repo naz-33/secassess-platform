@@ -581,11 +581,11 @@ export function ScanLauncher({
           <div
             role="status"
             aria-live="polite"
-            className="rounded border border-sky-500/30 bg-sky-950/20 p-3.5 text-xs text-sky-100 space-y-2"
+            className="rounded-xl border-l-4 border-cyan-400 bg-cyan-500/10 p-4 text-xs text-cyan-100 space-y-2"
           >
             <div className="flex items-center justify-between gap-2">
               <div className="flex items-center space-x-2">
-                <Loader2 className="h-4 w-4 text-sky-400 animate-spin shrink-0" />
+                <Loader2 className="h-4 w-4 text-cyan-400 animate-spin shrink-0" />
                 <span className="font-semibold">
                   Step {reconSequence.currentStepIndex + 1} of {reconSequence.steps.length}:{" "}
                   {RECON_TOOL_LABELS[reconSequence.currentTool]}
@@ -604,14 +604,14 @@ export function ScanLauncher({
                 return (
                   <span
                     key={stepTool}
-                    className={`inline-flex items-center gap-1 rounded border px-2 py-0.5 text-[11px] font-mono ${
+                    className={`inline-flex items-center gap-1 rounded-md px-2.5 py-1 text-[11px] font-mono ${
                       doneStatus === "completed"
-                        ? "border-emerald-500/30 bg-emerald-950/30 text-emerald-300"
+                        ? "bg-emerald-500/20 text-emerald-300"
                         : doneStatus === "failed" || doneStatus === "rejected"
-                        ? "border-rose-500/30 bg-rose-950/30 text-rose-300"
+                        ? "bg-rose-500/20 text-rose-300"
                         : isActiveStep
-                        ? "border-sky-500/40 bg-sky-950/40 text-sky-200"
-                        : "border-white/10 bg-white/[0.03] text-slate-400"
+                        ? "bg-cyan-500/20 text-cyan-200"
+                        : "bg-surface-elevated text-slate-400"
                     }`}
                   >
                     {doneStatus === "completed" && <CheckCircle2 className="h-3 w-3" />}
@@ -640,7 +640,7 @@ export function ScanLauncher({
           Object.keys(reconSequence.stepResults).length > 0 && (
             <div
               role="status"
-              className="rounded border border-emerald-500/25 bg-emerald-950/15 p-3 text-xs text-emerald-200 flex flex-wrap items-center justify-between gap-2"
+              className="rounded-xl border-l-4 border-emerald-400 bg-emerald-500/10 p-3.5 text-xs text-emerald-200 flex flex-wrap items-center justify-between gap-2"
             >
               <div className="flex items-center gap-2">
                 <CheckCircle2 className="h-4 w-4 text-emerald-400 shrink-0" />
@@ -669,7 +669,7 @@ export function ScanLauncher({
         {reconSequence.error && (
           <div
             role="alert"
-            className="rounded border border-rose-500/30 bg-rose-950/25 p-3 text-xs text-rose-200 flex items-center justify-between gap-3"
+            className="rounded-xl border-l-4 border-rose-400 bg-rose-500/10 p-3.5 text-xs text-rose-200 flex items-center justify-between gap-3"
           >
             <div className="flex items-center space-x-2">
               <XCircle className="h-4 w-4 text-rose-400 shrink-0" />
@@ -829,7 +829,7 @@ export function ScanLauncher({
         {webError && (
           <div
             role="alert"
-            className="rounded border border-rose-500/30 bg-rose-950/25 p-3 text-xs text-rose-200 flex items-center justify-between gap-3"
+            className="rounded-xl border-l-4 border-rose-400 bg-rose-500/10 p-3.5 text-xs text-rose-200 flex items-center justify-between gap-3"
           >
             <div className="flex items-center space-x-2">
               <XCircle className="h-4 w-4 text-rose-400 shrink-0" />

@@ -105,7 +105,7 @@ export function FindingDetailPage() {
       {isAiProposed && (
         <div
           role="alert"
-          className="p-4 rounded-lg bg-purple-950/40 border border-purple-800/80 text-xs text-purple-200 flex items-start gap-3"
+          className="p-4 rounded-xl border-l-4 border-indigo-400 bg-indigo-500/10 text-xs text-indigo-100 flex items-start gap-3"
         >
           <Bot className="h-5 w-5 text-purple-400 shrink-0 mt-0.5" aria-hidden="true" />
           <div className="space-y-1">
@@ -125,7 +125,7 @@ export function FindingDetailPage() {
       )}
 
       {/* Finding Header */}
-      <div className="border-b border-slate-800 pb-5 space-y-3">
+      <div className="pb-2 space-y-3">
         <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
           <div className="space-y-2">
             <h1 className="text-2xl font-bold tracking-tight text-slate-100">
@@ -161,7 +161,7 @@ export function FindingDetailPage() {
 
       {/* AI error alert if any */}
       {aiError && (
-        <div role="alert" className="p-3 rounded bg-rose-950/50 border border-rose-800 text-xs text-rose-300 flex items-center justify-between">
+        <div role="alert" className="p-3.5 rounded-xl border-l-4 border-rose-400 bg-rose-500/10 text-xs text-rose-200 flex items-center justify-between">
           <div className="flex items-center gap-2">
             <AlertCircle className="h-4 w-4 shrink-0" />
             <span>{aiError}</span>
@@ -174,14 +174,14 @@ export function FindingDetailPage() {
 
       {/* AI Explanation Panel */}
       {displayedExplainAnalysis?.status === "pending" && (
-        <div role="status" className="p-4 rounded-lg border border-purple-800/60 bg-purple-950/20 text-xs text-purple-300 flex items-center gap-2.5">
-          <Clock className="h-4 w-4 animate-spin text-purple-400 shrink-0" />
+        <div role="status" className="p-4 rounded-xl border-l-4 border-indigo-400 bg-indigo-500/10 text-xs text-indigo-200 flex items-center gap-2.5">
+          <Clock className="h-4 w-4 animate-spin text-indigo-400 shrink-0" />
           <span>AI deep explanation and remediation guidance is generating in the background...</span>
         </div>
       )}
 
       {displayedExplainAnalysis?.status === "failed" && (
-        <div role="alert" className="p-3 rounded bg-rose-950/50 border border-rose-800 text-xs text-rose-300">
+        <div role="alert" className="p-3.5 rounded-xl border-l-4 border-rose-400 bg-rose-500/10 text-xs text-rose-200">
           AI explanation failed: {displayedExplainAnalysis.error || "The provider returned no usable result. Check the key, quota, and connection, then retry."}
         </div>
       )}
@@ -209,7 +209,7 @@ export function FindingDetailPage() {
         {/* Left Column (2/3): Details, Remediation, Evidence */}
         <div className="lg:col-span-2 space-y-6">
           {/* Finding Details Card */}
-          <div className="rounded-lg border border-slate-800 bg-slate-900/60 p-5 space-y-4">
+          <div className="rounded-2xl bg-surface p-6 space-y-4">
             <h2 className="text-sm font-bold uppercase tracking-wider text-slate-400">
               Technical Description
             </h2>
@@ -218,22 +218,22 @@ export function FindingDetailPage() {
             </p>
 
             {/* Standard vulnerability tags */}
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-3 border-t border-slate-800/80 text-xs">
-              <div className="p-2 rounded bg-slate-950/60 border border-slate-800">
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2 text-xs">
+              <div className="p-3 rounded-lg bg-surface-inset">
                 <span className="text-[10px] text-slate-500 uppercase block font-mono">WSTG ID</span>
-                <span className="font-mono text-slate-300 font-medium">{finding.wstg_id || "—"}</span>
+                <span className="font-mono text-slate-200 font-medium">{finding.wstg_id || "—"}</span>
               </div>
-              <div className="p-2 rounded bg-slate-950/60 border border-slate-800">
+              <div className="p-3 rounded-lg bg-surface-inset">
                 <span className="text-[10px] text-slate-500 uppercase block font-mono">OWASP Top 10</span>
-                <span className="font-mono text-slate-300 font-medium">{finding.owasp_top10 || "—"}</span>
+                <span className="font-mono text-slate-200 font-medium">{finding.owasp_top10 || "—"}</span>
               </div>
-              <div className="p-2 rounded bg-slate-950/60 border border-slate-800">
+              <div className="p-3 rounded-lg bg-surface-inset">
                 <span className="text-[10px] text-slate-500 uppercase block font-mono">CWE</span>
-                <span className="font-mono text-slate-300 font-medium">{finding.cwe || "—"}</span>
+                <span className="font-mono text-slate-200 font-medium">{finding.cwe || "—"}</span>
               </div>
-              <div className="p-2 rounded bg-slate-950/60 border border-slate-800">
+              <div className="p-3 rounded-lg bg-surface-inset">
                 <span className="text-[10px] text-slate-500 uppercase block font-mono">Fingerprint</span>
-                <span className="font-mono text-slate-300 font-medium truncate block" title={finding.fingerprint || ""}>
+                <span className="font-mono text-slate-200 font-medium truncate block" title={finding.fingerprint || ""}>
                   {finding.fingerprint ? `${finding.fingerprint.slice(0, 10)}...` : "—"}
                 </span>
               </div>
@@ -241,15 +241,15 @@ export function FindingDetailPage() {
 
             {/* Affected URL */}
             <div className="pt-2 text-xs">
-              <span className="text-slate-500 uppercase text-[10px] font-mono block">Affected Asset / Endpoint:</span>
-              <p className="font-mono text-cyan-400 break-all bg-slate-950/70 p-2 rounded mt-1 border border-slate-800">
+              <span className="text-slate-400 uppercase text-[10px] font-mono block">Affected Asset / Endpoint:</span>
+              <p className="font-mono text-cyan-400 break-all bg-surface-inset p-3 rounded-lg mt-1">
                 {finding.affected_url || "Target-wide or unassigned"}
               </p>
             </div>
 
             {/* Suggested Remediation */}
             {finding.remediation && (
-              <div className="p-3.5 rounded-md bg-slate-950/70 border border-slate-800 text-xs space-y-1">
+              <div className="p-4 rounded-xl bg-surface-inset text-xs space-y-1">
                 <span className="text-[10px] uppercase font-bold text-slate-400 block tracking-wider">
                   Suggested Remediation:
                 </span>
@@ -273,7 +273,7 @@ export function FindingDetailPage() {
           <RequireRole
             roles={["admin", "assessor"]}
             fallback={
-              <div className="p-4 rounded-lg bg-slate-900/60 border border-slate-800 text-xs text-slate-400">
+              <div className="p-5 rounded-2xl bg-surface text-xs text-slate-400">
                 <p className="font-semibold text-slate-300">Read-Only Mode</p>
                 <p className="text-[11px] mt-1">
                   You are logged in as a Viewer. Only Assessors and Administrators can record verification decisions or change severities.

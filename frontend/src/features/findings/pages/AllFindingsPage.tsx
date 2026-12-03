@@ -99,47 +99,50 @@ export function AllFindingsPage() {
   }
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-6 max-w-7xl mx-auto">
       {/* Page Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b border-slate-800 pb-5">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div className="space-y-1">
-          <div className="flex items-center space-x-2 text-cyan-400 text-xs font-medium uppercase tracking-wider">
+          <div className="flex items-center space-x-2 text-cyan-400 text-xs font-semibold uppercase tracking-wider">
             <Terminal className="h-4 w-4" />
             <span>Vulnerability Management</span>
           </div>
-          <h1 className="text-xl sm:text-2xl font-bold text-slate-100">Findings & Verification</h1>
+          <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">Findings & Verification</h1>
           <p className="text-xs sm:text-sm text-slate-400">
             Track unverified candidate findings, triage vulnerability severities, and record verified results.
           </p>
         </div>
       </div>
 
-      {/* View Switcher Tabs */}
-      <div className="border-b border-slate-800">
-        <nav className="flex space-x-6 text-sm font-medium">
-          <button
-            onClick={() => setActiveTab("assessments")}
-            className={`flex items-center space-x-2 border-b-2 py-3 px-1 transition-colors ${activeTab === "assessments"
-                ? "border-cyan-500 text-cyan-400"
-                : "border-transparent text-slate-400 hover:border-slate-700 hover:text-slate-200"
-              }`}
-          >
-            <Layers className="h-4 w-4" />
-            <span>Assessments Queue</span>
-          </button>
+      {/* View Switcher Tabs (Borderless Segmented Control) */}
+      <nav
+        aria-label="Findings views"
+        className="flex flex-wrap items-center gap-1.5 bg-surface p-1.5 rounded-xl w-fit"
+      >
+        <button
+          onClick={() => setActiveTab("assessments")}
+          className={`flex items-center space-x-2 rounded-lg py-2 px-4 text-sm font-medium transition-colors ${
+            activeTab === "assessments"
+              ? "bg-cyan-500 text-slate-950 font-semibold"
+              : "text-slate-300 hover:bg-surface-elevated hover:text-white"
+          }`}
+        >
+          <Layers className="h-4 w-4" />
+          <span>Assessments Queue</span>
+        </button>
 
-          <button
-            onClick={() => setActiveTab("all")}
-            className={`flex items-center space-x-2 border-b-2 py-3 px-1 transition-colors ${activeTab === "all"
-                ? "border-cyan-500 text-cyan-400"
-                : "border-transparent text-slate-400 hover:border-slate-700 hover:text-slate-200"
-              }`}
-          >
-            <Terminal className="h-4 w-4" />
-            <span>All Findings Feed ({findings?.length || 0})</span>
-          </button>
-        </nav>
-      </div>
+        <button
+          onClick={() => setActiveTab("all")}
+          className={`flex items-center space-x-2 rounded-lg py-2 px-4 text-sm font-medium transition-colors ${
+            activeTab === "all"
+              ? "bg-cyan-500 text-slate-950 font-semibold"
+              : "text-slate-300 hover:bg-surface-elevated hover:text-white"
+          }`}
+        >
+          <Terminal className="h-4 w-4" />
+          <span>All Findings Feed ({findings?.length || 0})</span>
+        </button>
+      </nav>
 
       {/* Tab 1: Assessments Verification Queue */}
       {activeTab === "assessments" && (
@@ -156,32 +159,32 @@ export function AllFindingsPage() {
               description="Create an assessment and launch scans to start discovering findings."
             />
           ) : (
-            <div className="rounded border border-slate-800 bg-slate-900/60 overflow-hidden">
+            <div className="rounded-2xl bg-surface overflow-hidden">
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-xs">
-                  <thead className="bg-slate-950/70 border-b border-slate-800 text-slate-400">
+                  <thead className="bg-surface-inset text-slate-400">
                     <tr>
-                      <th className="py-3 px-4 font-semibold uppercase tracking-wider">Assessment</th>
-                      <th className="py-3 px-4 font-semibold uppercase tracking-wider">Status</th>
-                      <th className="py-3 px-4 font-semibold uppercase tracking-wider text-right">
+                      <th className="py-3.5 px-4 font-semibold uppercase tracking-wider">Assessment</th>
+                      <th className="py-3.5 px-4 font-semibold uppercase tracking-wider">Status</th>
+                      <th className="py-3.5 px-4 font-semibold uppercase tracking-wider text-right">
                         Unverified
                       </th>
-                      <th className="py-3 px-4 font-semibold uppercase tracking-wider text-right">
+                      <th className="py-3.5 px-4 font-semibold uppercase tracking-wider text-right">
                         Confirmed
                       </th>
-                      <th className="py-3 px-4 font-semibold uppercase tracking-wider text-right">
+                      <th className="py-3.5 px-4 font-semibold uppercase tracking-wider text-right">
                         Total
                       </th>
-                      <th className="py-3 px-4 font-semibold uppercase tracking-wider text-right">
+                      <th className="py-3.5 px-4 font-semibold uppercase tracking-wider text-right">
                         Actions
                       </th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-800 text-slate-300">
+                  <tbody className="divide-y divide-white/[0.04] text-slate-300">
                     {(assessments || []).map((a: AssessmentRead) => {
                       const counts = countsPerAssessment[a.id] || { unverified: 0, confirmed: 0, total: 0 };
                       return (
-                        <tr key={a.id} className="hover:bg-slate-800/40 transition-colors">
+                        <tr key={a.id} className="hover:bg-surface-elevated/60 transition-colors">
                           <td className="py-3 px-4 font-medium text-slate-100">
                             <Link
                               to={`/assessments/${a.id}?tab=findings`}
@@ -200,7 +203,7 @@ export function AllFindingsPage() {
                           </td>
                           <td className="py-3 px-4 text-right">
                             {counts.unverified > 0 ? (
-                              <span className="inline-flex items-center space-x-1 font-mono text-amber-400 bg-amber-950/60 border border-amber-800 px-2 py-0.5 rounded">
+                              <span className="inline-flex items-center space-x-1 font-mono text-amber-300 bg-amber-500/20 px-2 py-0.5 rounded-md">
                                 <Clock className="h-3 w-3 mr-1" />
                                 {counts.unverified} unverified
                               </span>
@@ -210,7 +213,7 @@ export function AllFindingsPage() {
                           </td>
                           <td className="py-3 px-4 text-right">
                             {counts.confirmed > 0 ? (
-                              <span className="inline-flex items-center space-x-1 font-mono text-emerald-400 bg-emerald-950/60 border border-emerald-800 px-2 py-0.5 rounded">
+                              <span className="inline-flex items-center space-x-1 font-mono text-emerald-300 bg-emerald-500/20 px-2 py-0.5 rounded-md">
                                 <CheckCircle2 className="h-3 w-3 mr-1" />
                                 {counts.confirmed} confirmed
                               </span>

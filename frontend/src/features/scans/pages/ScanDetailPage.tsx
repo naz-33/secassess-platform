@@ -98,7 +98,7 @@ export function ScanDetailPage() {
           Back to Assessment
         </button>
 
-        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b border-slate-800 pb-5">
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-2">
           <div>
             <div className="flex items-center space-x-3">
               <h1 className="text-2xl font-bold tracking-tight text-slate-100 uppercase">
@@ -137,7 +137,7 @@ export function ScanDetailPage() {
 
       {/* AI error alert if any */}
       {aiError && (
-        <div role="alert" className="p-3 rounded bg-rose-950/50 border border-rose-800 text-xs text-rose-300 flex items-center justify-between">
+        <div role="alert" className="p-3.5 rounded-xl border-l-4 border-rose-400 bg-rose-500/10 text-xs text-rose-200 flex items-center justify-between">
           <div className="flex items-center gap-2">
             <AlertCircle className="h-4 w-4 shrink-0" />
             <span>{aiError}</span>
@@ -155,7 +155,7 @@ export function ScanDetailPage() {
         </p>
       )}
       {displayedInterpretAnalysis?.status === "failed" && (
-        <div role="alert" className="p-3 rounded bg-rose-950/50 border border-rose-800 text-xs text-rose-300">
+        <div role="alert" className="p-3.5 rounded-xl border-l-4 border-rose-400 bg-rose-500/10 text-xs text-rose-200">
           AI interpretation failed: {displayedInterpretAnalysis.error || "The provider returned no usable result. Check the key, quota, and connection, then retry."}
         </div>
       )}
@@ -178,8 +178,8 @@ export function ScanDetailPage() {
 
       {/* Scope Rejection Alert */}
       {scan.status === "rejected" && (
-        <div className="rounded-lg border border-rose-800/80 bg-rose-950/40 p-5 text-rose-200 space-y-2">
-          <div className="flex items-center space-x-2 text-rose-400 font-bold">
+        <div className="rounded-xl border-l-4 border-rose-400 bg-rose-500/10 p-5 text-rose-100 space-y-2">
+          <div className="flex items-center space-x-2 text-rose-300 font-bold">
             <ShieldAlert className="h-5 w-5" />
             <span>Scope Rejection: Unauthorized Target Asset</span>
           </div>
@@ -187,10 +187,10 @@ export function ScanDetailPage() {
             This scan request was denied by the security engine because the candidate asset is out-of-scope
             or matches an active blacklist rule.
           </p>
-          <div className="rounded border border-rose-900 bg-rose-950/80 p-3 font-mono text-xs text-rose-300">
+          <div className="rounded-lg bg-surface-inset p-3 font-mono text-xs text-rose-300">
             <strong>Reason: </strong> {scan.error || "Candidate asset is not in target authorized scope."}
           </div>
-          <p className="text-xs text-rose-400/80">
+          <p className="text-xs text-rose-300/80">
             * This unauthorized execution attempt has been logged to the immutable audit trail with user identity and timestamp.
           </p>
         </div>
@@ -198,14 +198,14 @@ export function ScanDetailPage() {
 
       {/* Metadata cards */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <div className="rounded-lg border border-slate-800 bg-slate-900/60 p-4">
+        <div className="rounded-xl bg-surface p-5">
           <span className="text-xs font-semibold uppercase tracking-wider text-slate-400">Command Executed</span>
           <pre className="text-xs font-mono text-cyan-400 mt-1.5 whitespace-pre-wrap break-all">
             {scan.command || "(No shell command recorded)"}
           </pre>
         </div>
 
-        <div className="rounded-lg border border-slate-800 bg-slate-900/60 p-4">
+        <div className="rounded-xl bg-surface p-5">
           <span className="text-xs font-semibold uppercase tracking-wider text-slate-400">Timestamps</span>
           <div className="mt-1.5 space-y-1 text-xs font-mono text-slate-300">
             <p>Started: {scan.started_at ? new Date(scan.started_at).toLocaleString() : "Pending"}</p>
@@ -213,7 +213,7 @@ export function ScanDetailPage() {
           </div>
         </div>
 
-        <div className="rounded-lg border border-slate-800 bg-slate-900/60 p-4">
+        <div className="rounded-xl bg-surface p-5">
           <span className="text-xs font-semibold uppercase tracking-wider text-slate-400">Status & Error</span>
           <p className="text-xs text-slate-300 mt-1.5 font-medium">Status: {scan.status}</p>
           {scan.error && (

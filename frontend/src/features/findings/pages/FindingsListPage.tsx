@@ -136,7 +136,7 @@ export function FindingsListPage({ assessmentId }: FindingsListPageProps) {
 
       {/* AI error alert if any */}
       {aiError && (
-        <div role="alert" className="p-3 rounded bg-rose-950/50 border border-rose-800 text-xs text-rose-300 flex items-center justify-between">
+        <div role="alert" className="p-3.5 rounded-xl border-l-4 border-rose-400 bg-rose-500/10 text-xs text-rose-200 flex items-center justify-between">
           <div className="flex items-center gap-2">
             <AlertCircle className="h-4 w-4 shrink-0" />
             <span>{aiError}</span>

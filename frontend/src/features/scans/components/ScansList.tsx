@@ -74,9 +74,9 @@ export function ScansList({ assessmentId }: ScansListProps) {
 
   return (
     <div className="space-y-4">
-      <div className="overflow-hidden rounded border border-slate-800 bg-slate-900/60 shadow">
-        <table className="min-w-full divide-y divide-slate-800 text-left text-sm">
-          <thead className="bg-slate-900 text-xs font-semibold uppercase tracking-wider text-slate-400">
+      <div className="overflow-hidden rounded-2xl bg-surface">
+        <table className="min-w-full text-left text-sm">
+          <thead className="bg-surface-inset text-xs font-semibold uppercase tracking-wider text-slate-400">
             <tr>
               <th className="px-6 py-3.5">Tool</th>
               <th className="px-6 py-3.5">Status</th>
@@ -86,9 +86,9 @@ export function ScansList({ assessmentId }: ScansListProps) {
               <th className="px-6 py-3.5 text-right">Details</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-slate-800 text-slate-300">
+          <tbody className="divide-y divide-white/[0.04] text-slate-300">
             {scans.map((scan) => (
-              <tr key={scan.id} className="hover:bg-slate-850/50">
+              <tr key={scan.id} className="hover:bg-surface-elevated/60 transition-colors">
                 <td className="px-6 py-4 font-semibold text-slate-100 uppercase tracking-wide">
                   {scan.tool}
                 </td>
