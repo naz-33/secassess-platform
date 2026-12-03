@@ -17,9 +17,9 @@ export function EvidencePanel({ findingId, evidences = [] }: EvidencePanelProps)
   const [noteOpen, setNoteOpen] = useState(false);
 
   return (
-    <div className="rounded-lg border border-slate-800 bg-slate-900/60 p-5 space-y-4">
+    <div className="rounded-2xl bg-surface p-6 space-y-4">
       {/* Header */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 pb-3">
+      <div className="flex flex-wrap items-center justify-between gap-3 pb-1">
         <div>
           <div className="flex items-center gap-2">
             <FolderLock className="h-4 w-4 text-cyan-400" aria-hidden="true" />
@@ -59,7 +59,7 @@ export function EvidencePanel({ findingId, evidences = [] }: EvidencePanelProps)
 
       {/* Evidence list */}
       {evidences.length === 0 ? (
-        <div className="rounded border border-slate-800/80 bg-slate-950/40 p-6 text-center">
+        <div className="rounded-xl bg-surface-inset p-6 text-center">
           <ShieldCheck className="h-8 w-8 text-slate-500 mx-auto mb-2" aria-hidden="true" />
           <p className="text-xs text-slate-300 font-semibold">No evidence attached yet</p>
           <p className="text-[11px] text-slate-400 mt-0.5 max-w-sm mx-auto">

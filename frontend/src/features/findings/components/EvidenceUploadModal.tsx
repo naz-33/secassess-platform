@@ -122,12 +122,12 @@ export function EvidenceUploadModal({ isOpen, onClose, findingId }: EvidenceUplo
           }}
           onDragLeave={() => setDragOver(false)}
           onDrop={handleDrop}
-          className={`border-2 border-dashed rounded-lg p-6 text-center transition-colors cursor-pointer ${
+          className={`rounded-xl p-6 text-center transition-colors cursor-pointer ${
             dragOver
-              ? "border-cyan-400 bg-cyan-950/20"
+              ? "bg-cyan-500/15 ring-2 ring-cyan-400/70"
               : file
-              ? "border-emerald-600/80 bg-emerald-950/10"
-              : "border-slate-800 bg-slate-950/50 hover:border-slate-700"
+              ? "bg-emerald-500/15 ring-2 ring-emerald-400/60"
+              : "bg-surface-inset hover:bg-surface-elevated"
           }`}
           onClick={() => document.getElementById("file-upload-input")?.click()}
         >
@@ -176,18 +176,18 @@ export function EvidenceUploadModal({ isOpen, onClose, findingId }: EvidenceUplo
             value={notes}
             onChange={(e) => setNotes(e.target.value)}
             placeholder="Context regarding testing environment or parameters tested..."
-            className="w-full rounded-md border border-slate-800 bg-slate-950 px-3 py-2 text-xs text-slate-100 placeholder-slate-500 focus:border-cyan-500 focus:outline-none focus:ring-1 focus:ring-cyan-500"
+            className="w-full rounded-lg bg-surface-inset px-3.5 py-2.5 text-xs text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-cyan-400/70"
           />
         </div>
 
         {errorMsg && (
-          <div role="alert" className="p-2.5 rounded bg-rose-950/50 border border-rose-800 text-xs text-rose-300 flex items-center gap-2">
+          <div role="alert" className="p-3 rounded-xl border-l-4 border-rose-400 bg-rose-500/10 text-xs text-rose-200 flex items-center gap-2">
             <AlertCircle className="h-4 w-4 shrink-0" />
             <span>{errorMsg}</span>
           </div>
         )}
 
-        <div className="flex justify-end gap-2 pt-2 border-t border-slate-800">
+        <div className="flex justify-end gap-2 pt-2">
           <Button type="button" variant="ghost" onClick={onClose} disabled={uploadMutation.isPending}>
             Cancel
           </Button>

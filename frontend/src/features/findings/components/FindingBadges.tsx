@@ -19,34 +19,34 @@ interface SeverityBadgeProps {
 export function SeverityBadge({ severity, isAdvisory = false }: SeverityBadgeProps) {
   const sev = (severity || "info").toLowerCase();
 
-  let styles = "bg-slate-800 text-slate-300 border-slate-700";
+  let styles = "bg-surface-elevated text-slate-300";
   let icon = <Info className="h-3 w-3 shrink-0" aria-hidden="true" />;
   let label = "Info";
 
   switch (sev) {
     case "critical":
-      styles = "bg-rose-950/80 text-rose-300 border-rose-800/80";
+      styles = "bg-rose-500/20 text-rose-300";
       icon = <AlertOctagonIcon className="h-3 w-3 shrink-0" />;
       label = "Critical";
       break;
     case "high":
-      styles = "bg-orange-950/80 text-orange-300 border-orange-800/80";
+      styles = "bg-orange-500/20 text-orange-300";
       icon = <AlertTriangle className="h-3 w-3 shrink-0" aria-hidden="true" />;
       label = "High";
       break;
     case "medium":
-      styles = "bg-amber-950/80 text-amber-300 border-amber-800/80";
+      styles = "bg-amber-500/20 text-amber-300";
       icon = <AlertCircle className="h-3 w-3 shrink-0" aria-hidden="true" />;
       label = "Medium";
       break;
     case "low":
-      styles = "bg-blue-950/80 text-blue-300 border-blue-800/80";
+      styles = "bg-blue-500/20 text-blue-300";
       icon = <Info className="h-3 w-3 shrink-0" aria-hidden="true" />;
       label = "Low";
       break;
     case "info":
     default:
-      styles = "bg-slate-800/80 text-slate-300 border-slate-700/80";
+      styles = "bg-surface-elevated text-slate-300";
       icon = <Info className="h-3 w-3 shrink-0" aria-hidden="true" />;
       label = "Info";
       break;
@@ -54,7 +54,7 @@ export function SeverityBadge({ severity, isAdvisory = false }: SeverityBadgePro
 
   return (
     <span
-      className={`inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-xs font-medium border ${styles}`}
+      className={`inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md text-xs font-medium ${styles}`}
       role="status"
       aria-label={`Severity: ${label}${isAdvisory ? " (Advisory)" : ""}`}
     >
@@ -86,7 +86,7 @@ export function StatusBadge({ status }: StatusBadgeProps) {
     case "confirmed":
       return (
         <span
-          className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-xs font-medium bg-emerald-950/80 text-emerald-300 border border-emerald-800/80"
+          className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-xs font-medium bg-emerald-500/20 text-emerald-300"
           role="status"
           aria-label="Status: Confirmed"
         >
@@ -97,7 +97,7 @@ export function StatusBadge({ status }: StatusBadgeProps) {
     case "false_positive":
       return (
         <span
-          className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-xs font-medium bg-slate-800/80 text-slate-400 border border-slate-700/80"
+          className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-xs font-medium bg-surface-elevated text-slate-400"
           role="status"
           aria-label="Status: False Positive"
         >
@@ -108,7 +108,7 @@ export function StatusBadge({ status }: StatusBadgeProps) {
     case "needs_testing":
       return (
         <span
-          className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-xs font-medium bg-purple-950/80 text-purple-300 border border-purple-800/80"
+          className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-xs font-medium bg-indigo-500/20 text-indigo-300"
           role="status"
           aria-label="Status: Needs Testing"
         >
@@ -120,7 +120,7 @@ export function StatusBadge({ status }: StatusBadgeProps) {
     default:
       return (
         <span
-          className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-xs font-medium bg-amber-950/80 text-amber-300 border border-amber-800/80"
+          className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-xs font-medium bg-amber-500/20 text-amber-300"
           role="status"
           aria-label="Status: Unverified"
         >
@@ -141,7 +141,7 @@ export function SourceBadge({ source }: SourceBadgeProps) {
   if (isAi) {
     return (
       <span
-        className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-xs font-medium bg-purple-950/60 text-purple-300 border border-purple-800/60"
+        className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-xs font-medium bg-indigo-500/20 text-indigo-300"
         role="status"
         aria-label="Source: AI-generated"
       >
@@ -153,7 +153,7 @@ export function SourceBadge({ source }: SourceBadgeProps) {
 
   return (
     <span
-      className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-xs font-medium bg-slate-800 text-slate-300 border border-slate-700"
+      className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-xs font-medium bg-surface-elevated text-slate-300"
       role="status"
       aria-label="Source: Tool"
     >

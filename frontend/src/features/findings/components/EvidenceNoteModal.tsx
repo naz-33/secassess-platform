@@ -68,19 +68,19 @@ export function EvidenceNoteModal({ isOpen, onClose, findingId }: EvidenceNoteMo
             value={notes}
             onChange={(e) => setNotes(e.target.value)}
             placeholder="Document reproduction observations, manual curl commands, HTTP response excerpts, or bypass behavior..."
-            className="w-full rounded-md border border-slate-800 bg-slate-950 px-3 py-2 text-xs text-slate-100 placeholder-slate-500 focus:border-cyan-500 focus:outline-none focus:ring-1 focus:ring-cyan-500 font-mono"
+            className="w-full rounded-lg bg-surface-inset px-3.5 py-2.5 text-xs text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-cyan-400/70 font-mono"
             required
           />
         </div>
 
         {errorMsg && (
-          <div role="alert" className="p-2.5 rounded bg-rose-950/50 border border-rose-800 text-xs text-rose-300 flex items-center gap-2">
+          <div role="alert" className="p-3 rounded-xl border-l-4 border-rose-400 bg-rose-500/10 text-xs text-rose-200 flex items-center gap-2">
             <AlertCircle className="h-4 w-4 shrink-0" />
             <span>{errorMsg}</span>
           </div>
         )}
 
-        <div className="flex justify-end gap-2 pt-2 border-t border-slate-800">
+        <div className="flex justify-end gap-2 pt-2">
           <Button type="button" variant="ghost" onClick={onClose} disabled={noteMutation.isPending}>
             Cancel
           </Button>

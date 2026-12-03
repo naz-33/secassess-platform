@@ -100,10 +100,10 @@ export function EvidenceItemView({ evidence }: EvidenceItemViewProps) {
   return (
     <div
       id={`evidence-${evidence.id}`}
-      className="rounded-lg border border-slate-800 bg-slate-950/60 p-4 space-y-3"
+      className="rounded-xl bg-surface-inset p-4 space-y-3"
     >
       {/* Evidence Header */}
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800/80 pb-2.5">
+      <div className="flex flex-wrap items-center justify-between gap-2 pb-1">
         <div className="flex items-center gap-2">
           {isImage ? (
             <Image className="h-4 w-4 text-cyan-400" aria-hidden="true" />
@@ -137,7 +137,7 @@ export function EvidenceItemView({ evidence }: EvidenceItemViewProps) {
       </div>
 
       {/* Metadata strip */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2 text-[11px] text-slate-400 bg-slate-900/40 p-2 rounded">
+      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2 text-[11px] text-slate-400 bg-surface-elevated/60 p-2.5 rounded-lg">
         <div>
           <span className="text-slate-500">Original File: </span>
           <span className="font-mono text-slate-300">{evidence.original_filename || "—"}</span>
@@ -191,19 +191,19 @@ export function EvidenceItemView({ evidence }: EvidenceItemViewProps) {
       {isImage && (
         <div className="mt-2">
           {imgLoading && (
-            <div className="h-48 flex items-center justify-center bg-slate-900 rounded border border-slate-800 text-slate-400 text-xs gap-2">
+            <div className="h-48 flex items-center justify-center bg-surface-elevated rounded-xl text-slate-400 text-xs gap-2">
               <Loader2 className="h-4 w-4 animate-spin text-cyan-400" />
               <span>Loading preview securely...</span>
             </div>
           )}
           {imgError && (
-            <div className="p-4 bg-slate-900 rounded border border-slate-800 text-xs text-slate-400 flex items-center gap-2">
+            <div className="p-4 bg-surface-elevated rounded-xl text-xs text-slate-400 flex items-center gap-2">
               <ShieldAlert className="h-4 w-4 text-amber-400 shrink-0" />
               <span>Preview unavailable or format not supported for preview. Use the Download button above.</span>
             </div>
           )}
           {objectUrl && !imgError && (
-            <div className="rounded border border-slate-800 overflow-hidden bg-slate-900/50 p-1 flex justify-center">
+            <div className="rounded-xl overflow-hidden bg-surface-elevated p-1 flex justify-center">
               <img
                 src={objectUrl}
                 alt={evidence.label || "Evidence preview"}

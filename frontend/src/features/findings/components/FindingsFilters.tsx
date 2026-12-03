@@ -48,7 +48,7 @@ export function FindingsFilters({ values, onChange, categories, assessments }: F
   );
 
   return (
-    <div className="space-y-3 bg-slate-900/60 p-4 rounded-lg border border-slate-800">
+    <div className="space-y-4 bg-surface p-5 rounded-2xl">
       {/* Quick Filter Chips */}
       <div className="flex flex-wrap items-center gap-2">
         <span className="text-xs font-semibold uppercase tracking-wider text-slate-400 flex items-center gap-1.5 mr-1">
@@ -58,10 +58,10 @@ export function FindingsFilters({ values, onChange, categories, assessments }: F
         <button
           type="button"
           onClick={() => handleQuickFilter({ status: "unverified" })}
-          className={`px-2.5 py-1 rounded text-xs font-medium transition-colors border ${
+          className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors ${
             values.status === "unverified"
-              ? "bg-amber-950/80 text-amber-300 border-amber-700"
-              : "bg-slate-800/60 text-slate-400 border-slate-700/60 hover:text-slate-200 hover:bg-slate-800"
+              ? "bg-amber-500/20 text-amber-200"
+              : "bg-surface-elevated text-slate-300 hover:text-white hover:bg-surface-hover"
           }`}
         >
           Needs my review (Unverified)
@@ -70,10 +70,10 @@ export function FindingsFilters({ values, onChange, categories, assessments }: F
         <button
           type="button"
           onClick={() => handleQuickFilter({ status: "confirmed" })}
-          className={`px-2.5 py-1 rounded text-xs font-medium transition-colors border ${
+          className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors ${
             values.status === "confirmed"
-              ? "bg-emerald-950/80 text-emerald-300 border-emerald-700"
-              : "bg-slate-800/60 text-slate-400 border-slate-700/60 hover:text-slate-200 hover:bg-slate-800"
+              ? "bg-emerald-500/20 text-emerald-200"
+              : "bg-surface-elevated text-slate-300 hover:text-white hover:bg-surface-hover"
           }`}
         >
           Confirmed Vulnerabilities
@@ -82,10 +82,10 @@ export function FindingsFilters({ values, onChange, categories, assessments }: F
         <button
           type="button"
           onClick={() => handleQuickFilter({ source: "ai" })}
-          className={`px-2.5 py-1 rounded text-xs font-medium transition-colors border ${
+          className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors ${
             values.source === "ai"
-              ? "bg-purple-950/80 text-purple-300 border-purple-700"
-              : "bg-slate-800/60 text-slate-400 border-slate-700/60 hover:text-slate-200 hover:bg-slate-800"
+              ? "bg-indigo-500/25 text-indigo-200"
+              : "bg-surface-elevated text-slate-300 hover:text-white hover:bg-surface-hover"
           }`}
         >
           AI-sourced
@@ -105,7 +105,7 @@ export function FindingsFilters({ values, onChange, categories, assessments }: F
       </div>
 
       {/* Structured Selects */}
-      <div className={`grid grid-cols-1 sm:grid-cols-2 ${assessments ? "md:grid-cols-5" : "md:grid-cols-4"} gap-3 pt-2 border-t border-slate-800/60`}>
+      <div className={`grid grid-cols-1 sm:grid-cols-2 ${assessments ? "md:grid-cols-5" : "md:grid-cols-4"} gap-3 pt-1`}>
         {assessments && (
           <Select
             label="Assessment"
