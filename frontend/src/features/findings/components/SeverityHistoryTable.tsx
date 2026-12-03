@@ -13,8 +13,8 @@ export function SeverityHistoryTable({ history }: SeverityHistoryTableProps) {
   );
 
   return (
-    <div className="rounded-lg border border-slate-800 bg-slate-900/60 p-5 space-y-4">
-      <div className="flex items-center justify-between border-b border-slate-800 pb-3">
+    <div className="rounded-2xl bg-surface p-6 space-y-4">
+      <div className="flex items-center justify-between pb-1">
         <div className="flex items-center gap-2">
           <GitCommit className="h-4 w-4 text-cyan-400" aria-hidden="true" />
           <h2 className="text-sm font-bold text-slate-100">Severity Override History</h2>
@@ -29,20 +29,20 @@ export function SeverityHistoryTable({ history }: SeverityHistoryTableProps) {
           No manual severity overrides recorded. Effective severity matches original finding severity.
         </p>
       ) : (
-        <div className="overflow-x-auto">
+        <div className="overflow-x-auto rounded-xl bg-surface-inset">
           <table className="w-full text-left text-xs border-collapse">
             <thead>
-              <tr className="border-b border-slate-800 text-slate-400 uppercase tracking-wider font-semibold">
-                <th scope="col" className="py-2.5 px-3">Timestamp</th>
-                <th scope="col" className="py-2.5 px-3">Assessor</th>
-                <th scope="col" className="py-2.5 px-3">Transition</th>
-                <th scope="col" className="py-2.5 px-3">CVSS Change</th>
-                <th scope="col" className="py-2.5 px-3">Justification</th>
+              <tr className="text-slate-400 uppercase tracking-wider font-semibold">
+                <th scope="col" className="py-3 px-3">Timestamp</th>
+                <th scope="col" className="py-3 px-3">Assessor</th>
+                <th scope="col" className="py-3 px-3">Transition</th>
+                <th scope="col" className="py-3 px-3">CVSS Change</th>
+                <th scope="col" className="py-3 px-3">Justification</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-800/60 text-slate-300">
+            <tbody className="divide-y divide-white/[0.04] text-slate-300">
               {sorted.map((row) => (
-                <tr key={row.id} className="hover:bg-slate-800/30">
+                <tr key={row.id} className="hover:bg-surface-elevated/60">
                   <td className="py-2.5 px-3 whitespace-nowrap text-slate-400">
                     {new Date(row.changed_at).toLocaleString()}
                   </td>

@@ -89,8 +89,8 @@ export function SeverityOverrideForm({ finding }: SeverityOverrideFormProps) {
   };
 
   return (
-    <div className="rounded-lg border border-slate-800 bg-slate-900/60 p-5 space-y-4">
-      <div className="flex items-center justify-between border-b border-slate-800 pb-3">
+    <div className="rounded-2xl bg-surface p-6 space-y-4">
+      <div className="flex items-center justify-between pb-1">
         <div className="flex items-center gap-2">
           <Sliders className="h-4 w-4 text-cyan-400" aria-hidden="true" />
           <h2 className="text-sm font-bold text-slate-100">Adjust Severity & CVSS</h2>
@@ -147,12 +147,12 @@ export function SeverityOverrideForm({ finding }: SeverityOverrideFormProps) {
             value={justification}
             onChange={(e) => setJustification(e.target.value)}
             placeholder="Explain context (e.g. Compensating network controls or internal-only deployment)..."
-            className="w-full rounded-md border border-slate-800 bg-slate-950 px-3 py-2 text-xs text-slate-100 placeholder-slate-500 focus:border-cyan-500 focus:outline-none focus:ring-1 focus:ring-cyan-500"
+            className="w-full rounded-lg bg-surface-inset px-3.5 py-2.5 text-xs text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-cyan-400/70"
           />
         </div>
 
         {errorMsg && (
-          <div role="alert" className="p-2.5 rounded bg-rose-950/50 border border-rose-800 text-xs text-rose-300 flex items-center gap-2">
+          <div role="alert" className="p-3 rounded-xl border-l-4 border-rose-400 bg-rose-500/10 text-xs text-rose-200 flex items-center gap-2">
             <AlertCircle className="h-4 w-4 shrink-0" />
             <span>{errorMsg}</span>
           </div>

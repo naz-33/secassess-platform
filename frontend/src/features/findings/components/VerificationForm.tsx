@@ -79,8 +79,8 @@ export function VerificationForm({ finding }: VerificationFormProps) {
   };
 
   return (
-    <div className="rounded-lg border border-slate-800 bg-slate-900/60 p-5 space-y-4">
-      <div className="flex items-center justify-between border-b border-slate-800 pb-3">
+    <div className="rounded-2xl bg-surface p-6 space-y-4">
+      <div className="flex items-center justify-between pb-1">
         <div>
           <h2 className="text-base font-bold text-slate-100">
             {isAlreadyVerified ? "Record a New Decision (Re-open)" : "Verification Decision"}
@@ -101,10 +101,10 @@ export function VerificationForm({ finding }: VerificationFormProps) {
           </legend>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-1">
             <label
-              className={`flex items-start p-3 rounded-lg border cursor-pointer transition-colors ${
+              className={`flex items-start p-3 rounded-xl cursor-pointer transition-colors ${
                 decision === "confirmed"
-                  ? "bg-emerald-950/40 border-emerald-600/80 text-emerald-200"
-                  : "bg-slate-950/40 border-slate-800 text-slate-400 hover:border-slate-700"
+                  ? "bg-emerald-500/15 ring-2 ring-emerald-400/70 text-emerald-100"
+                  : "bg-surface-inset text-slate-300 hover:bg-surface-elevated"
               }`}
             >
               <input
@@ -130,10 +130,10 @@ export function VerificationForm({ finding }: VerificationFormProps) {
             </label>
 
             <label
-              className={`flex items-start p-3 rounded-lg border cursor-pointer transition-colors ${
+              className={`flex items-start p-3 rounded-xl cursor-pointer transition-colors ${
                 decision === "false_positive"
-                  ? "bg-slate-800/80 border-slate-600 text-slate-200"
-                  : "bg-slate-950/40 border-slate-800 text-slate-400 hover:border-slate-700"
+                  ? "bg-surface-elevated ring-2 ring-slate-400/60 text-slate-100"
+                  : "bg-surface-inset text-slate-300 hover:bg-surface-elevated"
               }`}
             >
               <input
@@ -159,10 +159,10 @@ export function VerificationForm({ finding }: VerificationFormProps) {
             </label>
 
             <label
-              className={`flex items-start p-3 rounded-lg border cursor-pointer transition-colors ${
+              className={`flex items-start p-3 rounded-xl cursor-pointer transition-colors ${
                 decision === "needs_testing"
-                  ? "bg-purple-950/40 border-purple-600/80 text-purple-200"
-                  : "bg-slate-950/40 border-slate-800 text-slate-400 hover:border-slate-700"
+                  ? "bg-indigo-500/15 ring-2 ring-indigo-400/70 text-indigo-100"
+                  : "bg-surface-inset text-slate-300 hover:bg-surface-elevated"
               }`}
             >
               <input
@@ -193,7 +193,7 @@ export function VerificationForm({ finding }: VerificationFormProps) {
         {cannotConfirmDueToEvidence && (
           <div
             role="alert"
-            className="p-3 rounded bg-amber-950/30 border border-amber-800/60 text-xs text-amber-300 flex items-start gap-2"
+            className="p-3.5 rounded-xl border-l-4 border-amber-400 bg-amber-500/10 text-xs text-amber-200 flex items-start gap-2"
           >
             <ShieldAlert className="h-4 w-4 shrink-0 text-amber-400 mt-0.5" />
             <div>
@@ -220,7 +220,7 @@ export function VerificationForm({ finding }: VerificationFormProps) {
                 ? "Optional technical notes regarding reproduction steps..."
                 : "Required technical justification explaining why this is a false positive or needs more testing..."
             }
-            className="w-full rounded-md border border-slate-800 bg-slate-950 px-3 py-2 text-xs text-slate-100 placeholder-slate-500 focus:border-cyan-500 focus:outline-none focus:ring-1 focus:ring-cyan-500"
+            className="w-full rounded-lg bg-surface-inset px-3.5 py-2.5 text-xs text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-cyan-400/70"
           />
         </div>
 
@@ -234,7 +234,7 @@ export function VerificationForm({ finding }: VerificationFormProps) {
               setEvidenceReviewed(e.target.checked);
               setFieldError(null);
             }}
-            className="mt-0.5 rounded border-slate-700 bg-slate-950 text-cyan-500 focus:ring-cyan-500"
+            className="mt-0.5 rounded bg-surface-inset text-cyan-500 focus:ring-cyan-400"
           />
           <label htmlFor="evidence-reviewed" className="text-xs text-slate-300 cursor-pointer">
             <span className="font-semibold text-slate-200">I have reviewed the supporting evidence.</span>
@@ -246,7 +246,7 @@ export function VerificationForm({ finding }: VerificationFormProps) {
 
         {/* Field error banner */}
         {fieldError && (
-          <div role="alert" className="p-2.5 rounded bg-rose-950/50 border border-rose-800 text-xs text-rose-300 flex items-center gap-2">
+          <div role="alert" className="p-3 rounded-xl border-l-4 border-rose-400 bg-rose-500/10 text-xs text-rose-200 flex items-center gap-2">
             <AlertCircle className="h-4 w-4 shrink-0" />
             <span>{fieldError}</span>
           </div>

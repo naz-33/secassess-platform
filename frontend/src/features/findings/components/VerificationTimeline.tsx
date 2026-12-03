@@ -12,8 +12,8 @@ export function VerificationTimeline({ verifications }: VerificationTimelineProp
   );
 
   return (
-    <div className="rounded-lg border border-slate-800 bg-slate-900/60 p-5 space-y-4">
-      <div className="flex items-center justify-between border-b border-slate-800 pb-3">
+    <div className="rounded-2xl bg-surface p-6 space-y-4">
+      <div className="flex items-center justify-between pb-1">
         <div className="flex items-center gap-2">
           <History className="h-4 w-4 text-cyan-400" aria-hidden="true" />
           <h2 className="text-sm font-bold text-slate-100">Verification History</h2>
@@ -36,16 +36,16 @@ export function VerificationTimeline({ verifications }: VerificationTimelineProp
             return (
               <div
                 key={item.id || idx}
-                className="relative pl-6 pb-2 border-l border-slate-800 last:border-l-transparent"
+                className="relative pl-6 pb-2 border-l border-white/[0.08] last:border-l-transparent"
               >
                 {/* Dot */}
                 <div
                   className={`absolute -left-2 top-0.5 h-4 w-4 rounded-full flex items-center justify-center ${
                     isConfirmed
-                      ? "bg-emerald-950 text-emerald-400 border border-emerald-600"
+                      ? "bg-emerald-500/25 text-emerald-300"
                       : isFalsePos
-                      ? "bg-slate-800 text-slate-400 border border-slate-600"
-                      : "bg-purple-950 text-purple-400 border border-purple-600"
+                      ? "bg-surface-elevated text-slate-400"
+                      : "bg-indigo-500/25 text-indigo-300"
                   }`}
                 >
                   {isConfirmed ? (
@@ -60,12 +60,12 @@ export function VerificationTimeline({ verifications }: VerificationTimelineProp
                 <div className="space-y-1">
                   <div className="flex flex-wrap items-center gap-2">
                     <span
-                      className={`text-xs font-semibold uppercase tracking-wider px-2 py-0.5 rounded border ${
+                      className={`text-xs font-semibold uppercase tracking-wider px-2 py-0.5 rounded-md ${
                         isConfirmed
-                          ? "bg-emerald-950/80 text-emerald-300 border-emerald-800"
+                          ? "bg-emerald-500/20 text-emerald-300"
                           : isFalsePos
-                          ? "bg-slate-800/80 text-slate-300 border-slate-700"
-                          : "bg-purple-950/80 text-purple-300 border-purple-800"
+                          ? "bg-surface-elevated text-slate-300"
+                          : "bg-indigo-500/20 text-indigo-300"
                       }`}
                     >
                       {item.decision.replace("_", " ")}
