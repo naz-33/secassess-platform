@@ -20,7 +20,7 @@ export function ScansList({ assessmentId }: ScansListProps) {
     return (
       <EmptyState
         title="No scans executed yet"
-        description="Launch the full assessment pipeline above to gather reconnaissance and web inspection data."
+        description="Launch reconnaissance or web assessment scans above to gather target and vulnerability data."
       />
     );
   }
