@@ -154,7 +154,11 @@ def test_web_assessment_api_full_lifecycle(client: TestClient):
     assert finding_detail["id"] == finding_id
     assert len(finding_detail["evidences"]) >= 1
 
-    first_evidence = finding_detail["evidences"][0]
+    req_resp_evidences = [
+        ev for ev in finding_detail["evidences"] if ev["type"] == "request_response"
+    ]
+    assert len(req_resp_evidences) >= 1
+    first_evidence = req_resp_evidences[0]
     evidence_id = first_evidence["id"]
     assert first_evidence["finding_id"] == finding_id
     assert first_evidence["type"] == "request_response"

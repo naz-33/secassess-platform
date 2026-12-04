@@ -270,7 +270,9 @@ def test_full_local_lab_end_to_end_workflow(
     tools_res = unauth_client.get("/api/v1/scans/tools", headers=headers)
     assert tools_res.status_code == 200
     tools_map = {item["tool"]: item for item in tools_res.json()}
-    assert {"nmap", "dns", "whois", "whatweb", "sslscan", "nikto"}.issubset(tools_map.keys())
+    assert {"nmap", "dns", "whatweb", "sslscan"}.issubset(tools_map.keys())
+    assert "whois" not in tools_map
+    assert "nikto" not in tools_map
 
     nmap_res = unauth_client.post(
         f"/api/v1/assessments/{assessment_id}/scans",

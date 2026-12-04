@@ -341,7 +341,8 @@ def test_tls_wrong_version_on_http_service_means_https_unavailable():
         result = TlsRunner().check_tls("juice-shop", port=3000)
 
     assert result["https_available"] is False
-    assert "HTTPS is unavailable" in result["raw_output"]
+    assert result["tls_status"] == "TLS/HTTPS not enabled"
+    assert "TLS/HTTPS not enabled on juice-shop:3000" in result["raw_output"]
 
 
 def test_exposed_env_and_directory_listing():
