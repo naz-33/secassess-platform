@@ -50,10 +50,10 @@ COPY package.json package-lock.json* ./
 RUN npm install
 
 # ------------------------------------------------------------
-# 4️⃣ Copy the rest of the application & build Vite assets
+# 4️⃣ Copy the rest of the application & discover packages
 # ------------------------------------------------------------
 COPY . .
-RUN npm run build && php artisan package:discover --ansi
+RUN php artisan package:discover --ansi
 
 # -------------------------------------------------------------------
 # Permissions for storage & bootstrap/cache
