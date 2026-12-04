@@ -114,17 +114,9 @@ class ScanService:
                 "allowed_options": ["record_types", "record_type"],
             },
             {
-                "tool": "whois",
-                "label": "WHOIS Registration Lookup",
-                "category": "recon",
-                "description": "Passive domain and IP network registration, ASN/organization, and nameserver lookup.",
-                "executable": settings.WHOIS_PATH,
-                "allowed_options": ["verbose"],
-            },
-            {
                 "tool": "whatweb",
                 "label": "WhatWeb Technology Fingerprinter",
-                "category": "web_recon",
+                "category": "recon",
                 "description": "Non-destructive web server, framework, and technology stack fingerprinting.",
                 "executable": settings.WHATWEB_PATH,
                 "allowed_options": ["aggression", "follow_redirect", "max_threads"],
@@ -136,14 +128,6 @@ class ScanService:
                 "description": "Inspects supported SSL/TLS protocols, cipher suites, and X.509 certificate metadata.",
                 "executable": settings.SSLSCAN_PATH,
                 "allowed_options": ["port", "show_sigs", "no_fallback"],
-            },
-            {
-                "tool": "nikto",
-                "label": "Nikto Bounded Web Server Scanner",
-                "category": "web_recon",
-                "description": "Bounded non-DoS web server misconfiguration and banner checks (-Tuning 123b).",
-                "executable": settings.NIKTO_PATH,
-                "allowed_options": ["tuning", "max_time", "pause", "no_ssl"],
             },
         ]
         results: List[ScanToolInfo] = []

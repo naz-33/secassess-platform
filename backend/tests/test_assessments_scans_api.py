@@ -189,11 +189,12 @@ def test_assessments_and_scans_api_lifecycle(client: TestClient):
     tools_res = client.get("/api/v1/scans/tools")
     assert tools_res.status_code == 200
     tool_names = {item["tool"] for item in tools_res.json()}
-    assert {"nmap", "dns", "whois", "whatweb", "sslscan", "nikto"}.issubset(tool_names)
+    assert {"nmap", "dns", "whatweb", "sslscan"}.issubset(tool_names)
+    assert "whois" not in tool_names
+    assert "nikto" not in tool_names
 
-    # 15. Trigger additional scanning tools (whois, whatweb, sslscan, nikto) with mocked subprocess
+    # 15. Trigger WhatWeb and SSLScan with mocked subprocess
     tool_mock_outputs = [
-        ("whois", "http://localhost:3000", {}, "Domain Name: EXAMPLE.COM\nName Server: NS1.EXAMPLE.COM\n"),
         (
             "whatweb",
             "http://localhost:3000/api",
@@ -205,12 +206,6 @@ def test_assessments_and_scans_api_lifecycle(client: TestClient):
             "http://localhost:3000",
             {"port": 3000},
             '<document><ssltest host="localhost" port="3000"><protocol type="tls" version="1.2" enabled="1"/></ssltest></document>',
-        ),
-        (
-            "nikto",
-            "http://localhost:3000/api",
-            {"tuning": "123b", "max_time": 30},
-            '{"host":"localhost","ip":"127.0.0.1","port":"3000","banner":"Express","vulnerabilities":[{"id":"1","OSVDB":"0","method":"GET","url":"/api","msg":"Exposed API"}]}',
         ),
     ]
     for tool_name, scan_target, scan_opts, stdout_payload in tool_mock_outputs:
@@ -227,11 +222,27 @@ def test_assessments_and_scans_api_lifecycle(client: TestClient):
             assert t_detail.json()["status"] == "completed"
             assert t_detail.json()["raw_output"] == stdout_payload
 
-    # Out-of-scope target is also rejected for newly added tools before subprocess execution
-    with patch("subprocess.run") as mock_subprocess:
-        oob_res = client.post(
+    # Plain HTTP target on sslscan (non-TLS endpoint) completes gracefully without failing
+    mock_http_only_proc = MagicMock(stdout="", stderr="ERROR: Could not open a connection", returncode=1)
+    with patch("subprocess.run", return_value=mock_http_only_proc):
+        http_ssl_res = client.post(
             f"/api/v1/assessments/{assessment_id}/scans",
-            json={"tool": "whatweb", "target": "http://localhost:3000/admin"},
+            json={"tool": "sslscan", "target": "http://localhost:3000"},
         )
-        assert oob_res.status_code == 403
-        mock_subprocess.assert_not_called()
+        assert http_ssl_res.status_code == 202
+        http_ssl_detail = client.get(
+            f"/api/v1/assessments/{assessment_id}/scans/{http_ssl_res.json()['id']}"
+        )
+        assert http_ssl_detail.status_code == 200
+        assert http_ssl_detail.json()["status"] == "completed"
+        assert "TLS/HTTPS not enabled" in http_ssl_detail.json()["raw_output"]
+
+    # Out-of-scope target is rejected for whatweb and sslscan before subprocess execution
+    for oob_tool in ("whatweb", "sslscan"):
+        with patch("subprocess.run") as mock_subprocess:
+            oob_res = client.post(
+                f"/api/v1/assessments/{assessment_id}/scans",
+                json={"tool": oob_tool, "target": "http://localhost:3000/admin"},
+            )
+            assert oob_res.status_code == 403
+            mock_subprocess.assert_not_called()

@@ -134,7 +134,7 @@ def run_smoke() -> None:
         tools_resp = client.get(f"{API_BASE}/scans/tools", headers=assessor_headers)
         tools_resp.raise_for_status()
         tools_map = {item["tool"]: item for item in tools_resp.json()}
-        assert {"nmap", "dns", "whois", "whatweb", "sslscan", "nikto"}.issubset(tools_map.keys())
+        assert {"nmap", "dns", "whatweb", "sslscan"}.issubset(tools_map.keys())
 
         nmap_resp = client.post(
             f"{API_BASE}/assessments/{assessment_id}/scans",

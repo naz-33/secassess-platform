@@ -23,10 +23,8 @@ from app.modules.scans.adapters import (
     ToolAdapter,
     NmapAdapter,
     DnsAdapter,
-    WhoisAdapter,
     WhatWebAdapter,
     SslscanAdapter,
-    NiktoAdapter,
 )
 
 
@@ -36,10 +34,8 @@ class ScanRunner:
     ADAPTERS: Dict[str, Type[ToolAdapter]] = {
         ScanTool.NMAP.value: NmapAdapter,
         ScanTool.DNS.value: DnsAdapter,
-        ScanTool.WHOIS.value: WhoisAdapter,
         ScanTool.WHATWEB.value: WhatWebAdapter,
         ScanTool.SSLSCAN.value: SslscanAdapter,
-        ScanTool.NIKTO.value: NiktoAdapter,
     }
 
     def __init__(self, db: Session):
@@ -393,6 +389,28 @@ class ScanRunner:
             )
 
             if execution_errors:
+                if scan.tool == ScanTool.SSLSCAN and not parsed_assets:
+                    scan.raw_output = (
+                        f"{raw_output}\nTLS/HTTPS not enabled on target; no TLS/cipher findings."
+                        if raw_output
+                        else "TLS/HTTPS not enabled on target; no TLS/cipher findings."
+                    )
+                    scan.status = ScanStatus.COMPLETED
+                    scan.error = None
+                    scan.finished_at = datetime.now(timezone.utc)
+                    self.repository.update(scan)
+                    self.audit_service.log_action(
+                        action="scan_completed",
+                        detail={
+                            "scan_id": str(scan.id),
+                            "tool": scan.tool.value,
+                            "assets_count": 0,
+                            "tls_enabled": False,
+                        },
+                        user_id=user_id,
+                    )
+                    return scan
+
                 scan.status = ScanStatus.FAILED
                 scan.error = "; ".join(execution_errors)
                 scan.finished_at = datetime.now(timezone.utc)

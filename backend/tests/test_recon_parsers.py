@@ -3,10 +3,8 @@ import pytest
 from app.modules.recon import (
     NmapParser,
     DnsParser,
-    WhoisParser,
     WhatWebParser,
     SslscanParser,
-    NiktoParser,
 )
 
 FIXTURES_DIR = Path(__file__).parent / "fixtures"
@@ -120,29 +118,6 @@ def test_dns_parser_localhost_mode():
     assert assets == []
 
 
-def test_whois_parser_extracts_domain_and_nameservers():
-    raw_whois = """
-    Domain Name: EXAMPLE.COM
-    Registrar: Example Registrar LLC
-    Registrant Organization: Example Corp
-    Registrant Country: US
-    Creation Date: 2020-01-01T00:00:00Z
-    Registry Expiry Date: 2028-01-01T00:00:00Z
-    Name Server: NS1.EXAMPLE.COM
-    Name Server: NS2.EXAMPLE.COM
-    """
-    assets = WhoisParser().parse(raw_whois)
-    hosts = [a for a in assets if a["type"] == "host"]
-    services = [a for a in assets if a["type"] == "service"]
-
-    assert len(hosts) == 1
-    assert hosts[0]["value"] == "example.com"
-    assert hosts[0]["details"]["registrar"] == "Example Registrar LLC"
-    assert hosts[0]["details"]["organization"] == "Example Corp"
-    assert {s["value"] for s in services} == {"NS:ns1.example.com", "NS:ns2.example.com"}
-    assert WhoisParser().parse("No match for domain \"LOCALHOST\".") == []
-
-
 def test_whatweb_parser_extracts_endpoints_hosts_and_services():
     raw_json = """
     [
@@ -203,33 +178,3 @@ def test_sslscan_parser_extracts_protocols_weak_ciphers_and_cert():
 
     with pytest.raises(ValueError, match="Failed to parse sslscan XML"):
         SslscanParser().parse("<ssltest><broken")
-
-
-def test_nikto_parser_extracts_banner_and_endpoints():
-    raw_json = """
-    {
-      "host": "localhost",
-      "ip": "127.0.0.1",
-      "port": "3000",
-      "banner": "Express",
-      "vulnerabilities": [
-        {
-          "id": "999990",
-          "OSVDB": "0",
-          "method": "GET",
-          "url": "/ftp",
-          "msg": "Directory indexing found."
-        }
-      ]
-    }
-    """
-    assets = NiktoParser().parse(raw_json)
-    endpoints = [a for a in assets if a["type"] == "endpoint"]
-    services = [a for a in assets if a["type"] == "service"]
-    assert services[0]["value"] == "http:3000"
-    assert services[0]["details"]["banner"] == "Express"
-    assert endpoints[0]["value"] == "http://localhost:3000/ftp"
-    assert endpoints[0]["details"]["nikto_id"] == "999990"
-
-    with pytest.raises(ValueError, match="Failed to parse Nikto JSON"):
-        NiktoParser().parse("{bad-json")

@@ -64,6 +64,7 @@ class WhatWebAdapter(ToolAdapter):
 
         return [
             settings.WHATWEB_PATH,
+            "--quiet",
             "--color=never",
             "--no-errors",
             "--log-json=-",
