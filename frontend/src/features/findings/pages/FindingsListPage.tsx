@@ -1,19 +1,18 @@
 import { useState } from "react";
 import { useSearchParams } from "react-router-dom";
-import { Terminal, Sparkles, AlertCircle, RefreshCw } from "lucide-react";
+import { Terminal, Sparkles, RefreshCw } from "lucide-react";
 import { useFindings, useFindingsSummary } from "../hooks";
 import { FindingsSummaryStrip } from "../components/FindingsSummaryStrip";
 import { FindingsFilters, FindingsFilterValues } from "../components/FindingsFilters";
 import { FindingsTable } from "../components/FindingsTable";
 import { Button } from "../../../components/Button";
 import { LoadingState, ErrorState } from "../../../components/StatusStates";
-import { PrioritizeResult } from "../../ai/components/PrioritizeResult";
 import { ExecutiveSummaryResult } from "../../ai/components/ExecutiveSummaryResult";
-import { useSummarizeAndPrioritize, useAIStatus } from "../../ai/hooks";
+import { AIErrorAlert } from "../../ai/components/AIErrorAlert";
+import { useSummarizeAssessment, useAIStatus, useAIAnalysis } from "../../ai/hooks";
 import { RequireRole } from "../../../auth/RequireRole";
 import { useToast } from "../../../components/Toast";
 import type { FindingSeverity, FindingStatus, FindingSource, AIAnalysisRead } from "../../../api/types";
-import { ApiError } from "../../../api/client";
 
 interface FindingsListPageProps {
   assessmentId: string;
@@ -26,11 +25,15 @@ export function FindingsListPage({ assessmentId }: FindingsListPageProps) {
   const { data: aiStatus } = useAIStatus();
   const isAiConfigured = Boolean(aiStatus?.configured && aiStatus?.enabled);
 
-  const combinedAiMutation = useSummarizeAndPrioritize(assessmentId);
+  const summarizeMutation = useSummarizeAssessment(assessmentId);
 
-  const [activePrioritizeAnalysis, setActivePrioritizeAnalysis] = useState<AIAnalysisRead | null>(null);
   const [activeSummaryAnalysis, setActiveSummaryAnalysis] = useState<AIAnalysisRead | null>(null);
-  const [aiError, setAiError] = useState<string | null>(null);
+  const [aiError, setAiError] = useState<unknown>(null);
+
+  const { data: updatedSummaryAnalysis } = useAIAnalysis(activeSummaryAnalysis?.id);
+  const displayedSummaryAnalysis = updatedSummaryAnalysis || activeSummaryAnalysis;
+
+  const isAiPending = displayedSummaryAnalysis?.status === "pending";
 
   // Sync filters from URL query parameters
   const filterValues: FindingsFilterValues = {
@@ -78,23 +81,21 @@ export function FindingsListPage({ assessmentId }: FindingsListPageProps) {
 
   const categories = Array.from(new Set((findings || []).map((f) => f.category))).filter(Boolean);
 
-  const handleSummaryAndPrioritize = async (force = false) => {
+  const handleGenerateSummary = async (force = false) => {
     try {
       setAiError(null);
-      const res = await combinedAiMutation.mutateAsync({ force });
-      setActiveSummaryAnalysis(res.summary);
-      setActivePrioritizeAnalysis(res.prioritization);
+      const res = await summarizeMutation.mutateAsync({ force });
+      setActiveSummaryAnalysis(res);
+      const isQueued = res.status === "pending";
       success(
-        force
-          ? "Executive summary & risk priorities regenerated (1 AI call)."
-          : "Executive summary & risk priorities ready (1 AI call)."
+        isQueued
+          ? "Generating executive summary..."
+          : force
+          ? "Executive summary regenerated."
+          : "Executive summary ready."
       );
     } catch (err: unknown) {
-      if (err instanceof ApiError) {
-        setAiError(err.message);
-      } else {
-        setAiError("Failed to generate executive summary and risk prioritization.");
-      }
+      setAiError(err);
     }
   };
 
@@ -112,61 +113,65 @@ export function FindingsListPage({ assessmentId }: FindingsListPageProps) {
           </p>
         </div>
 
-        {/* Combined AI Action Button (1 LLM call for both Summary & Risk Priorities) */}
+        {/* Executive Summary AI Action Button */}
         <RequireRole roles={["admin", "assessor"]}>
           <div className="flex items-center gap-2">
             <Button
               size="sm"
               variant="secondary"
-              onClick={() => handleSummaryAndPrioritize(false)}
-              disabled={!isAiConfigured || combinedAiMutation.isPending}
-              isLoading={combinedAiMutation.isPending}
+              onClick={() => handleGenerateSummary(false)}
+              disabled={!isAiConfigured || summarizeMutation.isPending || isAiPending}
+              isLoading={summarizeMutation.isPending || isAiPending}
               title={
                 !isAiConfigured
                   ? "AI not configured on server"
-                  : "Generate executive summary and risk prioritization in a single AI call"
+                  : "Generate executive summary grounded in confirmed findings"
               }
             >
               <Sparkles className="h-4 w-4 text-cyan-400" />
-              <span>Summary &amp; Prioritize Risks</span>
+              <span>Executive Summary</span>
             </Button>
           </div>
         </RequireRole>
       </div>
 
       {/* AI error alert if any */}
-      {aiError && (
-        <div role="alert" className="p-3.5 rounded-xl border-l-4 border-rose-400 bg-rose-500/10 text-xs text-rose-200 flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <AlertCircle className="h-4 w-4 shrink-0" />
-            <span>{aiError}</span>
-          </div>
-          <Button size="sm" variant="ghost" onClick={() => setAiError(null)} className="h-6 text-xs text-rose-300">
-            Dismiss
-          </Button>
-        </div>
+      {Boolean(aiError) && (
+        <AIErrorAlert
+          error={aiError}
+          onRetry={() => handleGenerateSummary(false)}
+          isRetrying={summarizeMutation.isPending}
+          onDismiss={() => setAiError(null)}
+        />
+      )}
+      {!aiError && displayedSummaryAnalysis?.status === "failed" && (
+        <AIErrorAlert
+          error={displayedSummaryAnalysis.error}
+          onRetry={() => handleGenerateSummary(true)}
+          isRetrying={summarizeMutation.isPending || isAiPending}
+        />
       )}
 
-      {/* Active Combined AI Results */}
-      {(activePrioritizeAnalysis || activeSummaryAnalysis) && (
+      {/* Active Executive Summary Result */}
+      {displayedSummaryAnalysis && (
         <div className="space-y-4">
           <div className="flex justify-end">
             <Button
               size="sm"
               variant="ghost"
-              onClick={() => handleSummaryAndPrioritize(true)}
-              disabled={combinedAiMutation.isPending}
+              onClick={() => handleGenerateSummary(true)}
+              disabled={summarizeMutation.isPending || isAiPending}
               className="text-xs text-cyan-300 hover:text-white"
             >
               <RefreshCw className="h-3.5 w-3.5" />
-              <span>Regenerate Summary &amp; Risks (force=true)</span>
+              <span>Regenerate Summary (force=true)</span>
             </Button>
           </div>
-          {activeSummaryAnalysis && (
-            <ExecutiveSummaryResult analysis={activeSummaryAnalysis} />
+          {isAiPending && (
+            <LoadingState message="Generating executive summary..." />
           )}
-          {activePrioritizeAnalysis && (
-            <PrioritizeResult analysis={activePrioritizeAnalysis} assessmentId={assessmentId} />
+          {displayedSummaryAnalysis?.status === "completed" && (
+            <ExecutiveSummaryResult analysis={displayedSummaryAnalysis} />
           )}
         </div>
       )}
