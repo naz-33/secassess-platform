@@ -342,3 +342,94 @@ def test_full_outgoing_prompts_redact_all_untrusted_fields(monkeypatch):
         "SYNTH_COOKIE_VALUE_889",
     ):
         assert canary not in full_outgoing_body
+
+
+@patch("app.modules.ai_analysis.gemini_client.time.sleep")
+@patch("app.modules.ai_analysis.gemini_client._get_genai_client")
+def test_deadline_exceeded_504_retries_then_succeeds(
+    mock_get_client, mock_sleep, monkeypatch
+):
+    monkeypatch.setattr(settings, "AI_ENABLED", True)
+    monkeypatch.setattr(settings, "GEMINI_API_KEY", "test_mock_api_key")
+    monkeypatch.setattr(settings, "AI_MAX_RETRIES", 2)
+
+    from google.genai.errors import APIError
+
+    mock_client = MagicMock()
+    deadline_err = APIError(
+        code=504,
+        response_json={"error": "Deadline expired before operation could complete."},
+    )
+    deadline_err.message = "Deadline expired before operation could complete."
+    success = SimpleNamespace(
+        candidates=[SimpleNamespace(finish_reason="STOP")],
+        text="{}",
+        usage_metadata=None,
+    )
+    mock_client.models.generate_content.side_effect = [deadline_err, success]
+    mock_get_client.return_value = mock_client
+
+    with patch(
+        "app.modules.ai_analysis.gemini_client._validate_or_repair_response",
+        return_value=(None, {}),
+    ):
+        call_gemini_api(
+            redacted_prompt=redact_text("synthetic prompt"),
+            system_instruction="sys",
+            response_schema=ScanInterpretationResponse,
+        )
+
+    assert mock_client.models.generate_content.call_count == 2
+    assert [call.args[0] for call in mock_sleep.call_args_list] == [0.5]
+
+
+@patch("app.modules.ai_analysis.gemini_client.time.sleep")
+@patch("app.modules.ai_analysis.gemini_client._get_genai_client")
+def test_deadline_exceeded_504_exhausts_retries_and_raises_502(
+    mock_get_client, mock_sleep, monkeypatch
+):
+    monkeypatch.setattr(settings, "AI_ENABLED", True)
+    monkeypatch.setattr(settings, "GEMINI_API_KEY", "test_mock_api_key")
+    monkeypatch.setattr(settings, "AI_MAX_RETRIES", 1)
+
+    from google.genai.errors import APIError
+
+    mock_client = MagicMock()
+    deadline_err = APIError(
+        code=504,
+        response_json={"error": "Deadline expired before operation could complete."},
+    )
+    deadline_err.message = "Deadline expired before operation could complete."
+    mock_client.models.generate_content.side_effect = deadline_err
+    mock_get_client.return_value = mock_client
+
+    with pytest.raises(BadGatewayException, match="timed out after 2 attempt"):
+        call_gemini_api(
+            redacted_prompt=redact_text("synthetic prompt"),
+            system_instruction="sys",
+            response_schema=ScanInterpretationResponse,
+        )
+
+    assert mock_client.models.generate_content.call_count == 2
+    assert [call.args[0] for call in mock_sleep.call_args_list] == [0.5]
+
+
+def test_thinking_config_applied_only_for_gemini_3_models(monkeypatch):
+    from google.genai import types
+
+    monkeypatch.setattr(settings, "GEMINI_MODEL", "gemini-3-flash-preview")
+    cfg_v3 = gemini_client._build_generate_content_config(
+        system_instruction="sys",
+        response_schema=ScanInterpretationResponse,
+        temperature=0.2,
+    )
+    assert cfg_v3.thinking_config is not None
+    assert cfg_v3.thinking_config.thinking_level == types.ThinkingLevel.LOW
+
+    monkeypatch.setattr(settings, "GEMINI_MODEL", "gemini-2.5-flash")
+    cfg_v25 = gemini_client._build_generate_content_config(
+        system_instruction="sys",
+        response_schema=ScanInterpretationResponse,
+        temperature=0.2,
+    )
+    assert cfg_v25.thinking_config is None

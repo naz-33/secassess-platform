@@ -42,6 +42,26 @@ def _get_genai_client() -> genai.Client:
     )
 
 
+def _build_generate_content_config(
+    system_instruction: str,
+    response_schema: Type[T],
+    temperature: float,
+) -> types.GenerateContentConfig:
+    """Build GenerateContentConfig with low thinking overhead for Gemini 3 models."""
+    config_kwargs: Dict[str, Any] = {
+        "system_instruction": system_instruction,
+        "response_mime_type": "application/json",
+        "response_schema": response_schema,
+        "temperature": temperature,
+        "max_output_tokens": settings.AI_MAX_OUTPUT_TOKENS,
+    }
+    if "gemini-3" in settings.GEMINI_MODEL.lower():
+        config_kwargs["thinking_config"] = types.ThinkingConfig(
+            thinking_level=types.ThinkingLevel.LOW,
+        )
+    return types.GenerateContentConfig(**config_kwargs)
+
+
 def call_gemini_api(
     redacted_prompt: RedactedText,
     system_instruction: str,
@@ -74,29 +94,31 @@ def call_gemini_api(
     client = _get_genai_client()
 
     # 2. Configure structured output generation
-    config = types.GenerateContentConfig(
+    config = _build_generate_content_config(
         system_instruction=system_instruction,
-        response_mime_type="application/json",
         response_schema=response_schema,
         temperature=settings.AI_TEMPERATURE,
-        max_output_tokens=settings.AI_MAX_OUTPUT_TOKENS,
     )
 
-    max_retries = min(2, max(0, settings.AI_MAX_RETRIES))
+    max_retries = min(1, max(0, settings.AI_MAX_RETRIES))
     attempt = 0
     start_time = time.perf_counter()
 
     while attempt <= max_retries:
+        attempt_start = time.perf_counter()
         try:
             logger.info(
-                "Calling Gemini API (model=%s, attempt=%d/%d)",
+                "Calling Gemini API (model=%s, schema=%s, prompt_chars=%d, attempt=%d/%d)",
                 settings.GEMINI_MODEL,
+                response_schema.__name__,
+                len(redacted_prompt.text),
                 attempt + 1,
                 max_retries + 1,
             )
 
             if on_api_call:
                 on_api_call()
+            attempt_start = time.perf_counter()
             response = client.models.generate_content(
                 model=settings.GEMINI_MODEL,
                 contents=redacted_prompt.text,
@@ -135,6 +157,16 @@ def call_gemini_api(
                 on_api_call=on_api_call,
             )
 
+            attempt_elapsed_s = time.perf_counter() - attempt_start
+            logger.info(
+                "Gemini API call succeeded (attempt=%d/%d, elapsed_s=%.2f, model=%s, schema=%s, prompt_chars=%d)",
+                attempt + 1,
+                max_retries + 1,
+                attempt_elapsed_s,
+                settings.GEMINI_MODEL,
+                response_schema.__name__,
+                len(redacted_prompt.text),
+            )
             return parsed_model, response_dict, input_tokens, output_tokens, latency_ms
 
         except (ServiceUnavailableException, TypeError):
@@ -148,14 +180,42 @@ def call_gemini_api(
                 provider_message = provider_message.replace(
                     settings.GEMINI_API_KEY, "[REDACTED_API_KEY]"
                 )
-            logger.warning("Gemini API error (code=%s): %s", status_code, provider_message)
-            if status_code in (429, 503):
+            attempt_elapsed_s = time.perf_counter() - attempt_start
+            logger.warning(
+                "Gemini API error (attempt=%d/%d, elapsed_s=%.2f, timeout_s=%d, model=%s, schema=%s, prompt_chars=%d, code=%s): %s",
+                attempt + 1,
+                max_retries + 1,
+                attempt_elapsed_s,
+                settings.AI_TIMEOUT_SECONDS,
+                settings.GEMINI_MODEL,
+                response_schema.__name__,
+                len(redacted_prompt.text),
+                status_code,
+                provider_message,
+            )
+            if status_code == 429:
+                raise RateLimitException("Gemini API rate limit or quota exceeded.")
+
+            lower_msg = provider_message.lower()
+            is_deadline_error = (
+                status_code == 504
+                or "deadline" in lower_msg
+                or "timed out" in lower_msg
+            )
+            if is_deadline_error and attempt_elapsed_s > (0.8 * settings.AI_TIMEOUT_SECONDS):
+                raise BadGatewayException(
+                    f"Gemini request timed out after {attempt + 1} attempt(s): {provider_message}"
+                )
+
+            if status_code == 503 or is_deadline_error:
                 if attempt < max_retries:
                     time.sleep(0.5 * (2 ** attempt))
                     attempt += 1
                     continue
-                if status_code == 429:
-                    raise RateLimitException("Gemini API rate limit or quota exceeded.")
+                if is_deadline_error:
+                    raise BadGatewayException(
+                        f"Gemini request timed out after {attempt + 1} attempt(s): {provider_message}"
+                    )
                 raise BadGatewayException(f"Gemini API upstream error ({status_code}).")
             else:
                 raise BadGatewayException(f"Gemini API error: {provider_message}")
@@ -167,6 +227,19 @@ def call_gemini_api(
             if settings.GEMINI_API_KEY:
                 safe_message = safe_message.replace(settings.GEMINI_API_KEY, "[REDACTED_API_KEY]")
             if any(term in err_str for term in ("timeout", "timed out", "connection")):
+                attempt_elapsed_s = time.perf_counter() - attempt_start
+                logger.warning(
+                    "Gemini request timeout/connection error (attempt=%d/%d, elapsed_s=%.2f, timeout_s=%d, model=%s, schema=%s, prompt_chars=%d, code=%s): %s",
+                    attempt + 1,
+                    max_retries + 1,
+                    attempt_elapsed_s,
+                    settings.AI_TIMEOUT_SECONDS,
+                    settings.GEMINI_MODEL,
+                    response_schema.__name__,
+                    len(redacted_prompt.text),
+                    getattr(exc, "code", None),
+                    safe_message,
+                )
                 raise BadGatewayException(f"Gemini request timed out: {safe_message}")
             raise
 
@@ -199,12 +272,10 @@ def _validate_or_repair_response(
         "Please fix the formatting, types, or missing keys and return strictly valid JSON conforming to the schema."
     )
     try:
-        repair_config = types.GenerateContentConfig(
+        repair_config = _build_generate_content_config(
             system_instruction=system_instruction,
-            response_mime_type="application/json",
             response_schema=response_schema,
             temperature=0.0,
-            max_output_tokens=settings.AI_MAX_OUTPUT_TOKENS,
         )
         repaired_resp = client.models.generate_content(
             model=settings.GEMINI_MODEL,

@@ -73,9 +73,12 @@ class AIAnalysisRepository:
         return self.db.execute(stmt).scalars().first()
 
     def count_calls_for_assessment(self, assessment_id: uuid.UUID) -> int:
-        """Count outbound AI API requests for an assessment."""
+        """Count outbound AI API requests for completed analyses in an assessment."""
         stmt = select(func.coalesce(func.sum(AIAnalysis.api_call_count), 0)).where(
-            AIAnalysis.assessment_id == assessment_id
+            and_(
+                AIAnalysis.assessment_id == assessment_id,
+                AIAnalysis.status == AIAnalysisStatus.COMPLETED,
+            )
         )
         return self.db.execute(stmt).scalar() or 0
 
