@@ -443,6 +443,8 @@ def test_assessment_budget_counts_only_completed_while_user_hourly_counts_all(
     )
     assessment_id = assessment.id
     repo = AIAnalysisRepository(db_session)
+    one_hour_ago = datetime.now(timezone.utc) - timedelta(hours=1)
+    baseline_user_calls = repo.count_calls_for_user_since(assessor_user.id, one_hour_ago)
 
     repo.create(
         AIAnalysis(
@@ -482,5 +484,4 @@ def test_assessment_budget_counts_only_completed_while_user_hourly_counts_all(
     )
 
     assert repo.count_calls_for_assessment(assessment_id) == 2
-    one_hour_ago = datetime.now(timezone.utc) - timedelta(hours=1)
-    assert repo.count_calls_for_user_since(assessor_user.id, one_hour_ago) == 6
+    assert repo.count_calls_for_user_since(assessor_user.id, one_hour_ago) == baseline_user_calls + 6
