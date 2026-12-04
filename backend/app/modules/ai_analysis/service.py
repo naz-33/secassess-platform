@@ -844,6 +844,12 @@ class AIAnalysisService:
 
         template = _load_prompt_template("interpret")
         raw_output = scan.raw_output or "No output captured."
+        # Bound scan payload before template formatting so prompt instructions are not truncated
+        redacted_scan = redact_scan_output(
+            raw_output,
+            max_chars=settings.AI_MAX_INPUT_CHARS,
+            redact_internal_ips=settings.AI_REDACT_INTERNAL_IPS,
+        )
 
         # Fetch assessment evidence IDs for citation grounding
         findings = self.finding_service.list_findings(analysis.assessment_id, limit=200)
@@ -858,11 +864,11 @@ class AIAnalysisService:
             scan_id=scan.id,
             scan_tool=scan.tool.value,
             scan_target=scan.command or "Target",
-            scan_data=raw_output,
+            scan_data=redacted_scan.text,
         )
         redacted_prompt = redact_text(
             prompt_body,
-            max_chars=settings.AI_MAX_INPUT_CHARS,
+            max_chars=settings.AI_MAX_INPUT_CHARS + len(template),
             redact_internal_ips=settings.AI_REDACT_INTERNAL_IPS,
         )
 

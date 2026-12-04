@@ -419,3 +419,68 @@ def test_all_analysis_cache_hits_bypass_quota():
     cached.finding_id = finding_id
     assert service.trigger_finding_explanation(finding_id, user) is cached
     assert service.trigger_executive_summary(assessment_id, user) is cached
+
+
+def test_assessment_budget_counts_only_completed_while_user_hourly_counts_all(
+    db_session, admin_user: User, assessor_user: User
+):
+    """Failed/pending analyses do not burn assessment budget, while user hourly limit counts all attempts."""
+    from datetime import datetime, timedelta, timezone
+    from app.modules.ai_analysis.models import AIAnalysis, AIFunction, AIAnalysisStatus
+    from app.modules.ai_analysis.repository import AIAnalysisRepository
+
+    target = TargetService(db_session).create_target(
+        TargetCreate(
+            name="Budget Test Target",
+            base_url="http://budget-test.local",
+            scope_items=[ScopeItemCreate(asset="http://budget-test.local", in_scope=True)],
+        ),
+        user_id=admin_user.id,
+    )
+    assessment = AssessmentService(db_session).create_assessment(
+        AssessmentCreate(target_id=target.id, name="Budget Test Assessment"),
+        user_id=admin_user.id,
+    )
+    assessment_id = assessment.id
+    repo = AIAnalysisRepository(db_session)
+
+    repo.create(
+        AIAnalysis(
+            assessment_id=assessment_id,
+            function=AIFunction.INTERPRET,
+            status=AIAnalysisStatus.FAILED,
+            requested_by=assessor_user.id,
+            model="gemini-3-flash-preview",
+            prompt_version="v1",
+            input_hash="failed_hash",
+            api_call_count=3,
+        )
+    )
+    repo.create(
+        AIAnalysis(
+            assessment_id=assessment_id,
+            function=AIFunction.PRIORITIZE,
+            status=AIAnalysisStatus.PENDING,
+            requested_by=assessor_user.id,
+            model="gemini-3-flash-preview",
+            prompt_version="v1",
+            input_hash="pending_hash",
+            api_call_count=1,
+        )
+    )
+    repo.create(
+        AIAnalysis(
+            assessment_id=assessment_id,
+            function=AIFunction.SUMMARIZE,
+            status=AIAnalysisStatus.COMPLETED,
+            requested_by=assessor_user.id,
+            model="gemini-3-flash-preview",
+            prompt_version="v1",
+            input_hash="completed_hash",
+            api_call_count=2,
+        )
+    )
+
+    assert repo.count_calls_for_assessment(assessment_id) == 2
+    one_hour_ago = datetime.now(timezone.utc) - timedelta(hours=1)
+    assert repo.count_calls_for_user_since(assessor_user.id, one_hour_ago) == 6

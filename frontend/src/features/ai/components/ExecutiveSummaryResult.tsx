@@ -1,11 +1,11 @@
-import { useState } from "react";
-import { Check, X, AlertCircle } from "lucide-react";
+import { useState, useEffect } from "react";
+import { Check, X } from "lucide-react";
 import { Button } from "../../../components/Button";
 import { AIResultFrame } from "./AIResultFrame";
+import { AIErrorAlert } from "./AIErrorAlert";
 import { useReviewAnalysis } from "../hooks";
 import { useToast } from "../../../components/Toast";
 import { RequireRole } from "../../../auth/RequireRole";
-import { ApiError } from "../../../api/client";
 import type { AIAnalysisRead, AIReviewStatus } from "../../../api/types";
 
 interface ExecutiveSummaryResultProps {
@@ -27,8 +27,12 @@ export function ExecutiveSummaryResult({ analysis }: ExecutiveSummaryResultProps
 
   const [activeTab, setActiveTab] = useState<"original" | "edited">("original");
   const [editedText, setEditedText] = useState(analysis.edited_text || originalSummary);
+
+  useEffect(() => {
+    setEditedText(analysis.edited_text || originalSummary);
+  }, [analysis.id, analysis.status, analysis.edited_text, originalSummary]);
   const [reviewNotes, setReviewNotes] = useState(analysis.review_notes || "");
-  const [reviewError, setReviewError] = useState<string | null>(null);
+  const [reviewError, setReviewError] = useState<unknown>(null);
 
   const reviewStatus: AIReviewStatus = analysis.review_status || "not_reviewed";
 
@@ -46,11 +50,7 @@ export function ExecutiveSummaryResult({ analysis }: ExecutiveSummaryResultProps
           : "Executive summary draft marked as rejected."
       );
     } catch (err: unknown) {
-      if (err instanceof ApiError) {
-        setReviewError(err.message);
-      } else {
-        setReviewError("Failed to update summary review status.");
-      }
+      setReviewError(err);
     }
   };
 
@@ -77,11 +77,8 @@ export function ExecutiveSummaryResult({ analysis }: ExecutiveSummaryResultProps
         </div>
       </div>
 
-      {reviewError && (
-        <div role="alert" className="p-3 rounded-xl border-l-4 border-rose-400 bg-rose-500/10 text-xs text-rose-200 flex items-center gap-2">
-          <AlertCircle className="h-4 w-4 shrink-0" />
-          <span>{reviewError}</span>
-        </div>
+      {Boolean(reviewError) && (
+        <AIErrorAlert error={reviewError} onDismiss={() => setReviewError(null)} />
       )}
 
       {/* Side-by-Side / Tabbed Original vs Edited View */}

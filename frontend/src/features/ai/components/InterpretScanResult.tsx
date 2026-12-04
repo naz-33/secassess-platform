@@ -1,13 +1,13 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { ArrowUpRight, CheckCircle2, AlertCircle } from "lucide-react";
+import { ArrowUpRight, CheckCircle2 } from "lucide-react";
 import { Button } from "../../../components/Button";
 import { AIResultFrame } from "./AIResultFrame";
+import { AIErrorAlert } from "./AIErrorAlert";
 import { SeverityBadge } from "../../findings/components/FindingBadges";
 import { usePromoteSuggestion } from "../hooks";
 import { useToast } from "../../../components/Toast";
 import { RequireRole } from "../../../auth/RequireRole";
-import { ApiError } from "../../../api/client";
 import type { AIAnalysisRead } from "../../../api/types";
 
 interface InterpretScanResultProps {
@@ -21,7 +21,7 @@ export function InterpretScanResult({ analysis, assessmentId }: InterpretScanRes
 
   const [promotedMap, setPromotedMap] = useState<Record<number, string>>({});
   const [promotingIndex, setPromotingIndex] = useState<number | null>(null);
-  const [promoteError, setPromoteError] = useState<string | null>(null);
+  const [promoteError, setPromoteError] = useState<unknown>(null);
 
   const res = analysis.response_json || {};
   const summary = (res.summary as string) || "No summary provided.";
@@ -54,11 +54,7 @@ export function InterpretScanResult({ analysis, assessmentId }: InterpretScanRes
       setPromotedMap((prev) => ({ ...prev, [index]: newFinding.id }));
       success("Candidate suggestion promoted to unverified finding.");
     } catch (err: unknown) {
-      if (err instanceof ApiError) {
-        setPromoteError(err.message);
-      } else {
-        setPromoteError("Failed to promote suggestion.");
-      }
+      setPromoteError(err);
     } finally {
       setPromotingIndex(null);
     }
@@ -118,11 +114,8 @@ export function InterpretScanResult({ analysis, assessmentId }: InterpretScanRes
           </span>
         </div>
 
-        {promoteError && (
-          <div role="alert" className="p-3 rounded-xl border-l-4 border-rose-400 bg-rose-500/10 text-xs text-rose-200 flex items-center gap-2">
-            <AlertCircle className="h-4 w-4 shrink-0" />
-            <span>{promoteError}</span>
-          </div>
+        {Boolean(promoteError) && (
+          <AIErrorAlert error={promoteError} onDismiss={() => setPromoteError(null)} />
         )}
 
         {candidateFindings.length === 0 ? (

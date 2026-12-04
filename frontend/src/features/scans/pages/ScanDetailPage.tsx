@@ -9,8 +9,8 @@ import { LoadingState, ErrorState } from "../../../components/StatusStates";
 import { RequireRole } from "../../../auth/RequireRole";
 import { useInterpretScan, useAIAnalysis, useAIStatus } from "../../ai/hooks";
 import { InterpretScanResult } from "../../ai/components/InterpretScanResult";
+import { AIErrorAlert } from "../../ai/components/AIErrorAlert";
 import { useToast } from "../../../components/Toast";
-import { ApiError } from "../../../api/client";
 import type { AIAnalysisRead } from "../../../api/types";
 
 export function ScanDetailPage() {
@@ -25,7 +25,7 @@ export function ScanDetailPage() {
 
   const interpretMutation = useInterpretScan(assessmentId || "", scanId || "");
   const [interpretAnalysis, setInterpretAnalysis] = useState<AIAnalysisRead | null>(null);
-  const [aiError, setAiError] = useState<string | null>(null);
+  const [aiError, setAiError] = useState<unknown>(null);
   const { data: updatedInterpretAnalysis } = useAIAnalysis(interpretAnalysis?.id);
   const displayedInterpretAnalysis = updatedInterpretAnalysis || interpretAnalysis;
 
@@ -42,11 +42,7 @@ export function ScanDetailPage() {
       setInterpretAnalysis(res);
       success(force ? "Scan interpretation rerun started." : "AI scan interpretation started.");
     } catch (err: unknown) {
-      if (err instanceof ApiError) {
-        setAiError(err.message);
-      } else {
-        setAiError("Failed to interpret scan.");
-      }
+      setAiError(err);
     }
   };
 
@@ -136,16 +132,13 @@ export function ScanDetailPage() {
       </div>
 
       {/* AI error alert if any */}
-      {aiError && (
-        <div role="alert" className="p-3.5 rounded-xl border-l-4 border-rose-400 bg-rose-500/10 text-xs text-rose-200 flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <AlertCircle className="h-4 w-4 shrink-0" />
-            <span>{aiError}</span>
-          </div>
-          <Button size="sm" variant="ghost" onClick={() => setAiError(null)} className="h-6 text-xs text-rose-300">
-            Dismiss
-          </Button>
-        </div>
+      {Boolean(aiError) && (
+        <AIErrorAlert
+          error={aiError}
+          onRetry={() => handleInterpret(false)}
+          isRetrying={interpretMutation.isPending}
+          onDismiss={() => setAiError(null)}
+        />
       )}
 
       {/* AI Interpretation Result */}
@@ -155,9 +148,11 @@ export function ScanDetailPage() {
         </p>
       )}
       {displayedInterpretAnalysis?.status === "failed" && (
-        <div role="alert" className="p-3.5 rounded-xl border-l-4 border-rose-400 bg-rose-500/10 text-xs text-rose-200">
-          AI interpretation failed: {displayedInterpretAnalysis.error || "The provider returned no usable result. Check the key, quota, and connection, then retry."}
-        </div>
+        <AIErrorAlert
+          error={displayedInterpretAnalysis.error}
+          onRetry={() => handleInterpret(true)}
+          isRetrying={interpretMutation.isPending}
+        />
       )}
       {displayedInterpretAnalysis?.status === "completed" && assessmentId && (
         <div className="space-y-2">

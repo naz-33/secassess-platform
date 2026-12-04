@@ -1,5 +1,5 @@
 import React from "react";
-import { describe, it, expect, beforeAll, afterAll, afterEach } from "vitest";
+import { describe, it, expect, beforeAll, afterAll, afterEach, vi } from "vitest";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { http, HttpResponse } from "msw";
@@ -14,6 +14,9 @@ import { InterpretScanResult } from "./components/InterpretScanResult";
 import { PrioritizeResult } from "./components/PrioritizeResult";
 import { ExecutiveSummaryResult } from "./components/ExecutiveSummaryResult";
 import { AIStatusIndicator } from "./components/AIStatusIndicator";
+import { AIErrorAlert } from "./components/AIErrorAlert";
+import { getAiErrorMessage } from "./utils";
+import { ApiError } from "../../api/client";
 import type { AIAnalysisRead, AIStatusRead } from "../../api/types";
 
 let mockStatus: AIStatusRead = {
@@ -326,5 +329,66 @@ describe("AI Features, Result Frames & Review Flows", () => {
 
     const results = await axe.run(container);
     expect(results.violations).toEqual([]);
+  });
+
+  it("getAiErrorMessage maps quota, timeout, unavailable, and generic errors", () => {
+    expect(getAiErrorMessage("429: Gemini API rate limit or quota exceeded.")).toEqual({
+      title: "AI quota reached",
+      message: "The AI service has reached its usage limit. Please try again later.",
+      canRetry: false,
+    });
+    expect(getAiErrorMessage(429)).toMatchObject({ title: "AI quota reached", canRetry: false });
+
+    expect(
+      getAiErrorMessage("502: Gemini request timed out after 3 attempt(s): Deadline expired before operation could complete.")
+    ).toEqual({
+      title: "AI took too long",
+      message: "The AI service did not respond in time. Please try again in a moment.",
+      canRetry: true,
+    });
+    expect(getAiErrorMessage(504)).toMatchObject({ title: "AI took too long", canRetry: true });
+
+    expect(getAiErrorMessage(new ApiError(503, "AI features are disabled or not configured."))).toEqual({
+      title: "AI unavailable",
+      message: "AI features are currently unavailable.",
+      canRetry: false,
+    });
+
+    expect(getAiErrorMessage("Unexpected failure")).toEqual({
+      title: "AI analysis failed",
+      message: "Something went wrong while running the analysis. Please try again.",
+      canRetry: true,
+    });
+  });
+
+  it("AIErrorAlert hides raw error by default, toggles technical details, and respects canRetry", async () => {
+    const onRetry = vi.fn();
+    const raw429 = "429: Gemini API rate limit or quota exceeded.";
+
+    const { rerender, container } = renderWithProviders(
+      <AIErrorAlert error={raw429} onRetry={onRetry} />
+    );
+
+    expect(screen.getByText("AI quota reached")).toBeInTheDocument();
+    expect(
+      screen.getByText("The AI service has reached its usage limit. Please try again later.")
+    ).toBeInTheDocument();
+    expect(screen.queryByText(raw429)).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /Try again/i })).not.toBeInTheDocument();
+
+    await userEvent.click(screen.getByRole("button", { name: /Show technical details/i }));
+    expect(screen.getByText(raw429)).toBeInTheDocument();
+
+    const axeResults = await axe.run(container);
+    expect(axeResults.violations).toEqual([]);
+
+    const raw502 = "502: Gemini request timed out after 3 attempt(s): Deadline expired before operation could complete.";
+    rerender(<AIErrorAlert error={raw502} onRetry={onRetry} />);
+
+    expect(screen.getByText("AI took too long")).toBeInTheDocument();
+    const retryBtn = screen.getByRole("button", { name: /Try again/i });
+    expect(retryBtn).toBeInTheDocument();
+    await userEvent.click(retryBtn);
+    expect(onRetry).toHaveBeenCalledTimes(1);
   });
 });

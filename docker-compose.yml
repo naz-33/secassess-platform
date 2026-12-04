@@ -64,8 +64,10 @@ services:
       GEMINI_API_KEY: ${GEMINI_API_KEY:-}
       GEMINI_MODEL: ${GEMINI_MODEL:-gemini-3.8-flash}
       AI_ENABLED: ${AI_ENABLED:-true}
-      AI_TIMEOUT_SECONDS: ${AI_TIMEOUT_SECONDS:-60}
+      AI_TIMEOUT_SECONDS: ${AI_TIMEOUT_SECONDS:-120}
       AI_MAX_OUTPUT_TOKENS: ${AI_MAX_OUTPUT_TOKENS:-8192}
+      AI_MAX_CALLS_PER_ASSESSMENT: ${AI_MAX_CALLS_PER_ASSESSMENT:-200}
+      AI_MAX_CALLS_PER_USER_PER_HOUR: ${AI_MAX_CALLS_PER_USER_PER_HOUR:-100}
       SEED_ADMIN_EMAIL: ${SEED_ADMIN_EMAIL:-admin@secassess.local}
       SEED_ADMIN_PASSWORD: ${SEED_ADMIN_PASSWORD:-AdminSecurePassword123!}
       SEED_ASSESSOR_EMAIL: ${SEED_ASSESSOR_EMAIL:-assessor@secassess.local}
@@ -212,10 +214,10 @@ networks:
   secassess_net:
     name: secassess_net
   browse_net:
-    name: secassess_browse_net      # normal bridge, only for browser access to targets
+    name: secassess_browse_net # normal bridge, only for browser access to targets
   scan_net:
     name: secassess_scan_net
-    internal: true                  # no internet route
+    internal: true # no internet route
     ipam:
       config:
         - subnet: 172.30.0.0/24

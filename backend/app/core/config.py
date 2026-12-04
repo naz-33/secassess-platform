@@ -49,12 +49,12 @@ class Settings(BaseSettings):
     GEMINI_API_KEY: str = ""
     GEMINI_MODEL: str = "gemini-3.8-flash"
     AI_ENABLED: bool = False
-    AI_TIMEOUT_SECONDS: int = 30
+    AI_TIMEOUT_SECONDS: int = 120
     AI_MAX_RETRIES: int = 2
     AI_MAX_INPUT_CHARS: int = 30000
     AI_MAX_OUTPUT_TOKENS: int = 8192
     AI_TEMPERATURE: float = 0.2
-    AI_MAX_CALLS_PER_ASSESSMENT: int = 50
+    AI_MAX_CALLS_PER_ASSESSMENT: int = 200
     AI_MAX_CALLS_PER_USER_PER_HOUR: int = 100
     AI_REDACT_INTERNAL_IPS: bool = False
     AI_EVIDENCE_MAX_CHARS: int = 2500

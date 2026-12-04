@@ -4,7 +4,6 @@ import {
   ArrowLeft,
   Bot,
   Sparkles,
-  AlertCircle,
   RefreshCw,
   Clock,
 } from "lucide-react";
@@ -16,12 +15,12 @@ import { SeverityOverrideForm } from "../components/SeverityOverrideForm";
 import { SeverityHistoryTable } from "../components/SeverityHistoryTable";
 import { EvidencePanel } from "../components/EvidencePanel";
 import { ExplainFindingResult } from "../../ai/components/ExplainFindingResult";
+import { AIErrorAlert } from "../../ai/components/AIErrorAlert";
 import { useExplainFinding, useAIAnalysis, useAIAnalyses, useAIStatus } from "../../ai/hooks";
 import { Button } from "../../../components/Button";
 import { LoadingState, ErrorState } from "../../../components/StatusStates";
 import { RequireRole } from "../../../auth/RequireRole";
 import { useToast } from "../../../components/Toast";
-import { ApiError } from "../../../api/client";
 import type { AIAnalysisRead } from "../../../api/types";
 
 export function FindingDetailPage() {
@@ -50,7 +49,7 @@ export function FindingDetailPage() {
 
   const explainMutation = useExplainFinding(findingId || "");
   const [explainAnalysis, setExplainAnalysis] = useState<AIAnalysisRead | null>(null);
-  const [aiError, setAiError] = useState<string | null>(null);
+  const [aiError, setAiError] = useState<unknown>(null);
 
   const activeAnalysisId = explainAnalysis?.id || latestExistingExplain?.id;
   const { data: updatedExplainAnalysis } = useAIAnalysis(activeAnalysisId);
@@ -70,11 +69,7 @@ export function FindingDetailPage() {
       setExplainAnalysis(res);
       success(force ? "Explanation rerun triggered." : "AI explanation generated.");
     } catch (err: unknown) {
-      if (err instanceof ApiError) {
-        setAiError(err.message);
-      } else {
-        setAiError("Failed to generate AI explanation.");
-      }
+      setAiError(err);
     }
   };
 
@@ -160,16 +155,13 @@ export function FindingDetailPage() {
       </div>
 
       {/* AI error alert if any */}
-      {aiError && (
-        <div role="alert" className="p-3.5 rounded-xl border-l-4 border-rose-400 bg-rose-500/10 text-xs text-rose-200 flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <AlertCircle className="h-4 w-4 shrink-0" />
-            <span>{aiError}</span>
-          </div>
-          <Button size="sm" variant="ghost" onClick={() => setAiError(null)} className="h-6 text-xs text-rose-300">
-            Dismiss
-          </Button>
-        </div>
+      {Boolean(aiError) && (
+        <AIErrorAlert
+          error={aiError}
+          onRetry={() => handleExplain(false)}
+          isRetrying={explainMutation.isPending}
+          onDismiss={() => setAiError(null)}
+        />
       )}
 
       {/* AI Explanation Panel */}
@@ -181,9 +173,11 @@ export function FindingDetailPage() {
       )}
 
       {displayedExplainAnalysis?.status === "failed" && (
-        <div role="alert" className="p-3.5 rounded-xl border-l-4 border-rose-400 bg-rose-500/10 text-xs text-rose-200">
-          AI explanation failed: {displayedExplainAnalysis.error || "The provider returned no usable result. Check the key, quota, and connection, then retry."}
-        </div>
+        <AIErrorAlert
+          error={displayedExplainAnalysis.error}
+          onRetry={() => handleExplain(true)}
+          isRetrying={explainMutation.isPending}
+        />
       )}
 
       {displayedExplainAnalysis?.status === "completed" && (
