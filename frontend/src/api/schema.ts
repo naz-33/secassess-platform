@@ -2994,7 +2994,7 @@ export interface components {
          * ScanTool
          * @enum {string}
          */
-        ScanTool: "nmap" | "dns" | "zap" | "curl";
+        ScanTool: "nmap" | "dns" | "whois" | "whatweb" | "sslscan" | "nikto" | "zap" | "curl";
         /** ScopeCounts */
         ScopeCounts: {
             /** In Scope */

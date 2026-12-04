@@ -411,4 +411,60 @@ describe("Scans Feature", () => {
     // Assert text is displayed safely as literal text node
     expect(screen.getByText(new RegExp("<script>alert\\('xss'\\)<\\/script>", "i"))).toBeInTheDocument();
   });
+
+  it("supports selecting and launching whatweb and sslscan with custom options", async () => {
+    const dispatchedPayloads: ScanCreate[] = [];
+
+    server.use(
+      http.post("/api/v1/assessments/assess-1/scans", async ({ request }) => {
+        const body = (await request.json()) as ScanCreate;
+        dispatchedPayloads.push(body);
+        const newScan: ScanRead = {
+          id: `scan-${body.tool}`,
+          assessment_id: "assess-1",
+          tool: body.tool,
+          status: "completed",
+          command: `${body.tool} ${body.target || "127.0.0.1"}`,
+          started_at: new Date().toISOString(),
+          finished_at: new Date().toISOString(),
+          raw_output: `${body.tool} output`,
+          error: null,
+          created_at: new Date().toISOString(),
+        };
+        scanStateList = [newScan, ...scanStateList];
+        return HttpResponse.json(newScan, { status: 202 });
+      })
+    );
+
+    renderWithProviders(
+      <ScanLauncher assessmentId="assess-1" defaultTarget="example.com" pollIntervalMs={10} />
+    );
+
+    await userEvent.click(await screen.findByLabelText(/Nmap Port & Service Scan/i));
+    await userEvent.click(screen.getByLabelText(/DNS Record Resolution/i));
+    await userEvent.click(screen.getByLabelText(/WhatWeb Technology Fingerprinter/i));
+    await userEvent.click(screen.getByLabelText(/SSLScan TLS\/Cipher Inspector/i));
+
+    await userEvent.click(screen.getByRole("button", { name: /Customize scan flags/i }));
+    await userEvent.type(screen.getByLabelText(/TLS Port/i), "8443");
+    await userEvent.click(screen.getByLabelText(/Show Signature Algorithms/i));
+
+    const launchBtn = screen.getByRole("button", { name: /Launch Reconnaissance/i });
+    await userEvent.click(launchBtn);
+
+    await waitFor(() => {
+      expect(dispatchedPayloads).toEqual([
+        {
+          tool: "whatweb",
+          target: "example.com",
+          options: { aggression: 1, follow_redirect: "same-site", max_threads: 1 },
+        },
+        {
+          tool: "sslscan",
+          target: "example.com",
+          options: { port: 8443, show_sigs: true, no_fallback: false },
+        },
+      ]);
+    });
+  });
 });

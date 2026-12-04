@@ -67,3 +67,7 @@ artifacts/
 uploads/
 backend/uploads/
 reports_storage/
+
+# Playwright test artifacts
+frontend/test-results/
+frontend/playwright-report/

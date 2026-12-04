@@ -316,7 +316,11 @@ To maintain the modular monolith architecture:
 
 ```bash
 # Run backend tests using the isolated secassess_test database
-make test
+docker compose --profile test run --rm test-runner pytest
+
+# Run the live Compose stack + browser-to-backend E2E smoke test
+docker compose --profile targets up -d
+cd frontend && npm run test:e2e:live
 
 # Opt-in bounded end-to-end checks against local Juice Shop and ZAP only
 make test-local-lab
