@@ -100,7 +100,7 @@ def call_gemini_api(
         temperature=settings.AI_TEMPERATURE,
     )
 
-    max_retries = min(1, max(0, settings.AI_MAX_RETRIES))
+    max_retries = max(0, settings.AI_MAX_RETRIES)
     attempt = 0
     start_time = time.perf_counter()
 
@@ -194,6 +194,10 @@ def call_gemini_api(
                 provider_message,
             )
             if status_code == 429:
+                if attempt < max_retries:
+                    time.sleep(0.5 * (2 ** attempt))
+                    attempt += 1
+                    continue
                 raise RateLimitException("Gemini API rate limit or quota exceeded.")
 
             lower_msg = provider_message.lower()
@@ -255,8 +259,6 @@ def _validate_or_repair_response(
     parse_err_msg = ""
     # Attempt 1: Direct validation
     try:
-        if on_api_call:
-            on_api_call()
         data = json.loads(raw_text)
         validated = response_schema.model_validate(data)
         return validated, data
@@ -277,6 +279,8 @@ def _validate_or_repair_response(
             response_schema=response_schema,
             temperature=0.0,
         )
+        if on_api_call:
+            on_api_call()
         repaired_resp = client.models.generate_content(
             model=settings.GEMINI_MODEL,
             contents=repair_prompt,

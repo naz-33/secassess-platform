@@ -11,6 +11,10 @@ from app.core.database import Base
 class ScanTool(str, enum.Enum):
     NMAP = "nmap"
     DNS = "dns"
+    WHOIS = "whois"
+    WHATWEB = "whatweb"
+    SSLSCAN = "sslscan"
+    NIKTO = "nikto"
     ZAP = "zap"
     CURL = "curl"
 

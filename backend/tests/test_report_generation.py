@@ -373,6 +373,7 @@ def test_report_generation_lifecycle_and_inclusion_rules(assessor_client, comple
     assert report_data["status"] == "completed"
     assert report_data["confirmed_count_at_generation"] == 2
     assert report_data["unverified_count_at_generation"] == 2  # f_ai_unverified + f_unverified_tool
+    assert report_data["snapshot_json"]["include_unverified_appendix"] is True
 
     # Download report and open with python-docx
     dl_res = assessor_client.get(f"/api/v1/reports/{report_id}/download")
@@ -572,7 +573,10 @@ def test_untrusted_content_sanitization(assessor_client, complex_report_assessme
     and prompt injection strings render as plain text and do not break the document.
     """
     assessment_id = complex_report_assessment["assessment"].id
-    res = assessor_client.post(f"/api/v1/assessments/{assessment_id}/reports", json={"format": "docx"})
+    res = assessor_client.post(
+        f"/api/v1/assessments/{assessment_id}/reports",
+        json={"format": "docx", "include_unverified_appendix": True},
+    )
     assert res.status_code == 202
 
     dl_res = assessor_client.get(f"/api/v1/reports/{res.json()['id']}/download")
@@ -727,3 +731,43 @@ def test_report_generation_no_ai_calls(assessor_client, complex_report_assessmen
         res = assessor_client.post(f"/api/v1/assessments/{assessment_id}/reports", json={"format": "docx"})
         assert res.status_code == 202
         mock_gemini.assert_not_called()
+
+
+def test_unverified_appendix_defaults_to_opt_in_false(assessor_client, complex_report_assessment):
+    """
+    Unverified report appendix must be explicitly opt-in:
+    - API schemas default include_unverified_appendix to False.
+    - Omitting include_unverified_appendix excludes Appendix A and all unverified,
+      false-positive, and needs-testing records from the compiled report.
+    """
+    from app.modules.reporting.schemas import ReportCreate
+
+    assert ReportGenerateRequest().include_unverified_appendix is False
+    assert ReportCreate().include_unverified_appendix is False
+
+    assessment_id = complex_report_assessment["assessment"].id
+    res = assessor_client.post(
+        f"/api/v1/assessments/{assessment_id}/reports",
+        json={"format": "docx"},
+    )
+    assert res.status_code == 202
+    report_id = res.json()["id"]
+
+    report_meta = assessor_client.get(f"/api/v1/reports/{report_id}").json()
+    assert report_meta["status"] == "completed"
+    assert report_meta["snapshot_json"]["include_unverified_appendix"] is False
+
+    dl_res = assessor_client.get(f"/api/v1/reports/{report_id}/download")
+    assert dl_res.status_code == 200
+    doc = docx.Document(io.BytesIO(dl_res.content))
+    full_text = _get_docx_all_text(doc)
+
+    # Confirmed findings still appear
+    assert "Remote Code Execution via Upload" in full_text
+    assert "AI Discovered Path Traversal" in full_text
+
+    # Unverified, false-positive, and needs-testing records and Appendix A are excluded
+    assert "Appendix A: Findings Not Confirmed" not in full_text
+    assert "AI Candidate SSRF Vulnerability" not in full_text
+    assert "Static CSS Parameter Injection" not in full_text
+    assert "Race Condition in Token Issuance" not in full_text

@@ -1,6 +1,6 @@
 import React from "react";
 import { describe, it, expect, beforeAll, afterAll, afterEach } from "vitest";
-import { render, screen, waitFor } from "@testing-library/react";
+import { render, screen, waitFor, fireEvent } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { http, HttpResponse } from "msw";
 import { setupServer } from "msw/node";
@@ -557,16 +557,13 @@ describe("Phase 9: Dashboard, Reports, and Admin Screens", () => {
     const emailInput = screen.getByPlaceholderText("jane@example.com");
     const passInput = screen.getByTestId("user-password-input");
 
-    await user.click(nameInput);
-    await user.paste("Test Operator");
-    await user.click(emailInput);
-    await user.paste("operator@example.com");
-    await user.click(passInput);
-    await user.paste("ComplexPassword123!");
+    fireEvent.change(nameInput, { target: { value: "Test Operator" } });
+    fireEvent.change(emailInput, { target: { value: "operator@example.com" } });
+    fireEvent.change(passInput, { target: { value: "ComplexPassword123!" } });
 
     // Submit create user form
     const submitBtn = screen.getByRole("button", { name: /submit create user/i });
-    await userEvent.click(submitBtn);
+    await user.click(submitBtn);
 
     // Wait for modal to close
     await waitFor(() => {

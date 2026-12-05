@@ -70,3 +70,6 @@ reports_storage/
 
 # Playwright test results
 frontend/test-results/.last-run.json
+# Playwright test artifacts
+frontend/test-results/
+frontend/playwright-report/

@@ -1,6 +1,6 @@
 import uuid
 from datetime import datetime
-from typing import Optional, Dict, Any
+from typing import Optional, Dict, Any, List
 from pydantic import BaseModel, ConfigDict, Field
 from app.modules.scans.models import ScanTool, ScanStatus
 
@@ -27,3 +27,13 @@ class ScanRead(ScanBase):
     created_at: datetime
 
     model_config = ConfigDict(from_attributes=True)
+
+
+class ScanToolInfo(BaseModel):
+    tool: str
+    label: str
+    category: str
+    description: str
+    executable: str
+    available: bool
+    allowed_options: List[str] = Field(default_factory=list)

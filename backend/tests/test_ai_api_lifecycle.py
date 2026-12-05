@@ -25,10 +25,10 @@ def lifecycle_setup(db_session, admin_user: User):
     target = target_service.create_target(
         TargetCreate(
             name="Lifecycle Target",
-            base_url="http://target.local",
+            base_url="http://127.0.0.1:8000",
             scope_items=[
-                ScopeItemCreate(asset="http://target.local", in_scope=True),
-                ScopeItemCreate(asset="target.local", in_scope=True),
+                ScopeItemCreate(asset="http://127.0.0.1:8000", in_scope=True),
+                ScopeItemCreate(asset="127.0.0.1", in_scope=True),
             ],
         ), user_id=admin_user.id
     )
@@ -38,7 +38,7 @@ def lifecycle_setup(db_session, admin_user: User):
     )
     scan = scan_service.trigger_scan(
         assessment_id=assessment.id,
-        scan_in=ScanCreate(tool=ScanTool.NMAP, target="target.local"),
+        scan_in=ScanCreate(tool=ScanTool.NMAP, target="127.0.0.1"),
         user_id=admin_user.id,
     )
     scan_m = scan_service.repository.get_by_id(scan.id)
@@ -51,7 +51,7 @@ def lifecycle_setup(db_session, admin_user: User):
         category="security_headers",
         description="Missing security headers.",
         severity=FindingSeverity.LOW,
-        affected_url="http://target.local",
+        affected_url="http://127.0.0.1:8000",
     )
 
     return {
@@ -443,6 +443,8 @@ def test_assessment_budget_counts_only_completed_while_user_hourly_counts_all(
     )
     assessment_id = assessment.id
     repo = AIAnalysisRepository(db_session)
+    one_hour_ago = datetime.now(timezone.utc) - timedelta(hours=1)
+    baseline_user_calls = repo.count_calls_for_user_since(assessor_user.id, one_hour_ago)
 
     repo.create(
         AIAnalysis(
@@ -482,5 +484,4 @@ def test_assessment_budget_counts_only_completed_while_user_hourly_counts_all(
     )
 
     assert repo.count_calls_for_assessment(assessment_id) == 2
-    one_hour_ago = datetime.now(timezone.utc) - timedelta(hours=1)
-    assert repo.count_calls_for_user_since(assessor_user.id, one_hour_ago) == 6
+    assert repo.count_calls_for_user_since(assessor_user.id, one_hour_ago) == baseline_user_calls + 6

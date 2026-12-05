@@ -1,4 +1,4 @@
-.PHONY: up down logs migrate revision seed test test-local-lab lint psql reset-db
+.PHONY: up down logs migrate revision seed test test-local-lab smoke-local-lab lint psql reset-db
 
 # Start core services (db, backend, frontend)
 up:
@@ -36,6 +36,11 @@ test:
 test-local-lab:
 	docker compose --profile test --profile targets up -d test-db juice-shop zap
 	docker compose --profile test --profile targets run --rm -e RUN_LOCAL_LAB_TESTS=1 test-runner sh -c "alembic upgrade head && pytest -v tests/test_local_lab_assessment.py"
+
+# Run full live Compose HTTP smoke test against running db, backend, juice-shop, and zap
+smoke-local-lab:
+	docker compose --profile targets up --build -d db backend juice-shop zap
+	docker compose exec backend sh -c "alembic upgrade head && python scripts/seed.py && SMOKE_API_URL=http://127.0.0.1:8000/api/v1 python scripts/smoke_local_lab.py"
 
 # Run backend linter
 lint:

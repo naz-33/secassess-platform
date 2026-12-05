@@ -1,10 +1,11 @@
 import sys
 import os
+import subprocess
 import uuid
 import pytest
 from urllib.parse import unquote, urlsplit
 from fastapi.testclient import TestClient
-from sqlalchemy import select
+from sqlalchemy import select, delete
 
 # Ensure backend root is on sys.path
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -34,6 +35,32 @@ from app.main import app
 from app.core.database import SessionLocal
 from app.core.security import get_password_hash, create_access_token
 from app.modules.auth.models import User, UserRole
+from app.modules.scans.models import Scan, ScanStatus
+
+
+def _cleanup_active_scans() -> None:
+    """Clear leftover running/pending scans so concurrency limits never cascade across runs."""
+    db = SessionLocal()
+    try:
+        db.execute(
+            delete(Scan).where(Scan.status.in_([ScanStatus.RUNNING, ScanStatus.PENDING]))
+        )
+        db.commit()
+    finally:
+        db.close()
+
+
+@pytest.fixture(scope="session", autouse=True)
+def setup_test_database():
+    """Ensure test-db schema is at Alembic head and clear stale active scans before/after tests."""
+    subprocess.run(
+        [sys.executable, "-m", "alembic", "upgrade", "head"],
+        cwd=BASE_DIR,
+        check=True,
+    )
+    _cleanup_active_scans()
+    yield
+    _cleanup_active_scans()
 
 ADMIN_USER_ID = uuid.UUID("00000000-0000-0000-0000-000000000001")
 ASSESSOR_USER_ID = uuid.UUID("00000000-0000-0000-0000-000000000002")

@@ -52,6 +52,8 @@ const INITIAL_RECON_SEQUENCE: ReconSequenceState = {
 const RECON_TOOL_LABELS: Record<string, string> = {
   nmap: "Nmap Port & Service Scan",
   dns: "DNS Record Resolution",
+  whatweb: "WhatWeb Technology Fingerprinter",
+  sslscan: "SSLScan TLS/Cipher Inspector",
 };
 
 const WEB_CATEGORIES = [
@@ -94,12 +96,20 @@ export function ScanLauncher({
   // Reconnaissance card state
   const [runNmap, setRunNmap] = useState(true);
   const [runDns, setRunDns] = useState(true);
+  const [runWhatweb, setRunWhatweb] = useState(false);
+  const [runSslscan, setRunSslscan] = useState(false);
   const [customTarget, setCustomTarget] = useState(defaultTarget);
   const hasEditedTargetRef = useRef(false);
   const [topPorts, setTopPorts] = useState(100);
   const [timing, setTiming] = useState("-T3");
   const [serviceVersion, setServiceVersion] = useState(true);
   const [dnsRecordTypes, setDnsRecordTypes] = useState<string[]>(["A", "AAAA", "MX", "NS"]);
+  const [whatwebAggression, setWhatwebAggression] = useState<1 | 3>(1);
+  const [whatwebFollowRedirect, setWhatwebFollowRedirect] = useState<"never" | "http-only" | "same-site">("same-site");
+  const [whatwebMaxThreads, setWhatwebMaxThreads] = useState(1);
+  const [sslscanPort, setSslscanPort] = useState("");
+  const [sslscanShowSigs, setSslscanShowSigs] = useState(false);
+  const [sslscanNoFallback, setSslscanNoFallback] = useState(false);
   const [reconPreset, setReconPreset] = useState<"quick" | "standard" | "deep">("standard");
   const [showAdvancedRecon, setShowAdvancedRecon] = useState(false);
   const [reconSequence, setReconSequence] = useState<ReconSequenceState>(INITIAL_RECON_SEQUENCE);
@@ -178,11 +188,49 @@ export function ScanLauncher({
     return current;
   };
 
+  const buildToolOptions = (tool: ScanTool): Record<string, unknown> => {
+    switch (tool) {
+      case "nmap":
+        return {
+          top_ports: Number(topPorts),
+          timing,
+          service_version: serviceVersion,
+        };
+      case "dns":
+        return {
+          record_types: dnsRecordTypes,
+        };
+      case "whatweb":
+        return {
+          aggression: whatwebAggression,
+          follow_redirect: whatwebFollowRedirect,
+          max_threads: Number(whatwebMaxThreads),
+        };
+      case "sslscan": {
+        const opts: Record<string, unknown> = {
+          show_sigs: sslscanShowSigs,
+          no_fallback: sslscanNoFallback,
+        };
+        const trimmedPort = sslscanPort.trim();
+        if (trimmedPort !== "") {
+          opts.port = Number(trimmedPort);
+        }
+        return opts;
+      }
+      default:
+        return {};
+    }
+  };
+
+  const selectedReconTools: ScanTool[] = [];
+  if (runNmap) selectedReconTools.push("nmap");
+  if (runDns) selectedReconTools.push("dns");
+  if (runWhatweb) selectedReconTools.push("whatweb");
+  if (runSslscan) selectedReconTools.push("sslscan");
+
   const handleReconSubmit = async (event: React.FormEvent) => {
     event.preventDefault();
-    const steps: ScanTool[] = [];
-    if (runNmap) steps.push("nmap");
-    if (runDns) steps.push("dns");
+    const steps = [...selectedReconTools];
 
     if (steps.length === 0 || isPipelineLocked) return;
 
@@ -216,16 +264,7 @@ export function ScanLauncher({
           currentScanStatus: null,
         }));
 
-        const options: Record<string, unknown> =
-          tool === "nmap"
-            ? {
-                top_ports: Number(topPorts),
-                timing,
-                service_version: serviceVersion,
-              }
-            : {
-                record_types: dnsRecordTypes,
-              };
+        const options = buildToolOptions(tool);
 
         let createdScan: ScanRead;
         try {
@@ -315,7 +354,7 @@ export function ScanLauncher({
           toast.success(
             "Reconnaissance completed",
             steps.length > 1
-              ? "Nmap and DNS reconnaissance scans finished."
+              ? `${steps.map((t) => t.toUpperCase()).join(", ")} reconnaissance scans finished.`
               : `${RECON_TOOL_LABELS[tool]} finished.`
           );
         }
@@ -369,7 +408,7 @@ export function ScanLauncher({
     }
   };
 
-  const hasReconSelection = runNmap || runDns;
+  const hasReconSelection = selectedReconTools.length > 0;
   const hasEnoughCategories = selectedCategories.length >= 3;
 
   return (
@@ -460,6 +499,26 @@ export function ScanLauncher({
                 />
                 <span>DNS Record Resolution</span>
               </label>
+              <label className="flex items-center cursor-pointer">
+                <input
+                  type="checkbox"
+                  checked={runWhatweb}
+                  onChange={(event) => setRunWhatweb(event.target.checked)}
+                  disabled={isReconRunning}
+                  className="mr-3 h-4 w-4 rounded"
+                />
+                <span>WhatWeb Technology Fingerprinter</span>
+              </label>
+              <label className="flex items-center cursor-pointer">
+                <input
+                  type="checkbox"
+                  checked={runSslscan}
+                  onChange={(event) => setRunSslscan(event.target.checked)}
+                  disabled={isReconRunning}
+                  className="mr-3 h-4 w-4 rounded"
+                />
+                <span>SSLScan TLS/Cipher Inspector</span>
+              </label>
             </div>
           </div>
 
@@ -472,12 +531,12 @@ export function ScanLauncher({
               hasEditedTargetRef.current = true;
               setCustomTarget(event.target.value);
             }}
-            hint="Scope enforcement is verified before dispatch."
+            hint="Scope enforcement is verified before dispatch. Web/TLS tools accept URLs or hostnames."
           />
         </div>
 
         {/* Progressive Disclosure Toggle for Advanced Flags */}
-        {(runNmap || runDns) && (
+        {hasReconSelection && (
           <div>
             <button
               type="button"
@@ -486,9 +545,11 @@ export function ScanLauncher({
             >
               <SlidersHorizontal className="h-3.5 w-3.5" />
               <span>Customize scan flags</span>
-              <span className="font-mono text-slate-400">
-                ({topPorts} ports · {timing}{serviceVersion ? " · -sV" : ""})
-              </span>
+              {runNmap && (
+                <span className="font-mono text-slate-400">
+                  ({topPorts} ports · {timing}{serviceVersion ? " · -sV" : ""})
+                </span>
+              )}
               <ChevronDown
                 className={`h-3.5 w-3.5 transition-transform ${
                   showAdvancedRecon ? "rotate-180" : ""
@@ -569,6 +630,50 @@ export function ScanLauncher({
                         </label>
                       ))}
                     </div>
+                  </div>
+                )}
+
+                {runSslscan && (
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-4 rounded-xl bg-surface-inset p-4">
+                    <div>
+                      <label
+                        htmlFor="sslscan-port"
+                        className="block text-sm font-medium text-slate-200 mb-2"
+                      >
+                        TLS Port (optional, default 443)
+                      </label>
+                      <input
+                        id="sslscan-port"
+                        type="number"
+                        min={1}
+                        max={65535}
+                        placeholder="443"
+                        value={sslscanPort}
+                        disabled={isReconRunning}
+                        onChange={(event) => setSslscanPort(event.target.value)}
+                        className="w-full rounded-lg bg-surface-elevated px-3.5 py-2.5 text-sm text-slate-100 focus:outline-none focus:ring-2 focus:ring-cyan-400/70 disabled:opacity-50"
+                      />
+                    </div>
+                    <label className="inline-flex items-center text-sm text-slate-200 cursor-pointer pt-7">
+                      <input
+                        type="checkbox"
+                        checked={sslscanShowSigs}
+                        disabled={isReconRunning}
+                        onChange={(event) => setSslscanShowSigs(event.target.checked)}
+                        className="mr-2.5 h-4 w-4 rounded"
+                      />
+                      Show Signature Algorithms (--show-sigs)
+                    </label>
+                    <label className="inline-flex items-center text-sm text-slate-200 cursor-pointer pt-7">
+                      <input
+                        type="checkbox"
+                        checked={sslscanNoFallback}
+                        disabled={isReconRunning}
+                        onChange={(event) => setSslscanNoFallback(event.target.checked)}
+                        className="mr-2.5 h-4 w-4 rounded"
+                      />
+                      Disable TLS Fallback (--no-fallback)
+                    </label>
                   </div>
                 )}
               </div>
@@ -692,11 +797,9 @@ export function ScanLauncher({
             </p>
           ) : (
             <span className="text-[11px] text-slate-400">
-              {runNmap && runDns
-                ? "Sequence: Nmap Port & Service Scan → DNS Record Resolution"
-                : runNmap
-                ? "Selected: Nmap Port & Service Scan"
-                : "Selected: DNS Record Resolution"}
+              {selectedReconTools.length > 1
+                ? `Sequence: ${selectedReconTools.map((tool) => RECON_TOOL_LABELS[tool]).join(" → ")}`
+                : `Selected: ${RECON_TOOL_LABELS[selectedReconTools[0]]}`}
             </span>
           )}
           <Button

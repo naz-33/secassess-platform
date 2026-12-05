@@ -316,7 +316,7 @@ class WebAssessmentService:
             max_body_bytes=options.get("max_body_bytes"),
             scan_id=scan.id,
         )
-        tls_runner = TlsRunner(db=self.db, scan_id=scan.id)
+        tls_runner = TlsRunner(db=self.db, scan_id=scan.id, target_id=target.id)
         zap_runner = ZapRunner(db=self.db, target_id=target.id)
 
         full_transcript = f"=== Web Security Assessment for {target.base_url} ===\n"

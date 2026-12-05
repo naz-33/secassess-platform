@@ -44,7 +44,7 @@ export function AssessmentReportsView({ assessmentId }: AssessmentReportsViewPro
 
   // Form states
   const [format, setFormat] = useState<"docx" | "pdf">("docx");
-  const [includeAppendix, setIncludeAppendix] = useState(true);
+  const [includeAppendix, setIncludeAppendix] = useState(false);
   const [title, setTitle] = useState("");
   const [notes, setNotes] = useState("");
 

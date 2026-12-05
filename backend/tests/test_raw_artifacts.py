@@ -50,7 +50,7 @@ def _create_scan(db_session, admin_user, base_url: str = "http://127.0.0.1:8000"
         assessment_id=assessment.id,
         tool=ScanTool.CURL,
         command="curl web-assessment",
-        status=ScanStatus.RUNNING,
+        status=ScanStatus.COMPLETED,
     )
     db_session.add(scan)
     db_session.commit()

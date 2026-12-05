@@ -12,6 +12,8 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     ca-certificates \
     nmap \
     dnsutils \
+    whatweb \
+    sslscan \
     && rm -rf /var/lib/apt/lists/*
 
 # Install python dependencies

@@ -195,7 +195,7 @@ export function AssessmentDashboardView({ assessmentId, onNavigateTab }: Assessm
           </div>
 
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
-            {["nmap", "dns", "zap", "curl"].map((tool) => (
+            {["nmap", "dns", "whatweb", "sslscan", "zap", "curl"].map((tool) => (
               <div
                 key={tool}
                 className="bg-surface-elevated p-3 rounded-lg"
