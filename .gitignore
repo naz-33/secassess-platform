@@ -67,3 +67,6 @@ artifacts/
 uploads/
 backend/uploads/
 reports_storage/
+
+# Playwright test results
+frontend/test-results/.last-run.json
