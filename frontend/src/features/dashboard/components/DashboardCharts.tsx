@@ -8,6 +8,7 @@ import {
   Cell,
   PieChart,
   Pie,
+  LabelList,
 } from "recharts";
 
 interface SeverityChartProps {
@@ -32,12 +33,14 @@ export function SeverityDistributionChart({ confirmedBySeverity }: SeverityChart
   }));
 
   const total = data.reduce((acc, d) => acc + d.count, 0);
+  const highestCount = Math.max(0, ...data.map((d) => d.count));
+  const yAxisMax = Math.max(3, highestCount);
 
   return (
-    <div className="rounded-xl bg-surface p-6 space-y-4">
+    <div className="rounded-xl bg-surface p-4 space-y-3">
       <div className="flex items-center justify-between">
         <div>
-          <h2 className="text-base font-bold text-white">
+          <h2 className="text-sm font-bold text-white">
             Confirmed Severity Distribution
           </h2>
           <p className="text-xs text-slate-400">
@@ -46,9 +49,9 @@ export function SeverityDistributionChart({ confirmedBySeverity }: SeverityChart
         </div>
       </div>
 
-      <div className="h-48 w-full" aria-hidden="true">
+      <div className="h-36 w-full" aria-hidden="true">
         <ResponsiveContainer width="100%" height="100%">
-          <BarChart data={data} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
+          <BarChart data={data} margin={{ top: 18, right: 8, left: -24, bottom: 0 }}>
             <XAxis
               dataKey="severity"
               stroke="#64748b"
@@ -62,6 +65,7 @@ export function SeverityDistributionChart({ confirmedBySeverity }: SeverityChart
               tickLine={false}
               axisLine={{ stroke: "#334155" }}
               allowDecimals={false}
+              domain={[0, yAxisMax]}
             />
             <Tooltip
               contentStyle={{
@@ -71,9 +75,16 @@ export function SeverityDistributionChart({ confirmedBySeverity }: SeverityChart
                 color: "#f8fafc",
                 fontSize: "12px",
               }}
-              formatter={(value: any) => [`${value} findings`, "Count"]}
+              formatter={(value: number | string) => [`${value} findings`, "Count"]}
             />
             <Bar dataKey="count" radius={[4, 4, 0, 0]}>
+              <LabelList
+                dataKey="count"
+                position="top"
+                fill="#cbd5e1"
+                fontSize={11}
+                fontWeight={600}
+              />
               {data.map((entry) => (
                 <Cell key={entry.key} fill={SEVERITY_COLORS[entry.key] || "#94a3b8"} />
               ))}
@@ -82,21 +93,15 @@ export function SeverityDistributionChart({ confirmedBySeverity }: SeverityChart
         </ResponsiveContainer>
       </div>
 
-      {/* Accessible Table / Text Fallback (Non-color reliant) */}
-      <div className="mt-3">
-        <span className="sr-only">Confirmed Findings Severity Distribution Table</span>
-        <div className="grid grid-cols-5 gap-2 text-center text-xs">
-          {data.map((d) => (
-            <div
-              key={d.key}
-              className="rounded-lg bg-surface-elevated p-2.5"
-            >
-              <div className="text-[11px] font-medium text-slate-400">{d.severity}</div>
-              <div className="text-base font-bold text-white mt-0.5 tabular-nums">{d.count}</div>
-            </div>
-          ))}
-        </div>
-      </div>
+      {/* Screen-reader accessible severity summary */}
+      <dl className="sr-only">
+        {data.map((d) => (
+          <div key={d.key}>
+            <dt>{d.severity}</dt>
+            <dd>{d.count}</dd>
+          </div>
+        ))}
+      </dl>
     </div>
   );
 }
@@ -125,25 +130,23 @@ export function CategoryDistributionChart({ confirmedByCategory }: CategoryChart
   const total = data.reduce((acc, d) => acc + d.count, 0);
 
   return (
-    <div className="rounded-xl bg-surface p-6 space-y-4">
-      <div className="flex items-center justify-between">
-        <div>
-          <h2 className="text-base font-bold text-white">
-            Confirmed Findings by Category
-          </h2>
-          <p className="text-xs text-slate-400">
-            Breakdown across vulnerability categories
-          </p>
-        </div>
+    <div className="rounded-xl bg-surface p-4 space-y-3">
+      <div>
+        <h2 className="text-sm font-bold text-white">
+          Confirmed Findings by Category
+        </h2>
+        <p className="text-xs text-slate-400">
+          Breakdown across vulnerability categories
+        </p>
       </div>
 
       {data.length === 0 ? (
-        <div className="flex h-48 items-center justify-center text-xs text-slate-500">
+        <p className="py-10 text-center text-xs text-slate-500">
           No confirmed category data recorded yet.
-        </div>
+        </p>
       ) : (
-        <>
-          <div className="h-48 w-full" aria-hidden="true">
+        <div className="flex flex-col sm:flex-row items-center gap-4">
+          <div className="h-36 w-36 shrink-0" aria-hidden="true">
             <ResponsiveContainer width="100%" height="100%">
               <PieChart>
                 <Pie
@@ -152,8 +155,8 @@ export function CategoryDistributionChart({ confirmedByCategory }: CategoryChart
                   nameKey="category"
                   cx="50%"
                   cy="50%"
-                  outerRadius={70}
-                  innerRadius={35}
+                  outerRadius={60}
+                  innerRadius={32}
                   paddingAngle={2}
                 >
                   {data.map((_, index) => (
@@ -171,38 +174,35 @@ export function CategoryDistributionChart({ confirmedByCategory }: CategoryChart
                     color: "#f8fafc",
                     fontSize: "12px",
                   }}
-                  formatter={(val: any) => [`${val} findings`, "Count"]}
+                  formatter={(val: number | string) => [`${val} findings`, "Count"]}
                 />
               </PieChart>
             </ResponsiveContainer>
           </div>
 
-          {/* Accessible Table Fallback */}
-          <div className="max-h-32 overflow-y-auto rounded-lg bg-surface-inset p-3 text-xs">
-            <table className="w-full text-left">
-              <thead>
-                <tr className="text-slate-400">
-                  <th className="pb-1.5 font-medium">Category</th>
-                  <th className="pb-1.5 text-right font-medium">Confirmed Count</th>
-                  <th className="pb-1.5 text-right font-medium">Percentage</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-white/[0.04] text-slate-300">
-                {data.map((item) => (
-                  <tr key={item.category}>
-                    <td className="py-1 font-mono text-[11px] truncate max-w-[140px]">
+          {/* Compact Legend */}
+          <ul className="flex-1 w-full space-y-1.5 text-xs max-h-36 overflow-y-auto pr-1">
+            {data.map((item, index) => {
+              const pct = total > 0 ? Math.round((item.count / total) * 100) : 0;
+              return (
+                <li key={item.category} className="flex items-center justify-between gap-2">
+                  <div className="flex items-center gap-2 min-w-0">
+                    <span
+                      className="h-2.5 w-2.5 rounded-full shrink-0"
+                      style={{ backgroundColor: CATEGORY_COLORS[index % CATEGORY_COLORS.length] }}
+                    />
+                    <span className="font-mono text-[11px] text-slate-300 truncate">
                       {item.category}
-                    </td>
-                    <td className="py-1 text-right font-semibold">{item.count}</td>
-                    <td className="py-1 text-right text-slate-400">
-                      {total > 0 ? `${Math.round((item.count / total) * 100)}%` : "0%"}
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </>
+                    </span>
+                  </div>
+                  <span className="text-slate-400 tabular-nums shrink-0">
+                    <strong className="text-slate-200">{item.count}</strong> ({pct}%)
+                  </span>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
       )}
     </div>
   );

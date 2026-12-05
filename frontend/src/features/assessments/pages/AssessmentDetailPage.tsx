@@ -8,17 +8,23 @@ import {
   FileText,
   Activity,
   Terminal,
+  Download,
+  CheckCircle2,
 } from "lucide-react";
 import { useAssessment, useAssessmentScans, useAssessmentAssets } from "../hooks";
 import { useTarget } from "../../targets/hooks";
 import { Badge } from "../../../components/Badge";
+import { Button } from "../../../components/Button";
 import { LoadingState, ErrorState } from "../../../components/StatusStates";
 import { ScanLauncher } from "../../scans/components/ScanLauncher";
 import { ScansList } from "../../scans/components/ScansList";
 import { AssetsTable } from "../../assets/components/AssetsTable";
 import { RequireRole } from "../../../auth/RequireRole";
+import { useAuth } from "../../../auth/AuthContext";
 import { FindingsListPage } from "../../findings/pages/FindingsListPage";
 import { useFindingsSummary } from "../../findings/hooks";
+import { useAssessmentDashboard } from "../../dashboard/hooks";
+import { reportsApi } from "../../dashboard/api";
 import { AssessmentDashboardView } from "../../dashboard/components/AssessmentDashboardView";
 import { AssessmentReportsView } from "../../reports/components/AssessmentReportsView";
 
@@ -48,11 +54,16 @@ export function AssessmentDetailPage() {
     setSearchParams(p);
   };
 
+  const { role } = useAuth();
+  const canPerformActions = role === "admin" || role === "assessor";
+  const [isDownloadingReport, setIsDownloadingReport] = useState(false);
+
   const { data: assessment, isLoading, error, refetch } = useAssessment(id);
   const { data: target } = useTarget(assessment?.target_id);
   const { data: scans } = useAssessmentScans(id);
   const { data: assets } = useAssessmentAssets(id);
   const { data: findingsSummary } = useFindingsSummary(id);
+  const { data: dashboard } = useAssessmentDashboard(id);
 
 
   if (isLoading) return <LoadingState message="Loading assessment..." />;
@@ -68,6 +79,69 @@ export function AssessmentDetailPage() {
   const totalAssets = assets?.length || 0;
   const totalFindings = findingsSummary?.total ?? 0;
   const unverifiedCount = findingsSummary?.unverified_count ?? 0;
+  const latestReport = dashboard?.reports ?? null;
+
+  const handleDownloadLatestReport = async () => {
+    if (!latestReport) return;
+    try {
+      setIsDownloadingReport(true);
+      const { blob, filename } = await reportsApi.downloadReport(latestReport.id);
+      const url = window.URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename || `report_v${latestReport.version}.${latestReport.format}`;
+      document.body.appendChild(a);
+      a.click();
+      window.URL.revokeObjectURL(url);
+      document.body.removeChild(a);
+    } finally {
+      setIsDownloadingReport(false);
+    }
+  };
+
+  const renderPrimaryHeaderAction = () => {
+    if (totalScans === 0) {
+      if (!canPerformActions) return null;
+      return (
+        <Button size="sm" onClick={() => handleTabChange("scans")}>
+          Launch first scan
+        </Button>
+      );
+    }
+    if (unverifiedCount > 0) {
+      if (!canPerformActions) return null;
+      return (
+        <Button size="sm" onClick={() => handleTabChange("findings")}>
+          Review {unverifiedCount} {unverifiedCount === 1 ? "finding" : "findings"}
+        </Button>
+      );
+    }
+    if (!latestReport) {
+      if (!canPerformActions) return null;
+      return (
+        <Button size="sm" onClick={() => handleTabChange("reports")}>
+          Generate report
+        </Button>
+      );
+    }
+    if (latestReport.status === "completed") {
+      return (
+        <Button
+          size="sm"
+          isLoading={isDownloadingReport}
+          onClick={handleDownloadLatestReport}
+        >
+          <Download className="h-3.5 w-3.5" />
+          <span>Download report</span>
+        </Button>
+      );
+    }
+    return (
+      <Button size="sm" variant="secondary" onClick={() => handleTabChange("reports")}>
+        View report
+      </Button>
+    );
+  };
 
   return (
     <div className="space-y-8 max-w-7xl mx-auto">
@@ -112,46 +186,64 @@ export function AssessmentDetailPage() {
             )}
           </div>
 
-          {/* Interactive Analyst Workflow Stepper */}
-          <div className="flex flex-wrap items-center gap-1.5 bg-surface p-1.5 rounded-xl">
-            <button
-              type="button"
-              onClick={() => handleTabChange("scans")}
-              className="px-3 py-1.5 rounded-lg text-xs font-medium bg-surface-elevated text-slate-200 hover:bg-surface-hover transition-colors"
-            >
-              1. Scan <span className="font-mono text-cyan-400 ml-1 tabular-nums">{totalScans}</span>
-            </button>
-            <span className="text-slate-600 text-xs">→</span>
-            <button
-              type="button"
-              onClick={() => handleTabChange("assets")}
-              className="px-3 py-1.5 rounded-lg text-xs font-medium bg-surface-elevated text-slate-200 hover:bg-surface-hover transition-colors"
-            >
-              2. Map <span className="font-mono text-cyan-400 ml-1 tabular-nums">{totalAssets}</span>
-            </button>
-            <span className="text-slate-600 text-xs">→</span>
-            <button
-              type="button"
-              onClick={() => handleTabChange("findings")}
-              className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors ${
-                unverifiedCount > 0
-                  ? "bg-amber-500/20 text-amber-200 hover:bg-amber-500/30"
-                  : "bg-surface-elevated text-slate-200 hover:bg-surface-hover"
-              }`}
-            >
-              3. Triage{" "}
-              <span className="font-mono ml-1 tabular-nums">
-                {unverifiedCount > 0 ? `${unverifiedCount} pending` : totalFindings}
-              </span>
-            </button>
-            <span className="text-slate-600 text-xs">→</span>
-            <button
-              type="button"
-              onClick={() => handleTabChange("reports")}
-              className="px-3 py-1.5 rounded-lg text-xs font-medium bg-surface-elevated text-slate-200 hover:bg-surface-hover transition-colors"
-            >
-              4. Report
-            </button>
+          {/* Interactive Analyst Workflow Stepper & Context-Aware Primary Action */}
+          <div className="flex flex-wrap items-center gap-3">
+            <div className="flex flex-wrap items-center gap-1.5 bg-surface p-1.5 rounded-xl">
+              <button
+                type="button"
+                onClick={() => handleTabChange("scans")}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-surface-elevated text-slate-200 hover:bg-surface-hover transition-colors"
+              >
+                {totalScans > 0 && (
+                  <CheckCircle2 className="h-3.5 w-3.5 text-emerald-400" aria-hidden="true" />
+                )}
+                <span>1. Scan</span>
+                <span className="font-mono text-cyan-400 tabular-nums">{totalScans}</span>
+              </button>
+              <span className="text-slate-600 text-xs" aria-hidden="true">→</span>
+              <button
+                type="button"
+                onClick={() => handleTabChange("assets")}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-surface-elevated text-slate-200 hover:bg-surface-hover transition-colors"
+              >
+                {totalAssets > 0 && (
+                  <CheckCircle2 className="h-3.5 w-3.5 text-emerald-400" aria-hidden="true" />
+                )}
+                <span>2. Assets</span>
+                <span className="font-mono text-cyan-400 tabular-nums">{totalAssets}</span>
+              </button>
+              <span className="text-slate-600 text-xs" aria-hidden="true">→</span>
+              <button
+                type="button"
+                onClick={() => handleTabChange("findings")}
+                className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition-colors ${
+                  unverifiedCount > 0
+                    ? "bg-amber-500/20 text-amber-200 hover:bg-amber-500/30"
+                    : "bg-surface-elevated text-slate-200 hover:bg-surface-hover"
+                }`}
+              >
+                {totalFindings > 0 && unverifiedCount === 0 && (
+                  <CheckCircle2 className="h-3.5 w-3.5 text-emerald-400" aria-hidden="true" />
+                )}
+                <span>3. Triage</span>
+                <span className="font-mono tabular-nums">
+                  {unverifiedCount > 0 ? `${unverifiedCount} pending` : totalFindings}
+                </span>
+              </button>
+              <span className="text-slate-600 text-xs" aria-hidden="true">→</span>
+              <button
+                type="button"
+                onClick={() => handleTabChange("reports")}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-surface-elevated text-slate-200 hover:bg-surface-hover transition-colors"
+              >
+                {latestReport && (
+                  <CheckCircle2 className="h-3.5 w-3.5 text-emerald-400" aria-hidden="true" />
+                )}
+                <span>4. Report</span>
+              </button>
+            </div>
+
+            {renderPrimaryHeaderAction()}
           </div>
         </div>
       </div>
@@ -238,24 +330,10 @@ export function AssessmentDetailPage() {
 
       {/* Tab Content */}
       {activeTab === "overview" && (
-        <div className="space-y-8">
-          {/* Consolidated Assessment Dashboard First */}
-          <AssessmentDashboardView
-            assessmentId={assessment.id}
-            onNavigateTab={handleTabChange}
-          />
-
-          {/* Quick Scan Launcher Section */}
-          <RequireRole roles={["admin", "assessor"]}>
-            <section className="space-y-4">
-              <div className="flex items-center space-x-2.5">
-                <Radar className="h-5 w-5 text-cyan-400" />
-                <h2 className="text-lg font-bold text-white">Launch Assessment Scans</h2>
-              </div>
-              <ScanLauncher assessmentId={assessment.id} defaultTarget={target?.base_url} />
-            </section>
-          </RequireRole>
-        </div>
+        <AssessmentDashboardView
+          assessmentId={assessment.id}
+          onNavigateTab={handleTabChange}
+        />
       )}
 
       {activeTab === "scans" && (
