@@ -322,6 +322,23 @@ describe("AI Features, Result Frames & Review Flows", () => {
     expect(screen.getByText("Legacy executive summary narrative.")).toBeInTheDocument();
   });
 
+  it("executive summary hides approve and reject buttons once reviewed", async () => {
+    renderWithProviders(
+      <ExecutiveSummaryResult
+        analysis={{
+          ...mockSummaryAnalysis,
+          review_status: "approved",
+          review_notes: "approved",
+        }}
+      />
+    );
+
+    expect(screen.getByText("approved", { selector: "span" })).toBeInTheDocument();
+    expect(screen.getByText("approved", { selector: "p" })).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /Approve Summary/i })).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /Reject Draft/i })).not.toBeInTheDocument();
+  });
+
   it("passes axe accessibility checks on AI results", async () => {
     const { container } = renderWithProviders(
       <InterpretScanResult analysis={mockInterpretAnalysis} assessmentId="assess-1" />

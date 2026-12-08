@@ -28,11 +28,13 @@ export function ExecutiveSummaryResult({ analysis }: ExecutiveSummaryResultProps
   const [activeTab, setActiveTab] = useState<"original" | "edited">("original");
   const [editedText, setEditedText] = useState(analysis.edited_text || originalSummary);
 
-  useEffect(() => {
-    setEditedText(analysis.edited_text || originalSummary);
-  }, [analysis.id, analysis.status, analysis.edited_text, originalSummary]);
   const [reviewNotes, setReviewNotes] = useState(analysis.review_notes || "");
   const [reviewError, setReviewError] = useState<unknown>(null);
+
+  useEffect(() => {
+    setEditedText(analysis.edited_text || originalSummary);
+    setReviewNotes(analysis.review_notes || "");
+  }, [analysis.id, analysis.status, analysis.edited_text, analysis.review_notes, originalSummary]);
 
   const reviewStatus: AIReviewStatus = analysis.review_status || "not_reviewed";
 
@@ -160,46 +162,57 @@ export function ExecutiveSummaryResult({ analysis }: ExecutiveSummaryResultProps
       </div>
 
       {/* Assessor Review Form Controls */}
-      <RequireRole roles={["admin", "assessor"]}>
-        <div className="p-4 rounded-xl bg-surface-inset space-y-3">
-          <label htmlFor="summary-review-notes" className="block text-xs font-semibold uppercase tracking-wider text-slate-400">
-            Assessor Review Rationale / Notes (Optional)
-          </label>
-          <textarea
-            id="summary-review-notes"
-            rows={2}
-            value={reviewNotes}
-            onChange={(e) => setReviewNotes(e.target.value)}
-            placeholder="Document auditor sign-off or grounds for rejection..."
-            className="w-full rounded-lg bg-surface-elevated px-3.5 py-2.5 text-xs text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-cyan-400/70"
-          />
+      {reviewStatus === "not_reviewed" ? (
+        <RequireRole roles={["admin", "assessor"]}>
+          <div className="p-4 rounded-xl bg-surface-inset space-y-3">
+            <label htmlFor="summary-review-notes" className="block text-xs font-semibold uppercase tracking-wider text-slate-400">
+              Assessor Review Rationale / Notes (Optional)
+            </label>
+            <textarea
+              id="summary-review-notes"
+              rows={2}
+              value={reviewNotes}
+              onChange={(e) => setReviewNotes(e.target.value)}
+              placeholder="Document auditor sign-off or grounds for rejection..."
+              className="w-full rounded-lg bg-surface-elevated px-3.5 py-2.5 text-xs text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-cyan-400/70"
+            />
 
-          <div className="flex flex-wrap items-center justify-end gap-2.5 pt-1">
-            <Button
-              type="button"
-              variant="danger"
-              size="sm"
-              onClick={() => handleReview("rejected")}
-              disabled={reviewMutation.isPending}
-              isLoading={reviewMutation.isPending}
-            >
-              <X className="h-3.5 w-3.5 mr-1" />
-              <span>Reject Draft</span>
-            </Button>
-            <Button
-              type="button"
-              variant="primary"
-              size="sm"
-              onClick={() => handleReview("approved")}
-              disabled={reviewMutation.isPending}
-              isLoading={reviewMutation.isPending}
-            >
-              <Check className="h-3.5 w-3.5 mr-1" />
-              <span>{activeTab === "edited" ? "Save Edits & Approve" : "Approve Summary"}</span>
-            </Button>
+            <div className="flex flex-wrap items-center justify-end gap-2.5 pt-1">
+              <Button
+                type="button"
+                variant="danger"
+                size="sm"
+                onClick={() => handleReview("rejected")}
+                disabled={reviewMutation.isPending}
+                isLoading={reviewMutation.isPending}
+              >
+                <X className="h-3.5 w-3.5 mr-1" />
+                <span>Reject Draft</span>
+              </Button>
+              <Button
+                type="button"
+                variant="primary"
+                size="sm"
+                onClick={() => handleReview("approved")}
+                disabled={reviewMutation.isPending}
+                isLoading={reviewMutation.isPending}
+              >
+                <Check className="h-3.5 w-3.5 mr-1" />
+                <span>{activeTab === "edited" ? "Save Edits & Approve" : "Approve Summary"}</span>
+              </Button>
+            </div>
           </div>
-        </div>
-      </RequireRole>
+        </RequireRole>
+      ) : (
+        analysis.review_notes && (
+          <div className="p-4 rounded-xl bg-surface-inset space-y-1.5">
+            <span className="block text-xs font-semibold uppercase tracking-wider text-slate-400">
+              Assessor Review Rationale / Notes
+            </span>
+            <p className="text-xs text-slate-200 whitespace-pre-wrap">{analysis.review_notes}</p>
+          </div>
+        )
+      )}
     </AIResultFrame>
   );
 }
