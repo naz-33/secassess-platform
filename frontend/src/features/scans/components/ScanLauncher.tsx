@@ -96,8 +96,8 @@ export function ScanLauncher({
   // Reconnaissance card state
   const [runNmap, setRunNmap] = useState(true);
   const [runDns, setRunDns] = useState(true);
-  const [runWhatweb, setRunWhatweb] = useState(false);
-  const [runSslscan, setRunSslscan] = useState(false);
+  const [runWhatweb, setRunWhatweb] = useState(true);
+  const [runSslscan, setRunSslscan] = useState(true);
   const [customTarget, setCustomTarget] = useState(defaultTarget);
   const hasEditedTargetRef = useRef(false);
   const [topPorts, setTopPorts] = useState(100);

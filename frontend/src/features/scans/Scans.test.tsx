@@ -118,18 +118,24 @@ describe("Scans Feature", () => {
     ).toBeInTheDocument();
   });
 
-  it("checks both recon tools by default and disables Launch Reconnaissance only when both are unchecked", async () => {
+  it("checks all recon tools by default and disables Launch Reconnaissance only when all are unchecked", async () => {
     renderWithProviders(<ScanLauncher assessmentId="assess-1" defaultTarget="127.0.0.1" />);
 
     const nmapCheckbox = await screen.findByLabelText(/Nmap Port & Service Scan/i);
     const dnsCheckbox = screen.getByLabelText(/DNS Record Resolution/i);
+    const whatwebCheckbox = screen.getByLabelText(/WhatWeb Technology Fingerprinter/i);
+    const sslscanCheckbox = screen.getByLabelText(/SSLScan TLS\/Cipher Inspector/i);
     const launchBtn = screen.getByRole("button", { name: /Launch Reconnaissance/i });
 
     expect(nmapCheckbox).toBeChecked();
     expect(dnsCheckbox).toBeChecked();
+    expect(whatwebCheckbox).toBeChecked();
+    expect(sslscanCheckbox).toBeChecked();
     expect(launchBtn).toBeEnabled();
 
     await userEvent.click(nmapCheckbox);
+    await userEvent.click(whatwebCheckbox);
+    await userEvent.click(sslscanCheckbox);
     expect(launchBtn).toBeEnabled();
 
     await userEvent.click(dnsCheckbox);
@@ -189,7 +195,10 @@ describe("Scans Feature", () => {
       </div>
     );
 
-    const launchBtn = await screen.findByRole("button", { name: /Launch Reconnaissance/i });
+    await userEvent.click(await screen.findByLabelText(/WhatWeb Technology Fingerprinter/i));
+    await userEvent.click(screen.getByLabelText(/SSLScan TLS\/Cipher Inspector/i));
+
+    const launchBtn = screen.getByRole("button", { name: /Launch Reconnaissance/i });
     await userEvent.click(launchBtn);
 
     await waitFor(() => {
@@ -244,7 +253,10 @@ describe("Scans Feature", () => {
       <ScanLauncher assessmentId="assess-1" defaultTarget="127.0.0.1" pollIntervalMs={10} />
     );
 
-    const launchBtn = await screen.findByRole("button", { name: /Launch Reconnaissance/i });
+    await userEvent.click(await screen.findByLabelText(/WhatWeb Technology Fingerprinter/i));
+    await userEvent.click(screen.getByLabelText(/SSLScan TLS\/Cipher Inspector/i));
+
+    const launchBtn = screen.getByRole("button", { name: /Launch Reconnaissance/i });
     await userEvent.click(launchBtn);
 
     await waitFor(() => {
@@ -304,7 +316,10 @@ describe("Scans Feature", () => {
       <ScanLauncher assessmentId="assess-1" defaultTarget="127.0.0.1" pollIntervalMs={10} />
     );
 
-    const launchBtn = await screen.findByRole("button", { name: /Launch Reconnaissance/i });
+    await userEvent.click(await screen.findByLabelText(/WhatWeb Technology Fingerprinter/i));
+    await userEvent.click(screen.getByLabelText(/SSLScan TLS\/Cipher Inspector/i));
+
+    const launchBtn = screen.getByRole("button", { name: /Launch Reconnaissance/i });
     await userEvent.click(launchBtn);
 
     await waitFor(() => {
@@ -442,8 +457,6 @@ describe("Scans Feature", () => {
 
     await userEvent.click(await screen.findByLabelText(/Nmap Port & Service Scan/i));
     await userEvent.click(screen.getByLabelText(/DNS Record Resolution/i));
-    await userEvent.click(screen.getByLabelText(/WhatWeb Technology Fingerprinter/i));
-    await userEvent.click(screen.getByLabelText(/SSLScan TLS\/Cipher Inspector/i));
 
     await userEvent.click(screen.getByRole("button", { name: /Customize scan flags/i }));
     await userEvent.type(screen.getByLabelText(/TLS Port/i), "8443");
