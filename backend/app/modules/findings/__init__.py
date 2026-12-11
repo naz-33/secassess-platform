@@ -21,7 +21,11 @@ from app.modules.findings.schemas import (
     FindingsSummary,
     compute_risk_rating,
 )
-from app.modules.findings.service import compute_finding_fingerprint, sanitize_csv_cell
+from app.modules.findings.service import (
+    compute_finding_fingerprint,
+    normalize_finding_category,
+    sanitize_csv_cell,
+)
 
 __all__ = [
     "Finding",
@@ -43,5 +47,6 @@ __all__ = [
     "FindingsSummary",
     "compute_risk_rating",
     "compute_finding_fingerprint",
+    "normalize_finding_category",
     "sanitize_csv_cell",
 ]

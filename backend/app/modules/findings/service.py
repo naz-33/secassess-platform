@@ -48,6 +48,16 @@ from app.modules.findings.schemas import (
 logger = logging.getLogger(__name__)
 
 
+def normalize_finding_category(category: Optional[str]) -> str:
+    """Normalize finding categories to canonical snake_case (e.g., 'Information Disclosure' -> 'information_disclosure')."""
+    if not category:
+        return "other"
+    s = re.sub(r"([a-z0-9])([A-Z])", r"\1_\2", category.strip())
+    s = re.sub(r"[^a-zA-Z0-9]+", "_", s)
+    s = re.sub(r"_+", "_", s).strip("_").lower()
+    return s or "other"
+
+
 def compute_finding_fingerprint(
     assessment_id: uuid.UUID,
     category: str,
@@ -154,9 +164,11 @@ class FindingService:
                 "Verification decisions are restricted exclusively to the verification workflow."
             )
 
+        category = normalize_finding_category(finding_in.category)
+
         fingerprint = finding_in.fingerprint or compute_finding_fingerprint(
             assessment_id=finding_in.assessment_id,
-            category=finding_in.category,
+            category=category,
             wstg_id=finding_in.wstg_id,
             affected_url=finding_in.affected_url,
             title=finding_in.title,
@@ -174,7 +186,7 @@ class FindingService:
             assessment_id=finding_in.assessment_id,
             scan_id=finding_in.scan_id,
             title=finding_in.title,
-            category=finding_in.category,
+            category=category,
             description=finding_in.description,
             severity=finding_in.severity,
             original_severity=finding_in.severity,
@@ -223,6 +235,7 @@ class FindingService:
         If a finding with the same fingerprint exists in this assessment,
         the new evidence is appended while PRESERVING any existing verification status.
         """
+        category = normalize_finding_category(category)
         fingerprint = compute_finding_fingerprint(
             assessment_id=assessment_id,
             category=category,
@@ -337,6 +350,7 @@ class FindingService:
         De-duplicated via Phase 3 fingerprint logic.
         Existing status or severity fields are NEVER altered.
         """
+        category = normalize_finding_category(category)
         fingerprint = compute_finding_fingerprint(
             assessment_id=assessment_id,
             category=category,

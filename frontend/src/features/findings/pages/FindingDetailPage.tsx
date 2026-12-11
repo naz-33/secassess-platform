@@ -22,6 +22,7 @@ import { LoadingState, ErrorState } from "../../../components/StatusStates";
 import { RequireRole } from "../../../auth/RequireRole";
 import { useToast } from "../../../components/Toast";
 import type { AIAnalysisRead } from "../../../api/types";
+import { formatCategoryLabel } from "../../../utils/formatCategory";
 
 export function FindingDetailPage() {
   const { assessmentId, findingId: routeFindingId, id } = useParams<{
@@ -130,8 +131,8 @@ export function FindingDetailPage() {
               <StatusBadge status={finding.status} />
               <SeverityBadge severity={finding.effective_severity} />
               <SourceBadge source={finding.source} />
-              <span className="text-xs text-slate-500 font-mono">
-                Category: <span className="text-slate-300">{finding.category}</span>
+              <span className="text-xs text-slate-500">
+                Category: <span className="text-slate-300">{formatCategoryLabel(finding.category)}</span>
               </span>
             </div>
           </div>

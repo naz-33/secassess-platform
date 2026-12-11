@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { ExternalLink, ShieldCheck } from "lucide-react";
 import type { FindingRead } from "../../../api/types";
 import { SeverityBadge, StatusBadge, SourceBadge } from "./FindingBadges";
+import { formatCategoryLabel } from "../../../utils/formatCategory";
 
 interface FindingsTableProps {
   findings: FindingRead[];
@@ -50,7 +51,7 @@ export function FindingsTable({ findings, assessmentId, showAssessmentColumn = f
                   >
                     {f.title}
                   </Link>
-                  <span className="text-[11px] text-slate-400 font-mono mt-0.5 block">{f.category}</span>
+                  <span className="text-[11px] text-slate-400 mt-0.5 block">{formatCategoryLabel(f.category)}</span>
                 </td>
                 {showAssessmentColumn && (
                   <td className="py-3 px-4 whitespace-nowrap">

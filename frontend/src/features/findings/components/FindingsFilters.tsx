@@ -2,6 +2,7 @@ import { Filter, RotateCcw } from "lucide-react";
 import { Select } from "../../../components/Select";
 import { Button } from "../../../components/Button";
 import type { FindingSeverity, FindingStatus, FindingSource } from "../../../api/types";
+import { formatCategoryLabel } from "../../../utils/formatCategory";
 
 export interface FindingsFilterValues {
   assessment_id?: string;
@@ -153,7 +154,7 @@ export function FindingsFilters({ values, onChange, categories, assessments }: F
           onChange={(e) => onChange({ ...values, category: e.target.value })}
           options={[
             { label: "All Categories", value: "" },
-            ...categories.map((cat) => ({ label: cat, value: cat })),
+            ...categories.map((cat) => ({ label: formatCategoryLabel(cat), value: cat })),
           ]}
         />
 

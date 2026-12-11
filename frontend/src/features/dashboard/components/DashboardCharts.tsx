@@ -10,6 +10,47 @@ import {
   Pie,
   LabelList,
 } from "recharts";
+import { formatCategoryLabel } from "../../../utils/formatCategory";
+
+interface TooltipPayloadItem {
+  name?: string | number;
+  value?: number | string;
+  payload?: {
+    severity?: string;
+    category?: string;
+    displayCategory?: string;
+    count?: number;
+  };
+}
+
+interface ChartTooltipProps {
+  active?: boolean;
+  payload?: TooltipPayloadItem[];
+  label?: string | number;
+}
+
+function ChartTooltip({ active, payload, label }: ChartTooltipProps) {
+  if (!active || !payload || payload.length === 0) {
+    return null;
+  }
+
+  const item = payload[0];
+  const itemName =
+    item.payload?.displayCategory ??
+    item.payload?.severity ??
+    (label != null ? String(label) : undefined) ??
+    (item.name != null ? String(item.name) : "Category");
+  const count = item.value ?? item.payload?.count ?? 0;
+
+  return (
+    <div className="rounded-md border border-slate-700 bg-slate-900 px-2.5 py-1.5 text-xs text-slate-100 shadow-lg">
+      <p className="font-semibold text-slate-100">{itemName}</p>
+      <p className="text-slate-300 tabular-nums">
+        {count} {Number(count) === 1 ? "finding" : "findings"}
+      </p>
+    </div>
+  );
+}
 
 interface SeverityChartProps {
   confirmedBySeverity: Record<string, number>;
@@ -68,14 +109,8 @@ export function SeverityDistributionChart({ confirmedBySeverity }: SeverityChart
               domain={[0, yAxisMax]}
             />
             <Tooltip
-              contentStyle={{
-                backgroundColor: "#0f172a",
-                borderColor: "#334155",
-                borderRadius: "0.375rem",
-                color: "#f8fafc",
-                fontSize: "12px",
-              }}
-              formatter={(value: number | string) => [`${value} findings`, "Count"]}
+              cursor={{ fill: "rgba(148, 163, 184, 0.08)" }}
+              content={<ChartTooltip />}
             />
             <Bar dataKey="count" radius={[4, 4, 0, 0]}>
               <LabelList
@@ -124,6 +159,7 @@ export function CategoryDistributionChart({ confirmedByCategory }: CategoryChart
   const entries = Object.entries(confirmedByCategory || {});
   const data = entries.map(([category, count]) => ({
     category,
+    displayCategory: formatCategoryLabel(category),
     count,
   }));
 
@@ -152,7 +188,7 @@ export function CategoryDistributionChart({ confirmedByCategory }: CategoryChart
                 <Pie
                   data={data}
                   dataKey="count"
-                  nameKey="category"
+                  nameKey="displayCategory"
                   cx="50%"
                   cy="50%"
                   outerRadius={60}
@@ -166,16 +202,7 @@ export function CategoryDistributionChart({ confirmedByCategory }: CategoryChart
                     />
                   ))}
                 </Pie>
-                <Tooltip
-                  contentStyle={{
-                    backgroundColor: "#0f172a",
-                    borderColor: "#334155",
-                    borderRadius: "0.375rem",
-                    color: "#f8fafc",
-                    fontSize: "12px",
-                  }}
-                  formatter={(val: number | string) => [`${val} findings`, "Count"]}
-                />
+                <Tooltip content={<ChartTooltip />} />
               </PieChart>
             </ResponsiveContainer>
           </div>
@@ -191,8 +218,8 @@ export function CategoryDistributionChart({ confirmedByCategory }: CategoryChart
                       className="h-2.5 w-2.5 rounded-full shrink-0"
                       style={{ backgroundColor: CATEGORY_COLORS[index % CATEGORY_COLORS.length] }}
                     />
-                    <span className="font-mono text-[11px] text-slate-300 truncate">
-                      {item.category}
+                    <span className="text-[11px] font-medium text-slate-300 truncate">
+                      {item.displayCategory}
                     </span>
                   </div>
                   <span className="text-slate-400 tabular-nums shrink-0">
