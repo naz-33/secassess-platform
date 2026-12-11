@@ -38,7 +38,7 @@ export function AIStatusIndicator() {
       return {
         state: "loading",
         dotClass: "bg-slate-400 animate-pulse",
-        chipClass: "bg-surface-elevated text-slate-300 border-slate-700/70",
+        chipClass: "bg-surface-elevated text-slate-300",
         fullLabel: "Checking AI",
         shortLabel: "Checking AI",
         title: "Checking AI",
@@ -50,7 +50,7 @@ export function AIStatusIndicator() {
       return {
         state: "unavailable",
         dotClass: "bg-rose-400",
-        chipClass: "bg-rose-500/10 text-rose-200 border-rose-500/30",
+        chipClass: "bg-rose-500/15 text-rose-200",
         fullLabel: "AI unavailable",
         shortLabel: "AI unavailable",
         title: "AI unavailable",
@@ -62,7 +62,7 @@ export function AIStatusIndicator() {
       return {
         state: "not_configured",
         dotClass: "bg-slate-400",
-        chipClass: "bg-surface-elevated text-slate-300 border-slate-700/70",
+        chipClass: "bg-surface-elevated text-slate-300",
         fullLabel: "AI not configured",
         shortLabel: "Not configured",
         title: "AI not configured",
@@ -74,7 +74,7 @@ export function AIStatusIndicator() {
       return {
         state: "unavailable",
         dotClass: "bg-rose-400",
-        chipClass: "bg-rose-500/10 text-rose-200 border-rose-500/30",
+        chipClass: "bg-rose-500/15 text-rose-200",
         fullLabel: "AI unavailable",
         shortLabel: "AI unavailable",
         title: "AI unavailable",
@@ -88,7 +88,7 @@ export function AIStatusIndicator() {
       return {
         state: "exhausted",
         dotClass: "bg-rose-400",
-        chipClass: "bg-rose-500/10 text-rose-200 border-rose-500/30",
+        chipClass: "bg-rose-500/15 text-rose-200",
         fullLabel: "No AI calls left",
         shortLabel: "No calls left",
         title: "Quota exhausted",
@@ -100,7 +100,7 @@ export function AIStatusIndicator() {
       return {
         state: "low",
         dotClass: "bg-amber-400",
-        chipClass: "bg-amber-500/10 text-amber-200 border-amber-500/30",
+        chipClass: "bg-amber-500/15 text-amber-200",
         fullLabel: `AI low, ${callsRemaining} calls left`,
         shortLabel: `AI low (${callsRemaining})`,
         title: "Low AI quota",
@@ -114,7 +114,7 @@ export function AIStatusIndicator() {
     return {
       state: "ready",
       dotClass: "bg-emerald-400",
-      chipClass: "bg-surface-elevated text-slate-200 border-slate-700/70",
+      chipClass: "bg-surface-elevated text-slate-200",
       fullLabel: `AI ready${callsSuffix}`,
       shortLabel: `AI ready${shortSuffix}`,
       title: "AI ready",
@@ -177,7 +177,7 @@ export function AIStatusIndicator() {
           pointerInteractionRef.current = false;
           setIsOpen((prev) => !prev);
         }}
-        className={`flex items-center gap-2 rounded-full border px-3 py-1.5 text-xs font-medium transition-colors max-w-full min-w-0 hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 focus-visible:ring-offset-2 focus-visible:ring-offset-surface ${presentation.chipClass}`}
+        className={`flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors max-w-full min-w-0 hover:bg-surface-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 focus-visible:ring-offset-2 focus-visible:ring-offset-surface ${presentation.chipClass}`}
       >
         <span
           className={`h-2 w-2 rounded-full shrink-0 ${presentation.dotClass}`}
@@ -200,7 +200,7 @@ export function AIStatusIndicator() {
           id={popoverId}
           role="dialog"
           aria-label="AI status details"
-          className="absolute right-0 top-full mt-2 z-50 w-64 max-w-[calc(100vw-2rem)] rounded-xl border border-slate-700/80 bg-surface-elevated p-3.5 text-xs text-slate-200 shadow-xl"
+          className="absolute right-0 top-full mt-2 z-50 w-64 max-w-[calc(100vw-2rem)] rounded-xl bg-surface-elevated p-4 text-xs text-slate-200 shadow-2xl"
         >
           <div className="flex items-center gap-2 font-semibold text-slate-100">
             <span
@@ -212,7 +212,7 @@ export function AIStatusIndicator() {
           <p className="mt-1 text-slate-400 leading-relaxed">{presentation.description}</p>
 
           {(hasModel || hourlyLimit !== undefined) && (
-            <dl className="mt-3 space-y-1.5 border-t border-slate-700/70 pt-2.5">
+            <dl className="mt-3 space-y-1.5 rounded-lg bg-surface-inset p-2.5">
               {hasModel && (
                 <div className="flex items-center justify-between gap-3">
                   <dt className="text-slate-400">Model</dt>

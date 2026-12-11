@@ -78,19 +78,28 @@ export function FindingsSummaryStrip({ summary, isLoading }: FindingsSummaryStri
             <span className="font-semibold uppercase tracking-wider">Status Breakdown</span>
             <CheckCircle className="h-4 w-4 text-emerald-400" aria-hidden="true" />
           </div>
-          <div className="mt-2 grid grid-cols-3 gap-2 text-center">
-            <div className="bg-surface-elevated p-2 rounded-lg">
-              <span className="text-[10px] uppercase text-emerald-400 block font-semibold">Confirmed</span>
-              <span className="text-base font-bold text-white tabular-nums">{confirmedCount}</span>
+          <div className="mt-3 space-y-2">
+            <div className="flex items-center justify-between rounded-lg bg-surface-elevated px-3 py-1.5">
+              <span className="flex items-center gap-2 text-xs font-medium text-emerald-300">
+                <span className="h-2 w-2 rounded-full bg-emerald-400 shrink-0" aria-hidden="true" />
+                Confirmed
+              </span>
+              <span className="text-sm font-bold text-white tabular-nums">{confirmedCount}</span>
             </div>
-            <div className="bg-surface-elevated p-2 rounded-lg">
-              <span className="text-[10px] uppercase text-amber-400 block font-semibold">Unverified</span>
-              <span className="text-base font-bold text-white tabular-nums">{unverifiedCount}</span>
+            <div className="flex items-center justify-between rounded-lg bg-surface-elevated px-3 py-1.5">
+              <span className="flex items-center gap-2 text-xs font-medium text-amber-300">
+                <span className="h-2 w-2 rounded-full bg-amber-400 shrink-0" aria-hidden="true" />
+                Unverified
+              </span>
+              <span className="text-sm font-bold text-white tabular-nums">{unverifiedCount}</span>
             </div>
-            <div className="bg-surface-elevated p-2 rounded-lg">
-              <span className="text-[10px] uppercase text-slate-400 block font-semibold">False Pos</span>
-              <span className="text-base font-bold text-white tabular-nums">
-                {(summary.by_status?.false_positive || 0)}
+            <div className="flex items-center justify-between rounded-lg bg-surface-elevated px-3 py-1.5">
+              <span className="flex items-center gap-2 text-xs font-medium text-slate-300">
+                <span className="h-2 w-2 rounded-full bg-slate-400 shrink-0" aria-hidden="true" />
+                False Positive
+              </span>
+              <span className="text-sm font-bold text-white tabular-nums">
+                {summary.by_status?.false_positive || 0}
               </span>
             </div>
           </div>
@@ -98,30 +107,30 @@ export function FindingsSummaryStrip({ summary, isLoading }: FindingsSummaryStri
 
         {/* Confirmed Severities */}
         <div className="rounded-xl bg-surface p-5 lg:col-span-2 flex flex-col justify-between">
-          <div className="flex items-center justify-between text-xs text-slate-400">
+          <div className="flex items-center justify-between gap-2 text-xs text-slate-400">
             <span className="font-semibold uppercase tracking-wider">Confirmed by Effective Severity</span>
-            <span className="text-[11px] text-slate-400 font-medium tabular-nums">Total Confirmed: {confirmedCount}</span>
+            <span className="text-xs text-slate-400 font-medium tabular-nums shrink-0">Total Confirmed: {confirmedCount}</span>
           </div>
-          <div className="mt-2 grid grid-cols-5 gap-2 text-center">
-            <div className="bg-rose-500/15 p-2 rounded-lg">
-              <span className="text-[10px] uppercase text-rose-300 font-bold block">Crit</span>
-              <span className="text-base font-bold text-rose-200 tabular-nums">{critical}</span>
+          <div className="mt-3 grid grid-cols-5 gap-2 text-center">
+            <div className="min-w-0 bg-rose-500/15 p-2.5 rounded-lg">
+              <span className="text-xs uppercase text-rose-300 font-bold block truncate">Crit</span>
+              <span className="text-lg font-bold text-rose-200 tabular-nums">{critical}</span>
             </div>
-            <div className="bg-orange-500/15 p-2 rounded-lg">
-              <span className="text-[10px] uppercase text-orange-300 font-bold block">High</span>
-              <span className="text-base font-bold text-orange-200 tabular-nums">{high}</span>
+            <div className="min-w-0 bg-orange-500/15 p-2.5 rounded-lg">
+              <span className="text-xs uppercase text-orange-300 font-bold block truncate">High</span>
+              <span className="text-lg font-bold text-orange-200 tabular-nums">{high}</span>
             </div>
-            <div className="bg-amber-500/15 p-2 rounded-lg">
-              <span className="text-[10px] uppercase text-amber-300 font-bold block">Med</span>
-              <span className="text-base font-bold text-amber-200 tabular-nums">{medium}</span>
+            <div className="min-w-0 bg-amber-500/15 p-2.5 rounded-lg">
+              <span className="text-xs uppercase text-amber-300 font-bold block truncate">Med</span>
+              <span className="text-lg font-bold text-amber-200 tabular-nums">{medium}</span>
             </div>
-            <div className="bg-blue-500/15 p-2 rounded-lg">
-              <span className="text-[10px] uppercase text-blue-300 font-bold block">Low</span>
-              <span className="text-base font-bold text-blue-200 tabular-nums">{low}</span>
+            <div className="min-w-0 bg-blue-500/15 p-2.5 rounded-lg">
+              <span className="text-xs uppercase text-blue-300 font-bold block truncate">Low</span>
+              <span className="text-lg font-bold text-blue-200 tabular-nums">{low}</span>
             </div>
-            <div className="bg-surface-elevated p-2 rounded-lg">
-              <span className="text-[10px] uppercase text-slate-300 font-bold block">Info</span>
-              <span className="text-base font-bold text-slate-200 tabular-nums">{info}</span>
+            <div className="min-w-0 bg-surface-elevated p-2.5 rounded-lg">
+              <span className="text-xs uppercase text-slate-300 font-bold block truncate">Info</span>
+              <span className="text-lg font-bold text-slate-200 tabular-nums">{info}</span>
             </div>
           </div>
         </div>
