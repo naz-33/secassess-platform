@@ -38,7 +38,7 @@ export function AIStatusIndicator() {
       return {
         state: "loading",
         dotClass: "bg-slate-400 animate-pulse",
-        chipClass: "bg-surface-elevated text-slate-300",
+        chipClass: "bg-surface-elevated text-slate-700 dark:text-slate-300",
         fullLabel: "Checking AI",
         shortLabel: "Checking AI",
         title: "Checking AI",
@@ -49,8 +49,8 @@ export function AIStatusIndicator() {
     if (error || !status) {
       return {
         state: "unavailable",
-        dotClass: "bg-rose-400",
-        chipClass: "bg-rose-500/15 text-rose-200",
+        dotClass: "bg-rose-500 dark:bg-rose-400",
+        chipClass: "bg-rose-500/15 text-rose-800 dark:text-rose-200",
         fullLabel: "AI unavailable",
         shortLabel: "AI unavailable",
         title: "AI unavailable",
@@ -62,7 +62,7 @@ export function AIStatusIndicator() {
       return {
         state: "not_configured",
         dotClass: "bg-slate-400",
-        chipClass: "bg-surface-elevated text-slate-300",
+        chipClass: "bg-surface-elevated text-slate-700 dark:text-slate-300",
         fullLabel: "AI not configured",
         shortLabel: "Not configured",
         title: "AI not configured",
@@ -73,8 +73,8 @@ export function AIStatusIndicator() {
     if (!status.enabled || status.provider_reachable !== true) {
       return {
         state: "unavailable",
-        dotClass: "bg-rose-400",
-        chipClass: "bg-rose-500/15 text-rose-200",
+        dotClass: "bg-rose-500 dark:bg-rose-400",
+        chipClass: "bg-rose-500/15 text-rose-800 dark:text-rose-200",
         fullLabel: "AI unavailable",
         shortLabel: "AI unavailable",
         title: "AI unavailable",
@@ -87,8 +87,8 @@ export function AIStatusIndicator() {
     if (callsRemaining !== undefined && callsRemaining <= 0) {
       return {
         state: "exhausted",
-        dotClass: "bg-rose-400",
-        chipClass: "bg-rose-500/15 text-rose-200",
+        dotClass: "bg-rose-500 dark:bg-rose-400",
+        chipClass: "bg-rose-500/15 text-rose-800 dark:text-rose-200",
         fullLabel: "No AI calls left",
         shortLabel: "No calls left",
         title: "Quota exhausted",
@@ -99,8 +99,8 @@ export function AIStatusIndicator() {
     if (callsRemaining !== undefined && callsRemaining < LOW_QUOTA_THRESHOLD) {
       return {
         state: "low",
-        dotClass: "bg-amber-400",
-        chipClass: "bg-amber-500/15 text-amber-200",
+        dotClass: "bg-amber-500 dark:bg-amber-400",
+        chipClass: "bg-amber-500/15 text-amber-800 dark:text-amber-200",
         fullLabel: `AI low, ${callsRemaining} calls left`,
         shortLabel: `AI low (${callsRemaining})`,
         title: "Low AI quota",
@@ -113,8 +113,8 @@ export function AIStatusIndicator() {
 
     return {
       state: "ready",
-      dotClass: "bg-emerald-400",
-      chipClass: "bg-surface-elevated text-slate-200",
+      dotClass: "bg-emerald-500 dark:bg-emerald-400",
+      chipClass: "bg-surface-elevated text-slate-800 dark:text-slate-200",
       fullLabel: `AI ready${callsSuffix}`,
       shortLabel: `AI ready${shortSuffix}`,
       title: "AI ready",
@@ -200,29 +200,29 @@ export function AIStatusIndicator() {
           id={popoverId}
           role="dialog"
           aria-label="AI status details"
-          className="absolute right-0 top-full mt-2 z-50 w-64 max-w-[calc(100vw-2rem)] rounded-xl bg-surface-elevated p-4 text-xs text-slate-200 shadow-2xl"
+          className="absolute right-0 top-full mt-2 z-50 w-64 max-w-[calc(100vw-2rem)] rounded-xl bg-surface-elevated p-4 text-xs text-slate-800 dark:text-slate-200 shadow-2xl"
         >
-          <div className="flex items-center gap-2 font-semibold text-slate-100">
+          <div className="flex items-center gap-2 font-semibold text-slate-900 dark:text-slate-100">
             <span
               className={`h-2 w-2 rounded-full shrink-0 ${presentation.dotClass}`}
               aria-hidden="true"
             />
             <span>{presentation.title}</span>
           </div>
-          <p className="mt-1 text-slate-400 leading-relaxed">{presentation.description}</p>
+          <p className="mt-1 text-slate-600 dark:text-slate-400 leading-relaxed">{presentation.description}</p>
 
           {(hasModel || hourlyLimit !== undefined) && (
             <dl className="mt-3 space-y-1.5 rounded-lg bg-surface-inset p-2.5">
               {hasModel && (
                 <div className="flex items-center justify-between gap-3">
-                  <dt className="text-slate-400">Model</dt>
-                  <dd className="font-medium text-slate-100 truncate">{status?.model}</dd>
+                  <dt className="text-slate-500 dark:text-slate-400">Model</dt>
+                  <dd className="font-medium text-slate-900 dark:text-slate-100 truncate">{status?.model}</dd>
                 </div>
               )}
               {hourlyLimit !== undefined && (
                 <div className="flex items-center justify-between gap-3">
-                  <dt className="text-slate-400">Hourly limit</dt>
-                  <dd className="font-medium text-slate-100 tabular-nums">
+                  <dt className="text-slate-500 dark:text-slate-400">Hourly limit</dt>
+                  <dd className="font-medium text-slate-900 dark:text-slate-100 tabular-nums">
                     {callsRemaining !== undefined
                       ? `${callsRemaining} / ${hourlyLimit} left`
                       : `${hourlyLimit} calls / hr`}

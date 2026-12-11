@@ -59,7 +59,7 @@ export function EvidenceNoteModal({ isOpen, onClose, findingId }: EvidenceNoteMo
         />
 
         <div>
-          <label htmlFor="evidence-text-note" className="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1">
+          <label htmlFor="evidence-text-note" className="block text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400 mb-1">
             Note & Observation Content (Required)
           </label>
           <textarea
@@ -68,13 +68,13 @@ export function EvidenceNoteModal({ isOpen, onClose, findingId }: EvidenceNoteMo
             value={notes}
             onChange={(e) => setNotes(e.target.value)}
             placeholder="Document reproduction observations, manual curl commands, HTTP response excerpts, or bypass behavior..."
-            className="w-full rounded-lg bg-surface-inset px-3.5 py-2.5 text-xs text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-cyan-400/70 font-mono"
+            className="w-full rounded-lg bg-surface-inset px-3.5 py-2.5 text-xs text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-cyan-400/70 font-mono"
             required
           />
         </div>
 
         {errorMsg && (
-          <div role="alert" className="p-3 rounded-xl border-l-4 border-rose-400 bg-rose-500/10 text-xs text-rose-200 flex items-center gap-2">
+          <div role="alert" className="p-3 rounded-xl border-l-4 border-rose-500 dark:border-rose-400 bg-rose-500/10 text-xs text-rose-800 dark:text-rose-200 flex items-center gap-2">
             <AlertCircle className="h-4 w-4 shrink-0" />
             <span>{errorMsg}</span>
           </div>

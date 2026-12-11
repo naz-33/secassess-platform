@@ -138,20 +138,20 @@ export function EvidenceUploadModal({ isOpen, onClose, findingId }: EvidenceUplo
             accept=".png,.jpg,.jpeg,.webp,.pdf,.txt"
             onChange={handleFileChange}
           />
-          <FileUp className="h-8 w-8 mx-auto text-slate-400 mb-2" />
+          <FileUp className="h-8 w-8 mx-auto text-slate-500 dark:text-slate-400 mb-2" />
           {file ? (
             <div>
-              <p className="text-xs font-semibold text-emerald-400">{file.name}</p>
-              <p className="text-[11px] text-slate-400 mt-0.5">
+              <p className="text-xs font-semibold text-emerald-700 dark:text-emerald-400">{file.name}</p>
+              <p className="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">
                 {(file.size / 1024).toFixed(1)} KB • {file.type || "text/plain"}
               </p>
             </div>
           ) : (
             <div>
-              <p className="text-xs font-semibold text-slate-200">
+              <p className="text-xs font-semibold text-slate-800 dark:text-slate-200">
                 Click or drag & drop evidence file here
               </p>
-              <p className="text-[11px] text-slate-400 mt-1">
+              <p className="text-[11px] text-slate-600 dark:text-slate-400 mt-1">
                 Supported: PNG, JPEG, WEBP, PDF, TXT (Max 5 MB)
               </p>
             </div>
@@ -167,7 +167,7 @@ export function EvidenceUploadModal({ isOpen, onClose, findingId }: EvidenceUplo
         />
 
         <div>
-          <label htmlFor="upload-notes" className="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1">
+          <label htmlFor="upload-notes" className="block text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400 mb-1">
             Assessor Notes (Optional)
           </label>
           <textarea
@@ -176,12 +176,12 @@ export function EvidenceUploadModal({ isOpen, onClose, findingId }: EvidenceUplo
             value={notes}
             onChange={(e) => setNotes(e.target.value)}
             placeholder="Context regarding testing environment or parameters tested..."
-            className="w-full rounded-lg bg-surface-inset px-3.5 py-2.5 text-xs text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-cyan-400/70"
+            className="w-full rounded-lg bg-surface-inset px-3.5 py-2.5 text-xs text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-cyan-400/70"
           />
         </div>
 
         {errorMsg && (
-          <div role="alert" className="p-3 rounded-xl border-l-4 border-rose-400 bg-rose-500/10 text-xs text-rose-200 flex items-center gap-2">
+          <div role="alert" className="p-3 rounded-xl border-l-4 border-rose-500 dark:border-rose-400 bg-rose-500/10 text-xs text-rose-800 dark:text-rose-200 flex items-center gap-2">
             <AlertCircle className="h-4 w-4 shrink-0" />
             <span>{errorMsg}</span>
           </div>

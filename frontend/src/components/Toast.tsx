@@ -52,17 +52,17 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
       >
         {toasts.map((toast) => {
           const icons = {
-            success: <CheckCircle2 className="h-5 w-5 text-emerald-400 shrink-0" />,
-            error: <XCircle className="h-5 w-5 text-rose-400 shrink-0" />,
-            warning: <AlertTriangle className="h-5 w-5 text-amber-400 shrink-0" />,
-            info: <Info className="h-5 w-5 text-cyan-400 shrink-0" />,
+            success: <CheckCircle2 className="h-5 w-5 text-emerald-600 dark:text-emerald-400 shrink-0" />,
+            error: <XCircle className="h-5 w-5 text-rose-600 dark:text-rose-400 shrink-0" />,
+            warning: <AlertTriangle className="h-5 w-5 text-amber-600 dark:text-amber-400 shrink-0" />,
+            info: <Info className="h-5 w-5 text-cyan-600 dark:text-cyan-400 shrink-0" />,
           };
 
           const borders = {
-            success: "border-l-4 border-emerald-400 bg-surface-elevated text-emerald-100",
-            error: "border-l-4 border-rose-400 bg-surface-elevated text-rose-100",
-            warning: "border-l-4 border-amber-400 bg-surface-elevated text-amber-100",
-            info: "border-l-4 border-cyan-400 bg-surface-elevated text-cyan-100",
+            success: "border-l-4 border-emerald-500 dark:border-emerald-400 bg-surface text-emerald-900 dark:text-emerald-100",
+            error: "border-l-4 border-rose-500 dark:border-rose-400 bg-surface text-rose-900 dark:text-rose-100",
+            warning: "border-l-4 border-amber-500 dark:border-amber-400 bg-surface text-amber-900 dark:text-amber-100",
+            info: "border-l-4 border-cyan-500 dark:border-cyan-400 bg-surface text-cyan-900 dark:text-cyan-100",
           };
 
           return (
@@ -74,12 +74,12 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
               {icons[toast.type]}
               <div className="flex-1 text-sm">
                 <p className="font-semibold">{toast.title}</p>
-                {toast.message && <p className="mt-0.5 text-xs text-slate-300 break-words">{toast.message}</p>}
+                {toast.message && <p className="mt-0.5 text-xs text-slate-600 dark:text-slate-300 break-words">{toast.message}</p>}
               </div>
               <button
                 type="button"
                 onClick={() => removeToast(toast.id)}
-                className="text-slate-400 hover:text-white rounded p-0.5"
+                className="text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white rounded p-0.5"
                 aria-label="Dismiss alert"
               >
                 <X className="h-4 w-4" />

@@ -58,7 +58,7 @@ export function CodeBlock({
 
   return (
     <div className={`relative rounded-xl bg-surface-inset overflow-hidden ${className}`}>
-      <div className="flex items-center justify-between px-4 py-2.5 bg-surface-elevated text-xs text-slate-400">
+      <div className="flex items-center justify-between px-4 py-2.5 bg-surface-elevated text-xs text-slate-600 dark:text-slate-400">
         <span className="font-mono">{text.length.toLocaleString()} characters (stored raw & unchanged)</span>
         <div className="flex items-center space-x-2">
           {text.length > maxDisplayLength && (
@@ -66,7 +66,7 @@ export function CodeBlock({
               size="sm"
               variant="ghost"
               onClick={() => setExpanded(!expanded)}
-              className="text-xs py-1 px-2 text-cyan-400 hover:text-cyan-300"
+              className="text-xs py-1 px-2 text-cyan-700 hover:text-cyan-800 dark:text-cyan-400 dark:hover:text-cyan-300"
             >
               {expanded ? "Collapse" : "Show Full Output"}
             </Button>
@@ -78,7 +78,7 @@ export function CodeBlock({
             className="text-xs py-1 px-2"
             title="Copy raw text to clipboard"
           >
-            {copied ? <Check className="h-3.5 w-3.5 text-emerald-400 mr-1" /> : <Copy className="h-3.5 w-3.5 mr-1" />}
+            {copied ? <Check className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400 mr-1" /> : <Copy className="h-3.5 w-3.5 mr-1" />}
             {copied ? "Copied" : "Copy"}
           </Button>
           <Button
@@ -95,7 +95,7 @@ export function CodeBlock({
       </div>
       <div className="max-h-[500px] overflow-auto p-4">
         {/* Strictly plain text rendering - untrusted scanner content is never parsed as HTML */}
-        <pre className="font-mono text-xs text-slate-200 whitespace-pre-wrap break-all select-text font-normal leading-relaxed">
+        <pre className="font-mono text-xs text-slate-800 dark:text-slate-200 whitespace-pre-wrap break-all select-text font-normal leading-relaxed">
           {displayedText}
         </pre>
       </div>

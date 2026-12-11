@@ -80,20 +80,20 @@ export function FindingDetailPage() {
       <div>
         <button
           onClick={() => navigate(`/assessments/${effectiveAssessmentId}`)}
-          className="inline-flex items-center text-xs font-semibold uppercase tracking-wider text-slate-400 hover:text-slate-200 mb-2"
+          className="inline-flex items-center text-xs font-semibold uppercase tracking-wider text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-200 mb-2"
         >
           <ArrowLeft className="h-4 w-4 mr-1.5" />
           Back to Assessment
         </button>
 
-        <nav className="flex items-center space-x-2 text-xs text-slate-400" aria-label="Breadcrumb">
-          <Link to={`/assessments/${effectiveAssessmentId}`} className="hover:text-slate-200 hover:underline">
+        <nav className="flex items-center space-x-2 text-xs text-slate-500 dark:text-slate-400" aria-label="Breadcrumb">
+          <Link to={`/assessments/${effectiveAssessmentId}`} className="hover:text-slate-900 dark:hover:text-slate-200 hover:underline">
             Assessment
           </Link>
           <span>/</span>
           <span>Findings</span>
           <span>/</span>
-          <span className="font-mono text-cyan-400">{finding.id.slice(0, 8)}...</span>
+          <span className="font-mono text-cyan-700 dark:text-cyan-400">{finding.id.slice(0, 8)}...</span>
         </nav>
       </div>
 
@@ -101,17 +101,17 @@ export function FindingDetailPage() {
       {isAiProposed && (
         <div
           role="alert"
-          className="p-4 rounded-2xl bg-indigo-500/10 text-xs text-indigo-100 flex items-start gap-3"
+          className="p-4 rounded-2xl bg-indigo-500/10 text-xs text-indigo-900 dark:text-indigo-100 flex items-start gap-3"
         >
-          <Bot className="h-5 w-5 text-purple-400 shrink-0 mt-0.5" aria-hidden="true" />
+          <Bot className="h-5 w-5 text-purple-600 dark:text-purple-400 shrink-0 mt-0.5" aria-hidden="true" />
           <div className="space-y-1">
-            <p className="font-bold uppercase tracking-wider text-purple-300">
+            <p className="font-bold uppercase tracking-wider text-purple-800 dark:text-purple-300">
               This finding was proposed by AI.
             </p>
-            <p className="text-purple-200/90 font-medium">
+            <p className="text-purple-800/90 dark:text-purple-200/90 font-medium">
               It is not a confirmed vulnerability until an assessor verifies it against technical evidence.
               {finding.ai_analysis_id && (
-                <span className="block mt-1 font-mono text-[11px] text-purple-400">
+                <span className="block mt-1 font-mono text-[11px] text-purple-700 dark:text-purple-400">
                   Originating Analysis ID: {finding.ai_analysis_id}
                 </span>
               )}
@@ -124,7 +124,7 @@ export function FindingDetailPage() {
       <div className="pb-2 space-y-3">
         <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
           <div className="space-y-2">
-            <h1 className="text-2xl font-bold tracking-tight text-slate-100">
+            <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100">
               {finding.title}
             </h1>
             <div className="flex flex-wrap items-center gap-2">
@@ -132,7 +132,7 @@ export function FindingDetailPage() {
               <SeverityBadge severity={finding.effective_severity} />
               <SourceBadge source={finding.source} />
               <span className="text-xs text-slate-500">
-                Category: <span className="text-slate-300">{formatCategoryLabel(finding.category)}</span>
+                Category: <span className="text-slate-700 dark:text-slate-300">{formatCategoryLabel(finding.category)}</span>
               </span>
             </div>
           </div>
@@ -148,7 +148,7 @@ export function FindingDetailPage() {
               title={!isAiConfigured ? "AI not configured on server" : "Generate deep technical explanation and remediation steps"}
               className="text-xs h-8"
             >
-              <Sparkles className="h-3.5 w-3.5 text-purple-400 mr-1" />
+              <Sparkles className="h-3.5 w-3.5 text-purple-600 dark:text-purple-400 mr-1" />
               <span>Explain Finding</span>
             </Button>
           </RequireRole>
@@ -167,8 +167,8 @@ export function FindingDetailPage() {
 
       {/* AI Explanation Panel */}
       {displayedExplainAnalysis?.status === "pending" && (
-        <div role="status" className="p-4 rounded-2xl bg-indigo-500/10 text-xs text-indigo-200 flex items-center gap-2.5">
-          <Clock className="h-4 w-4 animate-spin text-indigo-400 shrink-0" />
+        <div role="status" className="p-4 rounded-2xl bg-indigo-500/10 text-xs text-indigo-800 dark:text-indigo-200 flex items-center gap-2.5">
+          <Clock className="h-4 w-4 animate-spin text-indigo-600 dark:text-indigo-400 shrink-0" />
           <span>AI deep explanation and remediation guidance is generating in the background...</span>
         </div>
       )}
@@ -189,7 +189,7 @@ export function FindingDetailPage() {
               variant="ghost"
               onClick={() => handleExplain(true)}
               disabled={explainMutation.isPending}
-              className="text-xs h-7 gap-1 text-purple-300 hover:text-white"
+              className="text-xs h-7 gap-1 text-purple-700 hover:text-purple-900 dark:text-purple-300 dark:hover:text-white"
             >
               <RefreshCw className={`h-3 w-3 mr-1 ${explainMutation.isPending ? "animate-spin" : ""}`} />
               <span>Rerun Explanation (force=true)</span>
@@ -205,10 +205,10 @@ export function FindingDetailPage() {
         <div className="xl:col-span-7 space-y-6">
           {/* Finding Details Card */}
           <div className="rounded-2xl bg-surface p-6 space-y-4">
-            <h2 className="text-sm font-bold uppercase tracking-wider text-slate-400">
+            <h2 className="text-sm font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400">
               Technical Description
             </h2>
-            <p className="text-xs text-slate-200 whitespace-pre-wrap leading-relaxed font-sans">
+            <p className="text-xs text-slate-800 dark:text-slate-200 whitespace-pre-wrap leading-relaxed font-sans">
               {finding.description}
             </p>
 
@@ -216,19 +216,19 @@ export function FindingDetailPage() {
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2 text-xs">
               <div className="p-3 rounded-lg bg-surface-inset">
                 <span className="text-[10px] text-slate-500 uppercase block font-mono">WSTG ID</span>
-                <span className="font-mono text-slate-200 font-medium">{finding.wstg_id || "—"}</span>
+                <span className="font-mono text-slate-900 dark:text-slate-200 font-medium">{finding.wstg_id || "—"}</span>
               </div>
               <div className="p-3 rounded-lg bg-surface-inset">
                 <span className="text-[10px] text-slate-500 uppercase block font-mono">OWASP Top 10</span>
-                <span className="font-mono text-slate-200 font-medium">{finding.owasp_top10 || "—"}</span>
+                <span className="font-mono text-slate-900 dark:text-slate-200 font-medium">{finding.owasp_top10 || "—"}</span>
               </div>
               <div className="p-3 rounded-lg bg-surface-inset">
                 <span className="text-[10px] text-slate-500 uppercase block font-mono">CWE</span>
-                <span className="font-mono text-slate-200 font-medium">{finding.cwe || "—"}</span>
+                <span className="font-mono text-slate-900 dark:text-slate-200 font-medium">{finding.cwe || "—"}</span>
               </div>
               <div className="p-3 rounded-lg bg-surface-inset">
                 <span className="text-[10px] text-slate-500 uppercase block font-mono">Fingerprint</span>
-                <span className="font-mono text-slate-200 font-medium truncate block" title={finding.fingerprint || ""}>
+                <span className="font-mono text-slate-900 dark:text-slate-200 font-medium truncate block" title={finding.fingerprint || ""}>
                   {finding.fingerprint ? `${finding.fingerprint.slice(0, 10)}...` : "—"}
                 </span>
               </div>
@@ -236,8 +236,8 @@ export function FindingDetailPage() {
 
             {/* Affected URL */}
             <div className="pt-2 text-xs">
-              <span className="text-slate-400 uppercase text-[10px] font-mono block">Affected Asset / Endpoint:</span>
-              <p className="font-mono text-cyan-400 break-all bg-surface-inset p-3 rounded-lg mt-1">
+              <span className="text-slate-500 dark:text-slate-400 uppercase text-[10px] font-mono block">Affected Asset / Endpoint:</span>
+              <p className="font-mono text-cyan-700 dark:text-cyan-400 break-all bg-surface-inset p-3 rounded-lg mt-1">
                 {finding.affected_url || "Target-wide or unassigned"}
               </p>
             </div>
@@ -245,10 +245,10 @@ export function FindingDetailPage() {
             {/* Suggested Remediation */}
             {finding.remediation && (
               <div className="p-4 rounded-xl bg-surface-inset text-xs space-y-1">
-                <span className="text-[10px] uppercase font-bold text-slate-400 block tracking-wider">
+                <span className="text-[10px] uppercase font-bold text-slate-600 dark:text-slate-400 block tracking-wider">
                   Suggested Remediation:
                 </span>
-                <p className="text-slate-300 whitespace-pre-wrap font-sans leading-relaxed">
+                <p className="text-slate-700 dark:text-slate-300 whitespace-pre-wrap font-sans leading-relaxed">
                   {finding.remediation}
                 </p>
               </div>
@@ -268,8 +268,8 @@ export function FindingDetailPage() {
           <RequireRole
             roles={["admin", "assessor"]}
             fallback={
-              <div className="p-5 rounded-2xl bg-surface text-xs text-slate-400">
-                <p className="font-semibold text-slate-300">Read-Only Mode</p>
+              <div className="p-5 rounded-2xl bg-surface text-xs text-slate-600 dark:text-slate-400">
+                <p className="font-semibold text-slate-800 dark:text-slate-300">Read-Only Mode</p>
                 <p className="text-[11px] mt-1">
                   You are logged in as a Viewer. Only Assessors and Administrators can record verification decisions or change severities.
                 </p>

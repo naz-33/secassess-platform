@@ -104,11 +104,11 @@ export function FindingsListPage({ assessmentId }: FindingsListPageProps) {
       {/* Header and Assessment-Level AI Actions */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <h2 className="text-lg font-bold text-slate-100 flex items-center gap-2">
-            <Terminal className="h-5 w-5 text-cyan-400" aria-hidden="true" />
+          <h2 className="text-lg font-bold text-slate-900 dark:text-slate-100 flex items-center gap-2">
+            <Terminal className="h-5 w-5 text-cyan-600 dark:text-cyan-400" aria-hidden="true" />
             <span>Assessment Findings</span>
           </h2>
-          <p className="text-xs text-slate-400 mt-0.5">
+          <p className="text-xs text-slate-600 dark:text-slate-400 mt-0.5">
             Security issues identified by automated scanners and assessor observations.
           </p>
         </div>
@@ -128,7 +128,7 @@ export function FindingsListPage({ assessmentId }: FindingsListPageProps) {
                   : "Generate executive summary grounded in confirmed findings"
               }
             >
-              <Sparkles className="h-4 w-4 text-cyan-400" />
+              <Sparkles className="h-4 w-4 text-cyan-600 dark:text-cyan-400" />
               <span>Executive Summary</span>
             </Button>
           </div>
@@ -161,7 +161,7 @@ export function FindingsListPage({ assessmentId }: FindingsListPageProps) {
               variant="ghost"
               onClick={() => handleGenerateSummary(true)}
               disabled={summarizeMutation.isPending || isAiPending}
-              className="text-xs text-cyan-300 hover:text-white"
+              className="text-xs text-cyan-700 hover:text-cyan-900 dark:text-cyan-300 dark:hover:text-white"
             >
               <RefreshCw className="h-3.5 w-3.5" />
               <span>Regenerate Summary (force=true)</span>

@@ -416,11 +416,11 @@ export function ScanLauncher({
       {isAnyScanRunning && !reconSequence.isRunning && (
         <div
           role="status"
-          className="rounded-xl border-l-4 border-amber-400 bg-amber-500/10 p-4 text-sm text-amber-100 flex items-center space-x-3"
+          className="rounded-xl border-l-4 border-amber-500 dark:border-amber-400 bg-amber-500/10 p-4 text-sm text-amber-900 dark:text-amber-100 flex items-center space-x-3"
         >
-          <AlertTriangle className="h-5 w-5 text-amber-400 shrink-0" />
+          <AlertTriangle className="h-5 w-5 text-amber-600 dark:text-amber-400 shrink-0" />
           <div>
-            <span className="font-semibold text-amber-300">Scan pipeline locked: </span>
+            <span className="font-semibold text-amber-800 dark:text-amber-300">Scan pipeline locked: </span>
             A reconnaissance or web assessment is currently running for this target.
           </div>
         </div>
@@ -433,14 +433,14 @@ export function ScanLauncher({
       >
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
           <div className="flex items-center space-x-3">
-            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-cyan-500/15 text-cyan-400">
+            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-cyan-500/15 text-cyan-700 dark:text-cyan-400">
               <Radar className="h-4 w-4" />
             </span>
             <div>
-              <h3 className="text-base font-bold text-white">
+              <h3 className="text-base font-bold text-slate-900 dark:text-white">
                 1. Reconnaissance
               </h3>
-              <p className="text-xs text-slate-400">
+              <p className="text-xs text-slate-600 dark:text-slate-400">
                 Selected tools execute sequentially on this assessment
               </p>
             </div>
@@ -462,8 +462,8 @@ export function ScanLauncher({
                 onClick={() => applyReconPreset(p.id)}
                 className={`px-3 py-1 rounded-md text-xs font-semibold transition-colors ${
                   reconPreset === p.id
-                    ? "bg-cyan-500 text-slate-950"
-                    : "text-slate-300 hover:text-white hover:bg-surface-elevated"
+                    ? "bg-cyan-600 text-white dark:bg-cyan-500 dark:text-slate-950"
+                    : "text-slate-700 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white hover:bg-surface-elevated"
                 }`}
               >
                 {p.label}
@@ -475,10 +475,10 @@ export function ScanLauncher({
         {/* Tool Selection Checkboxes + Target Input */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5 items-start">
           <div className="rounded-xl bg-surface-inset p-4 space-y-3">
-            <span className="block text-xs font-semibold uppercase tracking-wider text-slate-400">
+            <span className="block text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400">
               Reconnaissance Scanners
             </span>
-            <div className="space-y-2.5 text-sm text-slate-100">
+            <div className="space-y-2.5 text-sm text-slate-900 dark:text-slate-100">
               <label className="flex items-center cursor-pointer">
                 <input
                   type="checkbox"
@@ -541,12 +541,12 @@ export function ScanLauncher({
             <button
               type="button"
               onClick={() => setShowAdvancedRecon((prev) => !prev)}
-              className="inline-flex items-center gap-2 text-xs font-semibold text-slate-300 hover:text-cyan-300 transition-colors"
+              className="inline-flex items-center gap-2 text-xs font-semibold text-slate-700 hover:text-cyan-700 dark:text-slate-300 dark:hover:text-cyan-300 transition-colors"
             >
               <SlidersHorizontal className="h-3.5 w-3.5" />
               <span>Customize scan flags</span>
               {runNmap && (
-                <span className="font-mono text-slate-400">
+                <span className="font-mono text-slate-500 dark:text-slate-400">
                   ({topPorts} ports · {timing}{serviceVersion ? " · -sV" : ""})
                 </span>
               )}
@@ -564,7 +564,7 @@ export function ScanLauncher({
                     <div>
                       <label
                         htmlFor="nmap-top-ports"
-                        className="block text-sm font-medium text-slate-200 mb-2"
+                        className="block text-sm font-medium text-slate-800 dark:text-slate-200 mb-2"
                       >
                         Top Ports Count (1-1000)
                       </label>
@@ -576,7 +576,7 @@ export function ScanLauncher({
                         value={topPorts}
                         disabled={isReconRunning}
                         onChange={(event) => setTopPorts(Number(event.target.value))}
-                        className="w-full rounded-lg bg-surface-elevated px-3.5 py-2.5 text-sm text-slate-100 focus:outline-none focus:ring-2 focus:ring-cyan-400/70 disabled:opacity-50"
+                        className="w-full rounded-lg bg-surface-elevated px-3.5 py-2.5 text-sm text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-cyan-400/70 disabled:opacity-50"
                       />
                     </div>
                     <Select
@@ -592,7 +592,7 @@ export function ScanLauncher({
                       disabled={isReconRunning}
                       onChange={(event) => setTiming(event.target.value)}
                     />
-                    <label className="inline-flex items-center text-sm text-slate-200 cursor-pointer pt-7">
+                    <label className="inline-flex items-center text-sm text-slate-800 dark:text-slate-200 cursor-pointer pt-7">
                       <input
                         type="checkbox"
                         checked={serviceVersion}
@@ -607,10 +607,10 @@ export function ScanLauncher({
 
                 {runDns && (
                   <div className="rounded-xl bg-surface-inset p-4">
-                    <span className="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-3">
+                    <span className="block text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400 mb-3">
                       DNS Query Types
                     </span>
-                    <div className="flex flex-wrap gap-5 text-sm text-slate-200">
+                    <div className="flex flex-wrap gap-5 text-sm text-slate-800 dark:text-slate-200">
                       {DNS_RECORD_OPTION_TYPES.map((type) => (
                         <label key={type} className="inline-flex items-center cursor-pointer">
                           <input
@@ -638,7 +638,7 @@ export function ScanLauncher({
                     <div>
                       <label
                         htmlFor="sslscan-port"
-                        className="block text-sm font-medium text-slate-200 mb-2"
+                        className="block text-sm font-medium text-slate-800 dark:text-slate-200 mb-2"
                       >
                         TLS Port (optional, default 443)
                       </label>
@@ -651,10 +651,10 @@ export function ScanLauncher({
                         value={sslscanPort}
                         disabled={isReconRunning}
                         onChange={(event) => setSslscanPort(event.target.value)}
-                        className="w-full rounded-lg bg-surface-elevated px-3.5 py-2.5 text-sm text-slate-100 focus:outline-none focus:ring-2 focus:ring-cyan-400/70 disabled:opacity-50"
+                        className="w-full rounded-lg bg-surface-elevated px-3.5 py-2.5 text-sm text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-cyan-400/70 disabled:opacity-50"
                       />
                     </div>
-                    <label className="inline-flex items-center text-sm text-slate-200 cursor-pointer pt-7">
+                    <label className="inline-flex items-center text-sm text-slate-800 dark:text-slate-200 cursor-pointer pt-7">
                       <input
                         type="checkbox"
                         checked={sslscanShowSigs}
@@ -664,7 +664,7 @@ export function ScanLauncher({
                       />
                       Show Signature Algorithms (--show-sigs)
                     </label>
-                    <label className="inline-flex items-center text-sm text-slate-200 cursor-pointer pt-7">
+                    <label className="inline-flex items-center text-sm text-slate-800 dark:text-slate-200 cursor-pointer pt-7">
                       <input
                         type="checkbox"
                         checked={sslscanNoFallback}
@@ -686,11 +686,11 @@ export function ScanLauncher({
           <div
             role="status"
             aria-live="polite"
-            className="rounded-xl border-l-4 border-cyan-400 bg-cyan-500/10 p-4 text-xs text-cyan-100 space-y-2"
+            className="rounded-xl border-l-4 border-cyan-500 dark:border-cyan-400 bg-cyan-500/10 p-4 text-xs text-cyan-900 dark:text-cyan-100 space-y-2"
           >
             <div className="flex items-center justify-between gap-2">
               <div className="flex items-center space-x-2">
-                <Loader2 className="h-4 w-4 text-cyan-400 animate-spin shrink-0" />
+                <Loader2 className="h-4 w-4 text-cyan-700 dark:text-cyan-400 animate-spin shrink-0" />
                 <span className="font-semibold">
                   Step {reconSequence.currentStepIndex + 1} of {reconSequence.steps.length}:{" "}
                   {RECON_TOOL_LABELS[reconSequence.currentTool]}
@@ -711,12 +711,12 @@ export function ScanLauncher({
                     key={stepTool}
                     className={`inline-flex items-center gap-1 rounded-md px-2.5 py-1 text-[11px] font-mono ${
                       doneStatus === "completed"
-                        ? "bg-emerald-500/20 text-emerald-300"
+                        ? "bg-emerald-500/20 text-emerald-800 dark:text-emerald-300"
                         : doneStatus === "failed" || doneStatus === "rejected"
-                        ? "bg-rose-500/20 text-rose-300"
+                        ? "bg-rose-500/20 text-rose-800 dark:text-rose-300"
                         : isActiveStep
-                        ? "bg-cyan-500/20 text-cyan-200"
-                        : "bg-surface-elevated text-slate-400"
+                        ? "bg-cyan-500/20 text-cyan-800 dark:text-cyan-200"
+                        : "bg-surface-elevated text-slate-600 dark:text-slate-400"
                     }`}
                   >
                     {doneStatus === "completed" && <CheckCircle2 className="h-3 w-3" />}
@@ -745,10 +745,10 @@ export function ScanLauncher({
           Object.keys(reconSequence.stepResults).length > 0 && (
             <div
               role="status"
-              className="rounded-xl border-l-4 border-emerald-400 bg-emerald-500/10 p-3.5 text-xs text-emerald-200 flex flex-wrap items-center justify-between gap-2"
+              className="rounded-xl border-l-4 border-emerald-500 dark:border-emerald-400 bg-emerald-500/10 p-3.5 text-xs text-emerald-900 dark:text-emerald-200 flex flex-wrap items-center justify-between gap-2"
             >
               <div className="flex items-center gap-2">
-                <CheckCircle2 className="h-4 w-4 text-emerald-400 shrink-0" />
+                <CheckCircle2 className="h-4 w-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
                 <span>Reconnaissance sequence finished:</span>
                 {Object.entries(reconSequence.stepResults).map(([tool, status]) => (
                   <Badge
@@ -763,7 +763,7 @@ export function ScanLauncher({
               <button
                 type="button"
                 onClick={() => setReconSequence(INITIAL_RECON_SEQUENCE)}
-                className="text-[11px] text-slate-400 hover:text-slate-200"
+                className="text-[11px] text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-200"
               >
                 Dismiss
               </button>
@@ -774,16 +774,16 @@ export function ScanLauncher({
         {reconSequence.error && (
           <div
             role="alert"
-            className="rounded-xl border-l-4 border-rose-400 bg-rose-500/10 p-3.5 text-xs text-rose-200 flex items-center justify-between gap-3"
+            className="rounded-xl border-l-4 border-rose-500 dark:border-rose-400 bg-rose-500/10 p-3.5 text-xs text-rose-800 dark:text-rose-200 flex items-center justify-between gap-3"
           >
             <div className="flex items-center space-x-2">
-              <XCircle className="h-4 w-4 text-rose-400 shrink-0" />
+              <XCircle className="h-4 w-4 text-rose-600 dark:text-rose-400 shrink-0" />
               <span>{reconSequence.error}</span>
             </div>
             <button
               type="button"
               onClick={() => setReconSequence((prev) => ({ ...prev, error: null }))}
-              className="text-[11px] text-rose-300 hover:text-rose-100 shrink-0"
+              className="text-[11px] text-rose-700 hover:text-rose-900 dark:text-rose-300 dark:hover:text-rose-100 shrink-0"
             >
               Dismiss
             </button>
@@ -792,11 +792,11 @@ export function ScanLauncher({
 
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pt-1">
           {!hasReconSelection ? (
-            <p className="text-xs text-amber-300">
+            <p className="text-xs text-amber-700 dark:text-amber-300">
               Select at least one reconnaissance scanner to enable launch.
             </p>
           ) : (
-            <span className="text-[11px] text-slate-400">
+            <span className="text-[11px] text-slate-600 dark:text-slate-400">
               {selectedReconTools.length > 1
                 ? `Sequence: ${selectedReconTools.map((tool) => RECON_TOOL_LABELS[tool]).join(" → ")}`
                 : `Selected: ${RECON_TOOL_LABELS[selectedReconTools[0]]}`}
@@ -820,22 +820,22 @@ export function ScanLauncher({
       >
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
           <div className="flex items-center space-x-3">
-            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-cyan-500/15 text-cyan-400">
+            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-cyan-500/15 text-cyan-700 dark:text-cyan-400">
               <Globe className="h-4 w-4" />
             </span>
             <div>
-              <h3 className="text-base font-bold text-white">
+              <h3 className="text-base font-bold text-slate-900 dark:text-white">
                 2. Web Application Security Assessment
               </h3>
-              <p className="text-xs text-slate-400">
+              <p className="text-xs text-slate-600 dark:text-slate-400">
                 HTTP security checks &amp; passive analysis
               </p>
             </div>
           </div>
         </div>
 
-        <div className="rounded-xl border-l-4 border-cyan-400 bg-cyan-500/10 p-4 text-sm text-cyan-100 flex items-start space-x-3">
-          <ShieldCheck className="h-5 w-5 text-cyan-400 shrink-0 mt-0.5" />
+        <div className="rounded-xl border-l-4 border-cyan-500 dark:border-cyan-400 bg-cyan-500/10 p-4 text-sm text-cyan-900 dark:text-cyan-100 flex items-start space-x-3">
+          <ShieldCheck className="h-5 w-5 text-cyan-700 dark:text-cyan-400 shrink-0 mt-0.5" />
           <span>
             Active exploitation and destructive payloads remain disabled. Non-destructive HTTP probes and passive analysis run together against approved targets.
           </span>
@@ -843,18 +843,18 @@ export function ScanLauncher({
 
         <div className="rounded-xl bg-surface-inset p-4 space-y-3">
           <div className="flex items-center justify-between gap-2">
-            <span className="block text-xs font-semibold uppercase tracking-wider text-slate-400">
+            <span className="block text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400">
               Evaluation Categories
             </span>
             <span
               className={`text-xs font-mono tabular-nums ${
-                hasEnoughCategories ? "text-slate-300" : "text-amber-300 font-semibold"
+                hasEnoughCategories ? "text-slate-700 dark:text-slate-300" : "text-amber-700 dark:text-amber-300 font-semibold"
               }`}
             >
               {selectedCategories.length}/{WEB_CATEGORIES.length} selected (min 3 required)
             </span>
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm text-slate-200">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm text-slate-800 dark:text-slate-200">
             {WEB_CATEGORIES.map((category) => (
               <label key={category.id} className="inline-flex items-center cursor-pointer">
                 <input
@@ -877,7 +877,7 @@ export function ScanLauncher({
         </div>
 
         <div className="rounded-xl bg-surface-inset p-4 space-y-4">
-          <label className="inline-flex items-center text-sm font-semibold text-slate-100 cursor-pointer">
+          <label className="inline-flex items-center text-sm font-semibold text-slate-900 dark:text-slate-100 cursor-pointer">
             <input
               type="checkbox"
               checked={includeZap}
@@ -892,7 +892,7 @@ export function ScanLauncher({
               <div>
                 <label
                   htmlFor="zap-spider-depth"
-                  className="block text-sm font-medium text-slate-300 mb-1.5"
+                  className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5"
                 >
                   Spider Max Depth (1-3)
                 </label>
@@ -904,13 +904,13 @@ export function ScanLauncher({
                   value={spiderMaxDepth}
                   disabled={isWebRunning}
                   onChange={(event) => setSpiderMaxDepth(Number(event.target.value))}
-                  className="w-full rounded-lg bg-surface-elevated px-3.5 py-2.5 text-sm text-slate-100 focus:outline-none focus:ring-2 focus:ring-cyan-400/70 disabled:opacity-50"
+                  className="w-full rounded-lg bg-surface-elevated px-3.5 py-2.5 text-sm text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-cyan-400/70 disabled:opacity-50"
                 />
               </div>
               <div>
                 <label
                   htmlFor="zap-spider-duration"
-                  className="block text-sm font-medium text-slate-300 mb-1.5"
+                  className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5"
                 >
                   Spider Duration (Minutes)
                 </label>
@@ -922,7 +922,7 @@ export function ScanLauncher({
                   value={spiderMaxDuration}
                   disabled={isWebRunning}
                   onChange={(event) => setSpiderMaxDuration(Number(event.target.value))}
-                  className="w-full rounded-lg bg-surface-elevated px-3.5 py-2.5 text-sm text-slate-100 focus:outline-none focus:ring-2 focus:ring-cyan-400/70 disabled:opacity-50"
+                  className="w-full rounded-lg bg-surface-elevated px-3.5 py-2.5 text-sm text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-cyan-400/70 disabled:opacity-50"
                 />
               </div>
             </div>
@@ -932,16 +932,16 @@ export function ScanLauncher({
         {webError && (
           <div
             role="alert"
-            className="rounded-xl border-l-4 border-rose-400 bg-rose-500/10 p-3.5 text-xs text-rose-200 flex items-center justify-between gap-3"
+            className="rounded-xl border-l-4 border-rose-500 dark:border-rose-400 bg-rose-500/10 p-3.5 text-xs text-rose-800 dark:text-rose-200 flex items-center justify-between gap-3"
           >
             <div className="flex items-center space-x-2">
-              <XCircle className="h-4 w-4 text-rose-400 shrink-0" />
+              <XCircle className="h-4 w-4 text-rose-600 dark:text-rose-400 shrink-0" />
               <span>{webError}</span>
             </div>
             <button
               type="button"
               onClick={() => setWebError(null)}
-              className="text-[11px] text-rose-300 hover:text-rose-100 shrink-0"
+              className="text-[11px] text-rose-700 hover:text-rose-900 dark:text-rose-300 dark:hover:text-rose-100 shrink-0"
             >
               Dismiss
             </button>
@@ -950,11 +950,11 @@ export function ScanLauncher({
 
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pt-1">
           {!hasEnoughCategories ? (
-            <p className="text-xs text-amber-300">
+            <p className="text-xs text-amber-700 dark:text-amber-300">
               Select at least 3 evaluation categories to launch the web assessment.
             </p>
           ) : (
-            <span className="text-[11px] text-slate-400">
+            <span className="text-[11px] text-slate-600 dark:text-slate-400">
               {includeZap
                 ? "Runs HTTP security checks and OWASP ZAP automated scan together"
                 : "Runs HTTP security checks only"}

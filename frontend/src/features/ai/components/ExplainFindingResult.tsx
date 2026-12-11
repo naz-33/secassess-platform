@@ -52,17 +52,17 @@ export function ExplainFindingResult({ analysis }: ExplainFindingResultProps) {
       {/* Technical Mechanism */}
       <div className="space-y-1.5 bg-surface-inset p-4 rounded-xl">
         <div className="flex items-center justify-between">
-          <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-400">
+          <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400">
             Vulnerability Mechanism
           </h3>
           {suggestedSev && (
             <div className="flex items-center gap-1.5 text-xs">
-              <span className="text-slate-400">Advisory Severity:</span>
+              <span className="text-slate-600 dark:text-slate-400">Advisory Severity:</span>
               <SeverityBadge severity={suggestedSev} isAdvisory />
             </div>
           )}
         </div>
-        <p className="text-xs text-slate-200 whitespace-pre-wrap leading-relaxed font-sans mt-2">
+        <p className="text-xs text-slate-800 dark:text-slate-200 whitespace-pre-wrap leading-relaxed font-sans mt-2">
           {explanation}
         </p>
       </div>
@@ -70,32 +70,32 @@ export function ExplainFindingResult({ analysis }: ExplainFindingResultProps) {
       {/* Impact and exploitability */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
         <div className="p-4 rounded-xl bg-surface-inset space-y-1">
-          <span className="text-[10px] uppercase font-semibold text-slate-400 block">
+          <span className="text-[10px] uppercase font-semibold text-slate-500 dark:text-slate-400 block">
             Likely Impact
           </span>
-          <p className="text-slate-200 whitespace-pre-wrap font-sans">{likelyImpact}</p>
+          <p className="text-slate-800 dark:text-slate-200 whitespace-pre-wrap font-sans">{likelyImpact}</p>
         </div>
 
         <div className="p-4 rounded-xl bg-surface-inset space-y-1">
-          <span className="text-[10px] uppercase font-semibold text-slate-400 block">
+          <span className="text-[10px] uppercase font-semibold text-slate-500 dark:text-slate-400 block">
             Exploitability & Prerequisites
           </span>
-          <p className="text-slate-200 whitespace-pre-wrap font-sans">{exploitability}</p>
+          <p className="text-slate-800 dark:text-slate-200 whitespace-pre-wrap font-sans">{exploitability}</p>
         </div>
       </div>
 
       {/* Remediation code / config steps */}
       {remediationSteps.length > 0 && (
         <div className="space-y-2 bg-surface-inset p-4 rounded-xl">
-          <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-400">
+          <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400">
             Concrete Remediation Advice
           </h3>
           {remediationSteps.length === 1 ? (
-            <p className="text-xs text-slate-200 whitespace-pre-wrap leading-relaxed font-sans">
+            <p className="text-xs text-slate-800 dark:text-slate-200 whitespace-pre-wrap leading-relaxed font-sans">
               {remediationSteps[0]}
             </p>
           ) : (
-            <ol className="list-decimal list-inside space-y-1.5 text-xs text-slate-200 leading-relaxed font-sans">
+            <ol className="list-decimal list-inside space-y-1.5 text-xs text-slate-800 dark:text-slate-200 leading-relaxed font-sans">
               {remediationSteps.map((step, idx) => (
                 <li key={idx} className="pl-1">
                   <span>{step}</span>
@@ -113,7 +113,7 @@ export function ExplainFindingResult({ analysis }: ExplainFindingResultProps) {
           {references.map((ref, idx) => (
             <span
               key={idx}
-              className="font-mono text-[10px] bg-surface-elevated text-slate-300 px-2 py-0.5 rounded-md"
+              className="font-mono text-[10px] bg-surface-elevated text-slate-700 dark:text-slate-300 px-2 py-0.5 rounded-md"
             >
               {ref}
             </span>

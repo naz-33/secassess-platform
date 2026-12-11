@@ -1,5 +1,6 @@
 /** @type {import('tailwindcss').Config} */
 export default {
+  darkMode: "class",
   content: [
     "./index.html",
     "./src/**/*.{js,ts,jsx,tsx}",
@@ -12,12 +13,12 @@ export default {
         mono: ['"JetBrains Mono"', "ui-monospace", "SFMono-Regular", "monospace"],
       },
       colors: {
-        canvas: "#090D16",
+        canvas: "rgb(var(--color-canvas) / <alpha-value>)",
         surface: {
-          DEFAULT: "#111726",
-          elevated: "#182136",
-          hover: "#1F2B44",
-          inset: "#0C111C",
+          DEFAULT: "rgb(var(--color-surface) / <alpha-value>)",
+          elevated: "rgb(var(--color-surface-elevated) / <alpha-value>)",
+          hover: "rgb(var(--color-surface-hover) / <alpha-value>)",
+          inset: "rgb(var(--color-surface-inset) / <alpha-value>)",
         },
         brand: {
           50: "#ecfeff",
@@ -33,4 +34,3 @@ export default {
   },
   plugins: [],
 };
-

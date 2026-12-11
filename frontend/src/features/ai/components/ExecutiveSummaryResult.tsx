@@ -61,19 +61,19 @@ export function ExecutiveSummaryResult({ analysis }: ExecutiveSummaryResultProps
       {/* Review Status & Gate Notice */}
       <div className="flex flex-wrap items-center justify-between gap-3 p-3.5 rounded-xl bg-surface-inset">
         <div className="flex items-center gap-2">
-          <span className="text-xs font-semibold text-slate-300">Review Status:</span>
+          <span className="text-xs font-semibold text-slate-700 dark:text-slate-300">Review Status:</span>
           <span
             className={`px-2 py-0.5 rounded-md text-xs font-semibold uppercase tracking-wider ${
               reviewStatus === "approved"
-                ? "bg-emerald-500/20 text-emerald-300"
+                ? "bg-emerald-500/20 text-emerald-800 dark:text-emerald-300"
                 : reviewStatus === "rejected"
-                ? "bg-rose-500/20 text-rose-300"
-                : "bg-amber-500/20 text-amber-300"
+                ? "bg-rose-500/20 text-rose-800 dark:text-rose-300"
+                : "bg-amber-500/20 text-amber-800 dark:text-amber-300"
             }`}
           >
             {reviewStatus.replace("_", " ")}
           </span>
-          <span className="text-[11px] text-slate-400">
+          <span className="text-[11px] text-slate-600 dark:text-slate-400">
             • Note: Only approved executive summaries will appear in final report generation.
           </span>
         </div>
@@ -91,8 +91,8 @@ export function ExecutiveSummaryResult({ analysis }: ExecutiveSummaryResultProps
             onClick={() => setActiveTab("original")}
             className={`py-1.5 px-3.5 rounded-lg transition-colors ${
               activeTab === "original"
-                ? "bg-cyan-500 text-slate-950"
-                : "text-slate-300 hover:bg-surface-elevated hover:text-white"
+                ? "bg-cyan-600 text-white dark:bg-cyan-500 dark:text-slate-950"
+                : "text-slate-700 hover:bg-surface-elevated hover:text-slate-900 dark:text-slate-300 dark:hover:text-white"
             }`}
           >
             Original AI Draft (Preserved)
@@ -102,8 +102,8 @@ export function ExecutiveSummaryResult({ analysis }: ExecutiveSummaryResultProps
             onClick={() => setActiveTab("edited")}
             className={`py-1.5 px-3.5 rounded-lg transition-colors ${
               activeTab === "edited"
-                ? "bg-cyan-500 text-slate-950"
-                : "text-slate-300 hover:bg-surface-elevated hover:text-white"
+                ? "bg-cyan-600 text-white dark:bg-cyan-500 dark:text-slate-950"
+                : "text-slate-700 hover:bg-surface-elevated hover:text-slate-900 dark:text-slate-300 dark:hover:text-white"
             }`}
           >
             Assessor Edited Version
@@ -113,35 +113,35 @@ export function ExecutiveSummaryResult({ analysis }: ExecutiveSummaryResultProps
         {activeTab === "original" ? (
           <div className="p-4 rounded-xl bg-surface-inset space-y-3 text-xs">
             <div>
-              <span className="text-[10px] uppercase font-semibold text-slate-400 block mb-1">
+              <span className="text-[10px] uppercase font-semibold text-slate-500 dark:text-slate-400 block mb-1">
                 Executive Narrative
               </span>
-              <p className="text-slate-200 whitespace-pre-wrap leading-relaxed font-sans">
+              <p className="text-slate-800 dark:text-slate-200 whitespace-pre-wrap leading-relaxed font-sans">
                 {originalSummary}
               </p>
             </div>
             {scopeMethod && (
               <div className="pt-2">
-                <span className="text-[10px] uppercase font-semibold text-slate-400 block mb-1">
+                <span className="text-[10px] uppercase font-semibold text-slate-500 dark:text-slate-400 block mb-1">
                   Scope & Methodology
                 </span>
-                <p className="text-slate-300 whitespace-pre-wrap font-sans">{scopeMethod}</p>
+                <p className="text-slate-700 dark:text-slate-300 whitespace-pre-wrap font-sans">{scopeMethod}</p>
               </div>
             )}
             {keyRisks && (
               <div className="pt-2">
-                <span className="text-[10px] uppercase font-semibold text-slate-400 block mb-1">
+                <span className="text-[10px] uppercase font-semibold text-slate-500 dark:text-slate-400 block mb-1">
                   Key Identified Risks
                 </span>
-                <p className="text-slate-300 whitespace-pre-wrap font-sans">{keyRisks}</p>
+                <p className="text-slate-700 dark:text-slate-300 whitespace-pre-wrap font-sans">{keyRisks}</p>
               </div>
             )}
             {nextSteps && (
               <div className="pt-2">
-                <span className="text-[10px] uppercase font-semibold text-slate-400 block mb-1">
+                <span className="text-[10px] uppercase font-semibold text-slate-500 dark:text-slate-400 block mb-1">
                   Recommended Next Steps
                 </span>
-                <p className="text-slate-300 whitespace-pre-wrap font-sans">{nextSteps}</p>
+                <p className="text-slate-700 dark:text-slate-300 whitespace-pre-wrap font-sans">{nextSteps}</p>
               </div>
             )}
           </div>
@@ -152,7 +152,7 @@ export function ExecutiveSummaryResult({ analysis }: ExecutiveSummaryResultProps
               value={editedText}
               onChange={(e) => setEditedText(e.target.value)}
               placeholder="Refine and edit executive summary narrative..."
-              className="w-full rounded-lg bg-surface-inset px-3.5 py-2.5 text-xs text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-cyan-400/70 font-sans leading-relaxed"
+              className="w-full rounded-lg bg-surface-inset px-3.5 py-2.5 text-xs text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-cyan-400/70 font-sans leading-relaxed"
             />
             <p className="text-[11px] text-slate-500">
               The original AI generated draft remains immutable in the audit log.
@@ -165,7 +165,7 @@ export function ExecutiveSummaryResult({ analysis }: ExecutiveSummaryResultProps
       {reviewStatus === "not_reviewed" ? (
         <RequireRole roles={["admin", "assessor"]}>
           <div className="p-4 rounded-xl bg-surface-inset space-y-3">
-            <label htmlFor="summary-review-notes" className="block text-xs font-semibold uppercase tracking-wider text-slate-400">
+            <label htmlFor="summary-review-notes" className="block text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400">
               Assessor Review Rationale / Notes (Optional)
             </label>
             <textarea
@@ -174,7 +174,7 @@ export function ExecutiveSummaryResult({ analysis }: ExecutiveSummaryResultProps
               value={reviewNotes}
               onChange={(e) => setReviewNotes(e.target.value)}
               placeholder="Document auditor sign-off or grounds for rejection..."
-              className="w-full rounded-lg bg-surface-elevated px-3.5 py-2.5 text-xs text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-cyan-400/70"
+              className="w-full rounded-lg bg-surface-elevated px-3.5 py-2.5 text-xs text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-cyan-400/70"
             />
 
             <div className="flex flex-wrap items-center justify-end gap-2.5 pt-1">
@@ -206,10 +206,10 @@ export function ExecutiveSummaryResult({ analysis }: ExecutiveSummaryResultProps
       ) : (
         analysis.review_notes && (
           <div className="p-4 rounded-xl bg-surface-inset space-y-1.5">
-            <span className="block text-xs font-semibold uppercase tracking-wider text-slate-400">
+            <span className="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
               Assessor Review Rationale / Notes
             </span>
-            <p className="text-xs text-slate-200 whitespace-pre-wrap">{analysis.review_notes}</p>
+            <p className="text-xs text-slate-800 dark:text-slate-200 whitespace-pre-wrap">{analysis.review_notes}</p>
           </div>
         )
       )}

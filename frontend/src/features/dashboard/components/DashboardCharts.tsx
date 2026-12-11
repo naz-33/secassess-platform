@@ -11,6 +11,7 @@ import {
   LabelList,
 } from "recharts";
 import { formatCategoryLabel } from "../../../utils/formatCategory";
+import { useTheme } from "../../../theme/ThemeContext";
 
 interface TooltipPayloadItem {
   name?: string | number;
@@ -43,9 +44,9 @@ function ChartTooltip({ active, payload, label }: ChartTooltipProps) {
   const count = item.value ?? item.payload?.count ?? 0;
 
   return (
-    <div className="rounded-xl bg-surface-elevated px-3 py-2 text-xs text-slate-100 shadow-xl">
-      <p className="font-semibold text-slate-100">{itemName}</p>
-      <p className="text-slate-300 tabular-nums">
+    <div className="rounded-xl bg-surface-elevated px-3 py-2 text-xs text-slate-900 dark:text-slate-100 shadow-xl">
+      <p className="font-semibold text-slate-900 dark:text-slate-100">{itemName}</p>
+      <p className="text-slate-600 dark:text-slate-300 tabular-nums">
         {count} {Number(count) === 1 ? "finding" : "findings"}
       </p>
     </div>
@@ -65,6 +66,12 @@ const SEVERITY_COLORS: Record<string, string> = {
 };
 
 export function SeverityDistributionChart({ confirmedBySeverity }: SeverityChartProps) {
+  const { theme } = useTheme();
+  const isDark = theme === "dark";
+  const axisColor = isDark ? "#334155" : "#cbd5e1";
+  const tickColor = isDark ? "#64748b" : "#475569";
+  const labelColor = isDark ? "#cbd5e1" : "#334155";
+
   // Always include all 5 severity levels, including 0s
   const levels = ["critical", "high", "medium", "low", "info"];
   const data = levels.map((lvl) => ({
@@ -81,10 +88,10 @@ export function SeverityDistributionChart({ confirmedBySeverity }: SeverityChart
     <div className="rounded-xl bg-surface p-4 space-y-3">
       <div className="flex items-center justify-between">
         <div>
-          <h2 className="text-sm font-bold text-white">
+          <h2 className="text-sm font-bold text-slate-900 dark:text-white">
             Confirmed Severity Distribution
           </h2>
-          <p className="text-xs text-slate-400">
+          <p className="text-xs text-slate-600 dark:text-slate-400">
             Strictly confirmed vulnerabilities only ({total} total)
           </p>
         </div>
@@ -95,28 +102,28 @@ export function SeverityDistributionChart({ confirmedBySeverity }: SeverityChart
           <BarChart data={data} margin={{ top: 18, right: 8, left: -24, bottom: 0 }}>
             <XAxis
               dataKey="severity"
-              stroke="#64748b"
+              stroke={tickColor}
               fontSize={11}
               tickLine={false}
-              axisLine={{ stroke: "#334155" }}
+              axisLine={{ stroke: axisColor }}
             />
             <YAxis
-              stroke="#64748b"
+              stroke={tickColor}
               fontSize={11}
               tickLine={false}
-              axisLine={{ stroke: "#334155" }}
+              axisLine={{ stroke: axisColor }}
               allowDecimals={false}
               domain={[0, yAxisMax]}
             />
             <Tooltip
-              cursor={{ fill: "rgba(148, 163, 184, 0.08)" }}
+              cursor={{ fill: isDark ? "rgba(148, 163, 184, 0.08)" : "rgba(15, 23, 42, 0.05)" }}
               content={<ChartTooltip />}
             />
             <Bar dataKey="count" radius={[4, 4, 0, 0]}>
               <LabelList
                 dataKey="count"
                 position="top"
-                fill="#cbd5e1"
+                fill={labelColor}
                 fontSize={11}
                 fontWeight={600}
               />
@@ -168,10 +175,10 @@ export function CategoryDistributionChart({ confirmedByCategory }: CategoryChart
   return (
     <div className="rounded-xl bg-surface p-4 space-y-3">
       <div>
-        <h2 className="text-sm font-bold text-white">
+        <h2 className="text-sm font-bold text-slate-900 dark:text-white">
           Confirmed Findings by Category
         </h2>
-        <p className="text-xs text-slate-400">
+        <p className="text-xs text-slate-600 dark:text-slate-400">
           Breakdown across vulnerability categories
         </p>
       </div>
@@ -218,12 +225,12 @@ export function CategoryDistributionChart({ confirmedByCategory }: CategoryChart
                       className="h-2.5 w-2.5 rounded-full shrink-0"
                       style={{ backgroundColor: CATEGORY_COLORS[index % CATEGORY_COLORS.length] }}
                     />
-                    <span className="text-[11px] font-medium text-slate-300 truncate">
+                    <span className="text-[11px] font-medium text-slate-700 dark:text-slate-300 truncate">
                       {item.displayCategory}
                     </span>
                   </div>
-                  <span className="text-slate-400 tabular-nums shrink-0">
-                    <strong className="text-slate-200">{item.count}</strong> ({pct}%)
+                  <span className="text-slate-600 dark:text-slate-400 tabular-nums shrink-0">
+                    <strong className="text-slate-900 dark:text-slate-200">{item.count}</strong> ({pct}%)
                   </span>
                 </li>
               );

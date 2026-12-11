@@ -60,8 +60,8 @@ export function AssessmentCreatePage() {
   return (
     <div className="max-w-2xl mx-auto space-y-6">
       <div>
-        <h1 className="text-2xl font-extrabold tracking-tight text-white">Initialize New Assessment</h1>
-        <p className="text-sm text-slate-400 mt-1">
+        <h1 className="text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white">Initialize New Assessment</h1>
+        <p className="text-sm text-slate-600 dark:text-slate-400 mt-1">
           Create an assessment cycle linked to an approved target environment.
         </p>
       </div>
@@ -88,8 +88,8 @@ export function AssessmentCreatePage() {
         />
 
         {createMutation.isError && (
-          <div className="rounded-xl bg-rose-500/10 p-3 text-xs text-rose-300 flex items-center gap-2">
-            <AlertCircle className="h-4 w-4 shrink-0 text-rose-400" />
+          <div className="rounded-xl bg-rose-500/10 p-3 text-xs text-rose-700 dark:text-rose-300 flex items-center gap-2">
+            <AlertCircle className="h-4 w-4 shrink-0 text-rose-600 dark:text-rose-400" />
             <span>{createMutation.error?.message || "Failed to create assessment."}</span>
           </div>
         )}

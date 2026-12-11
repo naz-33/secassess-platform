@@ -132,8 +132,8 @@ export function UsersPage() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div className="space-y-1">
-          <h1 className="text-2xl font-extrabold tracking-tight text-white">User Management</h1>
-          <p className="text-xs sm:text-sm text-slate-400">
+          <h1 className="text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white">User Management</h1>
+          <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400">
             Provision user accounts, configure role access privileges, and manage account statuses.
           </p>
         </div>
@@ -146,7 +146,7 @@ export function UsersPage() {
       <div className="rounded-2xl bg-surface overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
-            <thead className="bg-surface-inset text-slate-400">
+            <thead className="bg-surface-inset text-slate-600 dark:text-slate-400">
               <tr>
                 <th className="py-3.5 px-5 font-semibold uppercase tracking-wider">Name</th>
                 <th className="py-3.5 px-5 font-semibold uppercase tracking-wider">Email</th>
@@ -156,21 +156,21 @@ export function UsersPage() {
                 <th className="py-3.5 px-5 font-semibold uppercase tracking-wider text-right">Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-white/[0.04] text-slate-300">
+            <tbody className="divide-y divide-slate-200/80 dark:divide-white/[0.04] text-slate-700 dark:text-slate-300">
               {(users || []).map((u: UserRead) => {
                 const isSelf = u.id === currentUser?.id;
                 return (
                   <tr key={u.id} className="hover:bg-surface-elevated/60 transition-colors">
-                    <td className="py-3.5 px-5 font-medium text-slate-100">
+                    <td className="py-3.5 px-5 font-medium text-slate-900 dark:text-slate-100">
                       {/* Untrusted content rendered purely as text */}
                       <span>{u.name}</span>
                       {isSelf && (
-                        <span className="ml-2 text-xs bg-cyan-500/15 text-cyan-300 px-2 py-0.5 rounded-md font-semibold">
+                        <span className="ml-2 text-xs bg-cyan-500/15 text-cyan-800 dark:text-cyan-300 px-2 py-0.5 rounded-md font-semibold">
                           You
                         </span>
                       )}
                     </td>
-                    <td className="py-3.5 px-5 font-mono text-slate-400">{u.email}</td>
+                    <td className="py-3.5 px-5 font-mono text-slate-600 dark:text-slate-400">{u.email}</td>
                     <td className="py-3.5 px-5">{roleBadge(u.role)}</td>
                     <td className="py-3.5 px-5">
                       {u.is_active ? (
@@ -179,7 +179,7 @@ export function UsersPage() {
                         <Badge size="sm" variant="danger">Deactivated</Badge>
                       )}
                     </td>
-                    <td className="py-3.5 px-5 font-mono text-slate-400 tabular-nums">
+                    <td className="py-3.5 px-5 font-mono text-slate-600 dark:text-slate-400 tabular-nums">
                       {new Date(u.created_at).toLocaleDateString()}
                     </td>
                     <td className="py-3.5 px-5 text-right space-x-2">
@@ -221,15 +221,15 @@ export function UsersPage() {
       >
         <form onSubmit={handleCreateSubmit} className="space-y-4">
           {createError && (
-            <div role="alert" className="p-3.5 rounded-xl bg-rose-500/10 text-rose-200 text-xs">
+            <div role="alert" className="p-3.5 rounded-xl bg-rose-500/10 text-rose-800 dark:text-rose-200 text-xs">
               {createError}
             </div>
           )}
 
           <div className="space-y-3">
             <div>
-              <label htmlFor="user-name-input" className="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">
-                Full Name <span className="text-rose-400">*</span>
+              <label htmlFor="user-name-input" className="block text-xs font-semibold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1.5">
+                Full Name <span className="text-rose-600 dark:text-rose-400">*</span>
               </label>
               <input
                 id="user-name-input"
@@ -239,13 +239,13 @@ export function UsersPage() {
                 required
                 value={newName}
                 onChange={(e) => setNewName(e.target.value)}
-                className="block w-full rounded-xl bg-surface-inset px-3.5 py-2.5 text-sm text-slate-100 placeholder-slate-500 transition-colors focus:bg-surface-elevated focus:outline-none focus:ring-2 focus:ring-cyan-500/30"
+                className="block w-full rounded-xl bg-surface-inset px-3.5 py-2.5 text-sm text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 transition-colors focus:bg-surface-elevated focus:outline-none focus:ring-2 focus:ring-cyan-500/30"
               />
             </div>
 
             <div>
-              <label htmlFor="user-email-input" className="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">
-                Email Address <span className="text-rose-400">*</span>
+              <label htmlFor="user-email-input" className="block text-xs font-semibold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1.5">
+                Email Address <span className="text-rose-600 dark:text-rose-400">*</span>
               </label>
               <input
                 id="user-email-input"
@@ -255,13 +255,13 @@ export function UsersPage() {
                 required
                 value={newEmail}
                 onChange={(e) => setNewEmail(e.target.value)}
-                className="block w-full rounded-xl bg-surface-inset px-3.5 py-2.5 text-sm text-slate-100 placeholder-slate-500 transition-colors focus:bg-surface-elevated focus:outline-none focus:ring-2 focus:ring-cyan-500/30"
+                className="block w-full rounded-xl bg-surface-inset px-3.5 py-2.5 text-sm text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 transition-colors focus:bg-surface-elevated focus:outline-none focus:ring-2 focus:ring-cyan-500/30"
               />
             </div>
 
             <div>
-              <label htmlFor="user-password-input" className="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">
-                Password (min 12 characters) <span className="text-rose-400">*</span>
+              <label htmlFor="user-password-input" className="block text-xs font-semibold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1.5">
+                Password (min 12 characters) <span className="text-rose-600 dark:text-rose-400">*</span>
               </label>
               <input
                 id="user-password-input"
@@ -271,9 +271,9 @@ export function UsersPage() {
                 required
                 value={newPassword}
                 onChange={(e) => setNewPassword(e.target.value)}
-                className="block w-full rounded-xl bg-surface-inset px-3.5 py-2.5 text-sm text-slate-100 placeholder-slate-500 transition-colors focus:bg-surface-elevated focus:outline-none focus:ring-2 focus:ring-cyan-500/30"
+                className="block w-full rounded-xl bg-surface-inset px-3.5 py-2.5 text-sm text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 transition-colors focus:bg-surface-elevated focus:outline-none focus:ring-2 focus:ring-cyan-500/30"
               />
-              <p className="mt-1 text-xs text-slate-400">Must be at least 12 characters long.</p>
+              <p className="mt-1 text-xs text-slate-600 dark:text-slate-400">Must be at least 12 characters long.</p>
             </div>
           </div>
 
@@ -313,13 +313,13 @@ export function UsersPage() {
         >
           <div className="space-y-4 text-xs">
             {roleError && (
-              <div role="alert" className="p-3.5 rounded-xl bg-rose-500/10 text-rose-200">
+              <div role="alert" className="p-3.5 rounded-xl bg-rose-500/10 text-rose-800 dark:text-rose-200">
                 {roleError}
               </div>
             )}
 
             {roleUser.id === currentUser?.id && (
-              <div className="p-3.5 rounded-xl bg-amber-500/10 text-amber-200">
+              <div className="p-3.5 rounded-xl bg-amber-500/10 text-amber-800 dark:text-amber-200">
                 Note: Demoting your own account from Admin will revoke your administrative access.
               </div>
             )}
@@ -360,18 +360,18 @@ export function UsersPage() {
         >
           <div className="space-y-4 text-xs">
             {statusError && (
-              <div role="alert" className="p-3.5 rounded-xl bg-rose-500/10 text-rose-200">
+              <div role="alert" className="p-3.5 rounded-xl bg-rose-500/10 text-rose-800 dark:text-rose-200">
                 {statusError}
               </div>
             )}
 
-            <p className="text-slate-300">
+            <p className="text-slate-700 dark:text-slate-300">
               Are you sure you want to {statusUser.is_active ? "deactivate" : "activate"} user{" "}
-              <strong className="text-slate-100 font-semibold">{statusUser.name}</strong> ({statusUser.email})?
+              <strong className="text-slate-900 dark:text-slate-100 font-semibold">{statusUser.name}</strong> ({statusUser.email})?
             </p>
 
             {statusUser.is_active && (
-              <p className="text-amber-400">
+              <p className="text-amber-700 dark:text-amber-400">
                 Deactivated users cannot authenticate or access platform API services.
               </p>
             )}

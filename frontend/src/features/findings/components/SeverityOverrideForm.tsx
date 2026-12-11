@@ -92,16 +92,16 @@ export function SeverityOverrideForm({ finding }: SeverityOverrideFormProps) {
     <div className="rounded-2xl bg-surface p-6 space-y-4">
       <div className="space-y-2.5 pb-1">
         <div className="flex items-center gap-2">
-          <Sliders className="h-4 w-4 shrink-0 text-cyan-400" aria-hidden="true" />
-          <h2 className="text-sm font-bold text-slate-100">Adjust Severity &amp; CVSS</h2>
+          <Sliders className="h-4 w-4 shrink-0 text-cyan-600 dark:text-cyan-400" aria-hidden="true" />
+          <h2 className="text-sm font-bold text-slate-900 dark:text-slate-100">Adjust Severity &amp; CVSS</h2>
         </div>
         <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs">
           <div className="flex items-center gap-1.5">
-            <span className="text-slate-400">Original:</span>
+            <span className="text-slate-600 dark:text-slate-400">Original:</span>
             <SeverityBadge severity={finding.original_severity} />
           </div>
           <div className="flex items-center gap-1.5">
-            <span className="text-slate-400">Current Effective:</span>
+            <span className="text-slate-600 dark:text-slate-400">Current Effective:</span>
             <SeverityBadge severity={finding.effective_severity} />
           </div>
         </div>
@@ -144,7 +144,7 @@ export function SeverityOverrideForm({ finding }: SeverityOverrideFormProps) {
         </div>
 
         <div>
-          <label htmlFor="severity-justification" className="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1">
+          <label htmlFor="severity-justification" className="block text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400 mb-1">
             Justification (Required, min 10 chars)
           </label>
           <textarea
@@ -153,12 +153,12 @@ export function SeverityOverrideForm({ finding }: SeverityOverrideFormProps) {
             value={justification}
             onChange={(e) => setJustification(e.target.value)}
             placeholder="Explain context (e.g. Compensating network controls or internal-only deployment)..."
-            className="w-full rounded-lg bg-surface-inset px-3.5 py-2.5 text-xs text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-cyan-400/70"
+            className="w-full rounded-lg bg-surface-inset px-3.5 py-2.5 text-xs text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-cyan-400/70"
           />
         </div>
 
         {errorMsg && (
-          <div role="alert" className="p-3.5 rounded-xl bg-rose-500/10 text-xs text-rose-200 flex items-center gap-2">
+          <div role="alert" className="p-3.5 rounded-xl bg-rose-500/10 text-xs text-rose-800 dark:text-rose-200 flex items-center gap-2">
             <AlertCircle className="h-4 w-4 shrink-0" />
             <span>{errorMsg}</span>
           </div>

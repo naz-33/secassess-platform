@@ -106,20 +106,20 @@ export function EvidenceItemView({ evidence }: EvidenceItemViewProps) {
       <div className="flex flex-wrap items-center justify-between gap-2 pb-1">
         <div className="flex items-center gap-2">
           {isImage ? (
-            <Image className="h-4 w-4 text-cyan-400" aria-hidden="true" />
+            <Image className="h-4 w-4 text-cyan-600 dark:text-cyan-400" aria-hidden="true" />
           ) : (
-            <FileText className="h-4 w-4 text-cyan-400" aria-hidden="true" />
+            <FileText className="h-4 w-4 text-cyan-600 dark:text-cyan-400" aria-hidden="true" />
           )}
-          <span className="font-semibold text-xs text-slate-100">
+          <span className="font-semibold text-xs text-slate-900 dark:text-slate-100">
             {evidence.label || "Evidence Item"}
           </span>
-          <span className="text-[10px] font-mono uppercase bg-slate-800 text-slate-400 px-1.5 py-0.5 rounded">
+          <span className="text-[10px] font-mono uppercase bg-surface-elevated text-slate-600 dark:text-slate-400 px-1.5 py-0.5 rounded">
             {evidence.type}
           </span>
         </div>
 
         <div className="flex items-center gap-2 text-xs">
-          <span className="text-slate-400">
+          <span className="text-slate-600 dark:text-slate-400">
             {new Date(evidence.captured_at).toLocaleString()}
           </span>
           <Button
@@ -128,7 +128,7 @@ export function EvidenceItemView({ evidence }: EvidenceItemViewProps) {
             onClick={handleDownload}
             disabled={downloading}
             isLoading={downloading}
-            className="h-7 text-xs gap-1 text-slate-300 hover:text-white"
+            className="h-7 text-xs gap-1 text-slate-700 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white"
           >
             <Download className="h-3 w-3" />
             <span>Download</span>
@@ -137,30 +137,30 @@ export function EvidenceItemView({ evidence }: EvidenceItemViewProps) {
       </div>
 
       {/* Metadata strip */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2 text-[11px] text-slate-400 bg-surface-elevated/60 p-2.5 rounded-lg">
+      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2 text-[11px] text-slate-600 dark:text-slate-400 bg-surface-elevated/60 p-2.5 rounded-lg">
         <div>
           <span className="text-slate-500">Original File: </span>
-          <span className="font-mono text-slate-300">{evidence.original_filename || "—"}</span>
+          <span className="font-mono text-slate-800 dark:text-slate-300">{evidence.original_filename || "—"}</span>
         </div>
         <div>
           <span className="text-slate-500">Uploaded By: </span>
-          <span className="font-mono text-slate-300">
+          <span className="font-mono text-slate-800 dark:text-slate-300">
             {evidence.uploaded_by ? evidence.uploaded_by.slice(0, 8) : "System"}
           </span>
         </div>
         {evidence.sha256 && (
           <div className="sm:col-span-2 md:col-span-3 flex items-center gap-2">
             <span className="text-slate-500">SHA-256: </span>
-            <span className="font-mono text-slate-300 text-[10px] truncate max-w-sm">
+            <span className="font-mono text-slate-800 dark:text-slate-300 text-[10px] truncate max-w-sm">
               {evidence.sha256}
             </span>
             <button
               type="button"
               onClick={handleCopySha}
-              className="text-slate-400 hover:text-slate-200 p-0.5"
+              className="text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200 p-0.5"
               title="Copy SHA-256"
             >
-              {copied ? <Check className="h-3 w-3 text-emerald-400" /> : <Copy className="h-3 w-3" />}
+              {copied ? <Check className="h-3 w-3 text-emerald-600 dark:text-emerald-400" /> : <Copy className="h-3 w-3" />}
             </button>
           </div>
         )}
@@ -175,11 +175,11 @@ export function EvidenceItemView({ evidence }: EvidenceItemViewProps) {
               <button
                 type="button"
                 onClick={() => setShowFullOutput(!showFullOutput)}
-                className="text-cyan-400 hover:text-cyan-300 hover:underline font-medium"
+                className="text-cyan-700 hover:text-cyan-800 dark:text-cyan-400 dark:hover:text-cyan-300 hover:underline font-medium"
               >
                 {showFullOutput ? "Collapse output" : "Show full output"}
               </button>
-              <Button size="sm" variant="ghost" onClick={handleDownload} className="h-6 text-xs text-slate-400">
+              <Button size="sm" variant="ghost" onClick={handleDownload} className="h-6 text-xs text-slate-600 dark:text-slate-400">
                 Download as text
               </Button>
             </div>
@@ -191,14 +191,14 @@ export function EvidenceItemView({ evidence }: EvidenceItemViewProps) {
       {isImage && (
         <div className="mt-2">
           {imgLoading && (
-            <div className="h-48 flex items-center justify-center bg-surface-elevated rounded-xl text-slate-400 text-xs gap-2">
-              <Loader2 className="h-4 w-4 animate-spin text-cyan-400" />
+            <div className="h-48 flex items-center justify-center bg-surface-elevated rounded-xl text-slate-600 dark:text-slate-400 text-xs gap-2">
+              <Loader2 className="h-4 w-4 animate-spin text-cyan-600 dark:text-cyan-400" />
               <span>Loading preview securely...</span>
             </div>
           )}
           {imgError && (
-            <div className="p-4 bg-surface-elevated rounded-xl text-xs text-slate-400 flex items-center gap-2">
-              <ShieldAlert className="h-4 w-4 text-amber-400 shrink-0" />
+            <div className="p-4 bg-surface-elevated rounded-xl text-xs text-slate-600 dark:text-slate-400 flex items-center gap-2">
+              <ShieldAlert className="h-4 w-4 text-amber-600 dark:text-amber-400 shrink-0" />
               <span>Preview unavailable or format not supported for preview. Use the Download button above.</span>
             </div>
           )}

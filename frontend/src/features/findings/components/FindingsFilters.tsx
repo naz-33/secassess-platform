@@ -52,7 +52,7 @@ export function FindingsFilters({ values, onChange, categories, assessments }: F
     <div className="space-y-4 bg-surface p-5 rounded-2xl">
       {/* Quick Filter Chips */}
       <div className="flex flex-wrap items-center gap-2">
-        <span className="text-xs font-semibold uppercase tracking-wider text-slate-400 flex items-center gap-1.5 mr-1">
+        <span className="text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400 flex items-center gap-1.5 mr-1">
           <Filter className="h-3.5 w-3.5" aria-hidden="true" /> Quick Filters:
         </span>
 
@@ -61,8 +61,8 @@ export function FindingsFilters({ values, onChange, categories, assessments }: F
           onClick={() => handleQuickFilter({ status: "unverified" })}
           className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors ${
             values.status === "unverified"
-              ? "bg-amber-500/20 text-amber-200"
-              : "bg-surface-elevated text-slate-300 hover:text-white hover:bg-surface-hover"
+              ? "bg-amber-500/20 text-amber-800 dark:text-amber-200"
+              : "bg-surface-elevated text-slate-700 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white hover:bg-surface-hover"
           }`}
         >
           Needs my review (Unverified)
@@ -73,8 +73,8 @@ export function FindingsFilters({ values, onChange, categories, assessments }: F
           onClick={() => handleQuickFilter({ status: "confirmed" })}
           className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors ${
             values.status === "confirmed"
-              ? "bg-emerald-500/20 text-emerald-200"
-              : "bg-surface-elevated text-slate-300 hover:text-white hover:bg-surface-hover"
+              ? "bg-emerald-500/20 text-emerald-800 dark:text-emerald-200"
+              : "bg-surface-elevated text-slate-700 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white hover:bg-surface-hover"
           }`}
         >
           Confirmed Vulnerabilities
@@ -85,8 +85,8 @@ export function FindingsFilters({ values, onChange, categories, assessments }: F
           onClick={() => handleQuickFilter({ source: "ai" })}
           className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors ${
             values.source === "ai"
-              ? "bg-indigo-500/25 text-indigo-200"
-              : "bg-surface-elevated text-slate-300 hover:text-white hover:bg-surface-hover"
+              ? "bg-indigo-500/25 text-indigo-800 dark:text-indigo-200"
+              : "bg-surface-elevated text-slate-700 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white hover:bg-surface-hover"
           }`}
         >
           AI-sourced
@@ -97,7 +97,7 @@ export function FindingsFilters({ values, onChange, categories, assessments }: F
             size="sm"
             variant="ghost"
             onClick={handleReset}
-            className="text-xs h-7 text-slate-400 hover:text-slate-200 gap-1 ml-auto"
+            className="text-xs h-7 text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-200 gap-1 ml-auto"
           >
             <RotateCcw className="h-3 w-3" />
             Clear Filters

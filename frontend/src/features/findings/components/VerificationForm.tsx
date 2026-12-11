@@ -82,10 +82,10 @@ export function VerificationForm({ finding }: VerificationFormProps) {
     <div className="rounded-2xl bg-surface p-6 space-y-4">
       <div className="flex items-center justify-between pb-1">
         <div>
-          <h2 className="text-base font-bold text-slate-100">
+          <h2 className="text-base font-bold text-slate-900 dark:text-slate-100">
             {isAlreadyVerified ? "Record a New Decision (Re-open)" : "Verification Decision"}
           </h2>
-          <p className="text-xs text-slate-400 mt-0.5">
+          <p className="text-xs text-slate-600 dark:text-slate-400 mt-0.5">
             {isAlreadyVerified
               ? "This finding is already verified. Recording a decision creates a new immutable entry in the audit history."
               : "Assessors must evaluate raw evidence before marking findings as confirmed."}
@@ -96,15 +96,15 @@ export function VerificationForm({ finding }: VerificationFormProps) {
       <form onSubmit={handlePreSubmit} className="space-y-4">
         {/* Decision Radio Group */}
         <fieldset className="space-y-2">
-          <legend className="text-xs font-semibold uppercase tracking-wider text-slate-400">
+          <legend className="text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400">
             Assessor Decision
           </legend>
           <div className="grid grid-cols-1 gap-2.5 pt-1">
             <label
               className={`flex items-start p-3.5 rounded-xl cursor-pointer transition-colors ${
                 decision === "confirmed"
-                  ? "bg-emerald-500/20 text-emerald-100"
-                  : "bg-surface-inset text-slate-300 hover:bg-surface-elevated"
+                  ? "bg-emerald-500/20 text-emerald-900 dark:text-emerald-100"
+                  : "bg-surface-inset text-slate-700 dark:text-slate-300 hover:bg-surface-elevated"
               }`}
             >
               <input
@@ -119,11 +119,11 @@ export function VerificationForm({ finding }: VerificationFormProps) {
                 className="mt-0.5 mr-2.5 text-emerald-500 focus:ring-emerald-500"
               />
               <div>
-                <div className="flex items-center gap-1.5 font-semibold text-xs text-slate-200">
-                  <CheckCircle2 className="h-3.5 w-3.5 text-emerald-400" />
+                <div className="flex items-center gap-1.5 font-semibold text-xs text-slate-900 dark:text-slate-200">
+                  <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
                   <span>Confirmed</span>
                 </div>
-                <span className="text-[11px] text-slate-400 block mt-0.5">
+                <span className="text-[11px] text-slate-600 dark:text-slate-400 block mt-0.5">
                   Verified security vulnerability with real evidence.
                 </span>
               </div>
@@ -132,8 +132,8 @@ export function VerificationForm({ finding }: VerificationFormProps) {
             <label
               className={`flex items-start p-3.5 rounded-xl cursor-pointer transition-colors ${
                 decision === "false_positive"
-                  ? "bg-surface-elevated text-slate-100"
-                  : "bg-surface-inset text-slate-300 hover:bg-surface-elevated"
+                  ? "bg-surface-elevated text-slate-900 dark:text-slate-100"
+                  : "bg-surface-inset text-slate-700 dark:text-slate-300 hover:bg-surface-elevated"
               }`}
             >
               <input
@@ -145,14 +145,14 @@ export function VerificationForm({ finding }: VerificationFormProps) {
                   setDecision("false_positive");
                   setFieldError(null);
                 }}
-                className="mt-0.5 mr-2.5 text-slate-400 focus:ring-slate-400"
+                className="mt-0.5 mr-2.5 text-slate-600 dark:text-slate-400 focus:ring-slate-500 dark:focus:ring-slate-400"
               />
               <div>
-                <div className="flex items-center gap-1.5 font-semibold text-xs text-slate-200">
-                  <XCircle className="h-3.5 w-3.5 text-slate-400" />
+                <div className="flex items-center gap-1.5 font-semibold text-xs text-slate-900 dark:text-slate-200">
+                  <XCircle className="h-3.5 w-3.5 text-slate-500 dark:text-slate-400" />
                   <span>False Positive</span>
                 </div>
-                <span className="text-[11px] text-slate-400 block mt-0.5">
+                <span className="text-[11px] text-slate-600 dark:text-slate-400 block mt-0.5">
                   Scanner artifact or intentional security control.
                 </span>
               </div>
@@ -161,8 +161,8 @@ export function VerificationForm({ finding }: VerificationFormProps) {
             <label
               className={`flex items-start p-3.5 rounded-xl cursor-pointer transition-colors ${
                 decision === "needs_testing"
-                  ? "bg-indigo-500/20 text-indigo-100"
-                  : "bg-surface-inset text-slate-300 hover:bg-surface-elevated"
+                  ? "bg-indigo-500/20 text-indigo-900 dark:text-indigo-100"
+                  : "bg-surface-inset text-slate-700 dark:text-slate-300 hover:bg-surface-elevated"
               }`}
             >
               <input
@@ -177,11 +177,11 @@ export function VerificationForm({ finding }: VerificationFormProps) {
                 className="mt-0.5 mr-2.5 text-purple-500 focus:ring-purple-500"
               />
               <div>
-                <div className="flex items-center gap-1.5 font-semibold text-xs text-slate-200">
-                  <HelpCircle className="h-3.5 w-3.5 text-purple-400" />
+                <div className="flex items-center gap-1.5 font-semibold text-xs text-slate-900 dark:text-slate-200">
+                  <HelpCircle className="h-3.5 w-3.5 text-purple-600 dark:text-purple-400" />
                   <span>Needs More Testing</span>
                 </div>
-                <span className="text-[11px] text-slate-400 block mt-0.5">
+                <span className="text-[11px] text-slate-600 dark:text-slate-400 block mt-0.5">
                   Requires active manual probing or additional context.
                 </span>
               </div>
@@ -193,12 +193,12 @@ export function VerificationForm({ finding }: VerificationFormProps) {
         {cannotConfirmDueToEvidence && (
           <div
             role="alert"
-            className="p-3.5 rounded-xl bg-amber-500/10 text-xs text-amber-200 flex items-start gap-2.5"
+            className="p-3.5 rounded-xl bg-amber-500/10 text-xs text-amber-800 dark:text-amber-200 flex items-start gap-2.5"
           >
-            <ShieldAlert className="h-4 w-4 shrink-0 text-amber-400 mt-0.5" />
+            <ShieldAlert className="h-4 w-4 shrink-0 text-amber-600 dark:text-amber-400 mt-0.5" />
             <div>
               <p className="font-semibold">Confirmation Disabled: No Evidence Attached</p>
-              <p className="text-[11px] text-amber-200/90 mt-0.5">
+              <p className="text-[11px] text-amber-800/90 dark:text-amber-200/90 mt-0.5">
                 The platform requires at least one attached evidence item before an assessor can confirm a finding. Please upload a screenshot, terminal log, or add an assessor note in the Evidence section below.
               </p>
             </div>
@@ -207,7 +207,7 @@ export function VerificationForm({ finding }: VerificationFormProps) {
 
         {/* Notes input */}
         <div>
-          <label htmlFor="verification-notes" className="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1">
+          <label htmlFor="verification-notes" className="block text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400 mb-1">
             Verification Notes {decision !== "confirmed" ? "(Required, min 10 chars)" : "(Optional)"}
           </label>
           <textarea
@@ -220,7 +220,7 @@ export function VerificationForm({ finding }: VerificationFormProps) {
                 ? "Optional technical notes regarding reproduction steps..."
                 : "Required technical justification explaining why this is a false positive or needs more testing..."
             }
-            className="w-full rounded-lg bg-surface-inset px-3.5 py-2.5 text-xs text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-cyan-400/70"
+            className="w-full rounded-lg bg-surface-inset px-3.5 py-2.5 text-xs text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-cyan-400/70"
           />
         </div>
 
@@ -236,9 +236,9 @@ export function VerificationForm({ finding }: VerificationFormProps) {
             }}
             className="mt-0.5 rounded bg-surface-inset text-cyan-500 focus:ring-cyan-400"
           />
-          <label htmlFor="evidence-reviewed" className="text-xs text-slate-300 cursor-pointer">
-            <span className="font-semibold text-slate-200">I have reviewed the supporting evidence.</span>
-            <span className="block text-[11px] text-slate-400">
+          <label htmlFor="evidence-reviewed" className="text-xs text-slate-700 dark:text-slate-300 cursor-pointer">
+            <span className="font-semibold text-slate-900 dark:text-slate-200">I have reviewed the supporting evidence.</span>
+            <span className="block text-[11px] text-slate-600 dark:text-slate-400">
               Required for Confirmed status. Confirms you inspected the HTTP response, screenshot, or scan output.
             </span>
           </label>
@@ -246,7 +246,7 @@ export function VerificationForm({ finding }: VerificationFormProps) {
 
         {/* Field error banner */}
         {fieldError && (
-          <div role="alert" className="p-3.5 rounded-xl bg-rose-500/10 text-xs text-rose-200 flex items-center gap-2">
+          <div role="alert" className="p-3.5 rounded-xl bg-rose-500/10 text-xs text-rose-800 dark:text-rose-200 flex items-center gap-2">
             <AlertCircle className="h-4 w-4 shrink-0" />
             <span>{fieldError}</span>
           </div>

@@ -24,15 +24,15 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
 
     const variantStyles = {
       primary:
-        "bg-cyan-500 text-slate-950 hover:bg-cyan-400 focus:ring-cyan-400 focus:ring-offset-canvas",
+        "bg-cyan-600 text-white hover:bg-cyan-700 focus:ring-cyan-500 focus:ring-offset-canvas dark:bg-cyan-500 dark:text-slate-950 dark:hover:bg-cyan-400 dark:focus:ring-cyan-400",
       secondary:
-        "bg-surface-elevated text-slate-100 hover:bg-surface-hover focus:ring-slate-400 focus:ring-offset-canvas",
+        "bg-surface-elevated text-slate-800 hover:bg-surface-hover focus:ring-slate-400 focus:ring-offset-canvas dark:text-slate-100",
       danger:
         "bg-rose-600 text-white hover:bg-rose-500 focus:ring-rose-500 focus:ring-offset-canvas",
       outline:
-        "bg-surface-elevated/70 text-slate-200 hover:bg-surface-hover hover:text-white focus:ring-slate-500 focus:ring-offset-canvas",
+        "bg-surface-elevated text-slate-800 hover:bg-surface-hover focus:ring-slate-400 focus:ring-offset-canvas dark:bg-surface-elevated/70 dark:text-slate-200 dark:hover:text-white dark:focus:ring-slate-500",
       ghost:
-        "text-slate-300 hover:text-white hover:bg-surface-elevated focus:ring-slate-500 focus:ring-offset-canvas",
+        "text-slate-600 hover:text-slate-900 hover:bg-surface-elevated focus:ring-slate-400 focus:ring-offset-canvas dark:text-slate-300 dark:hover:text-white dark:focus:ring-slate-500",
     };
 
     const sizeStyles = {

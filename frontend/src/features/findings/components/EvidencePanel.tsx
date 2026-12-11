@@ -22,12 +22,12 @@ export function EvidencePanel({ findingId, evidences = [] }: EvidencePanelProps)
       <div className="flex flex-wrap items-center justify-between gap-3 pb-1">
         <div>
           <div className="flex items-center gap-2">
-            <FolderLock className="h-4 w-4 text-cyan-400" aria-hidden="true" />
-            <h2 className="text-sm font-bold text-slate-100">
+            <FolderLock className="h-4 w-4 text-cyan-600 dark:text-cyan-400" aria-hidden="true" />
+            <h2 className="text-sm font-bold text-slate-900 dark:text-slate-100">
               Supporting Evidence ({evidences.length})
             </h2>
           </div>
-          <p className="text-[11px] text-slate-400 mt-0.5">
+          <p className="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">
             Evidence is append-only and immutable. Original files and outputs cannot be altered or deleted.
           </p>
         </div>
@@ -60,9 +60,9 @@ export function EvidencePanel({ findingId, evidences = [] }: EvidencePanelProps)
       {/* Evidence list */}
       {evidences.length === 0 ? (
         <div className="rounded-xl bg-surface-inset p-6 text-center">
-          <ShieldCheck className="h-8 w-8 text-slate-500 mx-auto mb-2" aria-hidden="true" />
-          <p className="text-xs text-slate-300 font-semibold">No evidence attached yet</p>
-          <p className="text-[11px] text-slate-400 mt-0.5 max-w-sm mx-auto">
+          <ShieldCheck className="h-8 w-8 text-slate-400 dark:text-slate-500 mx-auto mb-2" aria-hidden="true" />
+          <p className="text-xs text-slate-800 dark:text-slate-300 font-semibold">No evidence attached yet</p>
+          <p className="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5 max-w-sm mx-auto">
             Findings cannot be confirmed without at least one supporting evidence item. Upload a screenshot, raw tool output, or add an assessor note.
           </p>
         </div>

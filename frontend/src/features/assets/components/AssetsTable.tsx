@@ -73,10 +73,10 @@ export function AssetsTable({ assessmentId }: AssetsTableProps) {
       {/* Asset Type Metric Pills */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
         {[
-          { type: "host", label: "Hosts", icon: <Server className="h-4 w-4 text-cyan-400" /> },
-          { type: "port", label: "Open Ports", icon: <Hash className="h-4 w-4 text-purple-400" /> },
-          { type: "service", label: "Services", icon: <Cpu className="h-4 w-4 text-emerald-400" /> },
-          { type: "endpoint", label: "Web Endpoints", icon: <Globe className="h-4 w-4 text-amber-400" /> },
+          { type: "host", label: "Hosts", icon: <Server className="h-4 w-4 text-cyan-600 dark:text-cyan-400" /> },
+          { type: "port", label: "Open Ports", icon: <Hash className="h-4 w-4 text-purple-600 dark:text-purple-400" /> },
+          { type: "service", label: "Services", icon: <Cpu className="h-4 w-4 text-emerald-600 dark:text-emerald-400" /> },
+          { type: "endpoint", label: "Web Endpoints", icon: <Globe className="h-4 w-4 text-amber-600 dark:text-amber-400" /> },
         ].map((item) => (
           <button
             key={item.type}
@@ -87,15 +87,15 @@ export function AssetsTable({ assessmentId }: AssetsTableProps) {
             }}
             className={`flex items-center justify-between p-4 rounded-xl text-left transition-colors ${
               typeFilter === item.type
-                ? "bg-cyan-500/15 text-white ring-2 ring-cyan-400/60"
-                : "bg-surface text-slate-300 hover:bg-surface-elevated"
+                ? "bg-cyan-500/15 text-slate-900 dark:text-white ring-2 ring-cyan-500/60 dark:ring-cyan-400/60"
+                : "bg-surface text-slate-700 dark:text-slate-300 hover:bg-surface-elevated"
             }`}
           >
             <div className="flex items-center space-x-2">
               {item.icon}
               <span className="text-xs font-medium">{item.label}</span>
             </div>
-            <span className="font-mono text-sm font-bold text-slate-100">
+            <span className="font-mono text-sm font-bold text-slate-900 dark:text-slate-100">
               {countsByType[item.type] || 0}
             </span>
           </button>
@@ -111,7 +111,7 @@ export function AssetsTable({ assessmentId }: AssetsTableProps) {
       ) : (
         <div className="overflow-hidden rounded-2xl bg-surface">
           <table className="min-w-full text-left text-sm">
-            <thead className="bg-surface-inset text-xs font-semibold uppercase tracking-wider text-slate-400">
+            <thead className="bg-surface-inset text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400">
               <tr>
                 <th className="px-6 py-3.5">Type</th>
                 <th className="px-6 py-3.5">Asset Value</th>
@@ -119,42 +119,42 @@ export function AssetsTable({ assessmentId }: AssetsTableProps) {
                 <th className="px-6 py-3.5">Discovered At</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-white/[0.04] text-slate-300">
+            <tbody className="divide-y divide-slate-200/80 dark:divide-white/[0.04] text-slate-700 dark:text-slate-300">
               {paginatedAssets.map((asset) => (
                 <tr key={asset.id} className="hover:bg-surface-elevated/60 transition-colors">
                   <td className="px-6 py-4">{getTypeBadge(asset.type)}</td>
-                  <td className="px-6 py-4 font-mono text-xs font-medium text-slate-100 break-all">
+                  <td className="px-6 py-4 font-mono text-xs font-medium text-slate-900 dark:text-slate-100 break-all">
                     {asset.value}
                   </td>
-                  <td className="px-6 py-4 text-xs text-slate-300">
+                  <td className="px-6 py-4 text-xs text-slate-700 dark:text-slate-300">
                         {asset.details && typeof asset.details === "object" && Object.keys(asset.details).length > 0 ? (
                       <div className="space-y-0.5">
                         {"product" in asset.details && asset.details.product ? (
                           <p>
                             <span className="text-slate-500">Product: </span>
-                            <span className="font-semibold text-slate-200">{String(asset.details.product)}</span>
+                            <span className="font-semibold text-slate-800 dark:text-slate-200">{String(asset.details.product)}</span>
                           </p>
                         ) : null}
                         {"version" in asset.details && asset.details.version ? (
                           <p>
                             <span className="text-slate-500">Version: </span>
-                            <span className="font-mono text-cyan-300">{String(asset.details.version)}</span>
+                            <span className="font-mono text-cyan-700 dark:text-cyan-300">{String(asset.details.version)}</span>
                           </p>
                         ) : null}
                         {"extra_info" in asset.details && asset.details.extra_info ? (
-                          <p className="text-slate-400 text-[11px]">{String(asset.details.extra_info)}</p>
+                          <p className="text-slate-600 dark:text-slate-400 text-[11px]">{String(asset.details.extra_info)}</p>
                         ) : null}
                         {!("product" in asset.details) && !("version" in asset.details) && (
-                          <span className="font-mono text-[11px] text-slate-400 truncate block max-w-sm">
+                          <span className="font-mono text-[11px] text-slate-600 dark:text-slate-400 truncate block max-w-sm">
                             {JSON.stringify(asset.details)}
                           </span>
                         )}
                       </div>
                     ) : (
-                      <span className="text-slate-600">—</span>
+                      <span className="text-slate-400 dark:text-slate-600">—</span>
                     )}
                   </td>
-                  <td className="px-6 py-4 font-mono text-xs text-slate-400">
+                  <td className="px-6 py-4 font-mono text-xs text-slate-600 dark:text-slate-400">
                     {new Date(asset.created_at).toLocaleString()}
                   </td>
                 </tr>

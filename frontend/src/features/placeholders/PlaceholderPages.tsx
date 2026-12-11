@@ -11,16 +11,16 @@ export function PlaceholderPage({ title, phase, description, badge }: Placeholde
   return (
     <div className="flex flex-col items-center justify-center min-h-[60vh] text-center px-4">
       <div className="rounded-full bg-surface-elevated p-4 mb-4">
-        <Construction className="h-8 w-8 text-cyan-400" />
+        <Construction className="h-8 w-8 text-cyan-600 dark:text-cyan-400" />
       </div>
-      <div className="inline-flex items-center space-x-1.5 px-3 py-1 rounded-full bg-cyan-500/15 text-xs font-semibold text-cyan-300 mb-3">
+      <div className="inline-flex items-center space-x-1.5 px-3 py-1 rounded-full bg-cyan-500/15 text-xs font-semibold text-cyan-800 dark:text-cyan-300 mb-3">
         <Sparkles className="h-3.5 w-3.5" />
         <span>{phase}</span>
       </div>
-      <h1 className="text-2xl font-bold tracking-tight text-slate-100">{title}</h1>
-      <p className="text-sm text-slate-400 max-w-md mt-2 leading-relaxed">{description}</p>
+      <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100">{title}</h1>
+      <p className="text-sm text-slate-600 dark:text-slate-400 max-w-md mt-2 leading-relaxed">{description}</p>
       {badge && (
-        <span className="mt-4 text-xs font-mono text-slate-400 bg-surface px-3 py-1 rounded-lg">
+        <span className="mt-4 text-xs font-mono text-slate-600 dark:text-slate-400 bg-surface px-3 py-1 rounded-lg">
           Role Required: {badge}
         </span>
       )}

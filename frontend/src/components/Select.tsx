@@ -20,9 +20,9 @@ export const Select = React.forwardRef<HTMLSelectElement, SelectProps>(
     return (
       <div className="w-full">
         {label && (
-          <label htmlFor={selectId} className="block text-sm font-medium text-slate-200 mb-2">
+          <label htmlFor={selectId} className="block text-sm font-medium text-slate-700 dark:text-slate-200 mb-2">
             {label}
-            {props.required && <span className="text-rose-400 ml-1">*</span>}
+            {props.required && <span className="text-rose-500 dark:text-rose-400 ml-1">*</span>}
           </label>
         )}
         <select
@@ -30,24 +30,24 @@ export const Select = React.forwardRef<HTMLSelectElement, SelectProps>(
           id={selectId}
           aria-invalid={!!error}
           aria-describedby={error ? `${selectId}-error` : hint ? `${selectId}-hint` : undefined}
-          className={`block w-full rounded-lg bg-surface-inset px-3.5 py-2.5 text-sm text-slate-100 transition-colors focus:outline-none focus:ring-2 focus:ring-cyan-400/70 disabled:opacity-50 ${
+          className={`block w-full rounded-lg bg-surface-inset px-3.5 py-2.5 text-sm text-slate-900 dark:text-slate-100 transition-colors focus:outline-none focus:ring-2 focus:ring-cyan-500/50 dark:focus:ring-cyan-400/70 disabled:opacity-50 ${
             error ? "ring-2 ring-rose-500/80 focus:ring-rose-500" : "hover:bg-surface-elevated/60"
           } ${className}`}
           {...props}
         >
           {options.map((opt) => (
-            <option key={opt.value} value={opt.value} className="bg-surface text-slate-100">
+            <option key={opt.value} value={opt.value} className="bg-surface text-slate-900 dark:text-slate-100">
               {opt.label}
             </option>
           ))}
         </select>
         {hint && !error && (
-          <p id={`${selectId}-hint`} className="mt-1 text-xs text-slate-400">
+          <p id={`${selectId}-hint`} className="mt-1 text-xs text-slate-600 dark:text-slate-400">
             {hint}
           </p>
         )}
         {error && (
-          <p id={`${selectId}-error`} className="mt-1 text-xs font-medium text-rose-400">
+          <p id={`${selectId}-error`} className="mt-1 text-xs font-medium text-rose-600 dark:text-rose-400">
             {error}
           </p>
         )}

@@ -159,7 +159,7 @@ export function AssessmentDetailPage() {
       <div className="space-y-5">
         <button
           onClick={() => navigate("/assessments")}
-          className="inline-flex items-center text-xs font-semibold uppercase tracking-wider text-slate-400 hover:text-cyan-300 transition-colors"
+          className="inline-flex items-center text-xs font-semibold uppercase tracking-wider text-slate-600 hover:text-cyan-700 dark:text-slate-400 dark:hover:text-cyan-300 transition-colors"
         >
           <ArrowLeft className="h-4 w-4 mr-1.5" />
           Back to Assessments
@@ -168,7 +168,7 @@ export function AssessmentDetailPage() {
         <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-4">
           <div>
             <div className="flex flex-wrap items-center gap-3">
-              <h1 className="text-3xl font-extrabold tracking-tight text-white">
+              <h1 className="text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">
                 {assessment.name}
               </h1>
               <Badge variant={getAssessmentStatusBadge(assessment.status).variant}>
@@ -214,15 +214,15 @@ export function AssessmentDetailPage() {
               )}
             </div>
             {target && (
-              <p className="text-sm text-slate-300 mt-2 flex flex-wrap items-center gap-2">
-                <span className="text-slate-400">Target:</span>
+              <p className="text-sm text-slate-700 dark:text-slate-300 mt-2 flex flex-wrap items-center gap-2">
+                <span className="text-slate-500 dark:text-slate-400">Target:</span>
                 <Link
                   to={`/targets/${target.id}`}
-                  className="font-semibold text-cyan-400 hover:text-cyan-300 hover:underline"
+                  className="font-semibold text-cyan-700 hover:text-cyan-800 dark:text-cyan-400 dark:hover:text-cyan-300 hover:underline"
                 >
                   {target.name}
                 </Link>
-                <span className="font-mono text-xs bg-surface px-2.5 py-0.5 rounded-md text-slate-300">
+                <span className="font-mono text-xs bg-surface px-2.5 py-0.5 rounded-md text-slate-700 dark:text-slate-300">
                   {target.base_url}
                 </span>
               </p>
@@ -230,9 +230,9 @@ export function AssessmentDetailPage() {
             {updateStatusMutation.isError && (
               <div
                 role="alert"
-                className="mt-3 rounded-lg border border-rose-500/40 bg-rose-950/30 px-3.5 py-2.5 text-xs text-rose-200 flex items-center gap-2"
+                className="mt-3 rounded-lg bg-rose-500/10 px-3.5 py-2.5 text-xs text-rose-800 dark:text-rose-200 flex items-center gap-2"
               >
-                <AlertCircle className="h-4 w-4 shrink-0 text-rose-400" />
+                <AlertCircle className="h-4 w-4 shrink-0 text-rose-600 dark:text-rose-400" />
                 <span>
                   {(updateStatusMutation.error as any)?.message ||
                     "Could not update assessment status."}
@@ -247,52 +247,52 @@ export function AssessmentDetailPage() {
               <button
                 type="button"
                 onClick={() => handleTabChange("scans")}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-surface-elevated text-slate-200 hover:bg-surface-hover transition-colors"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-surface-elevated text-slate-800 dark:text-slate-200 hover:bg-surface-hover transition-colors"
               >
                 {totalScans > 0 && (
-                  <CheckCircle2 className="h-3.5 w-3.5 text-emerald-400" aria-hidden="true" />
+                  <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
                 )}
                 <span>1. Scan</span>
-                <span className="font-mono text-cyan-400 tabular-nums">{totalScans}</span>
+                <span className="font-mono text-cyan-700 dark:text-cyan-400 tabular-nums">{totalScans}</span>
               </button>
-              <span className="text-slate-600 text-xs" aria-hidden="true">→</span>
+              <span className="text-slate-400 dark:text-slate-600 text-xs" aria-hidden="true">→</span>
               <button
                 type="button"
                 onClick={() => handleTabChange("assets")}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-surface-elevated text-slate-200 hover:bg-surface-hover transition-colors"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-surface-elevated text-slate-800 dark:text-slate-200 hover:bg-surface-hover transition-colors"
               >
                 {totalAssets > 0 && (
-                  <CheckCircle2 className="h-3.5 w-3.5 text-emerald-400" aria-hidden="true" />
+                  <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
                 )}
                 <span>2. Assets</span>
-                <span className="font-mono text-cyan-400 tabular-nums">{totalAssets}</span>
+                <span className="font-mono text-cyan-700 dark:text-cyan-400 tabular-nums">{totalAssets}</span>
               </button>
-              <span className="text-slate-600 text-xs" aria-hidden="true">→</span>
+              <span className="text-slate-400 dark:text-slate-600 text-xs" aria-hidden="true">→</span>
               <button
                 type="button"
                 onClick={() => handleTabChange("findings")}
                 className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition-colors ${
                   unverifiedCount > 0
-                    ? "bg-amber-500/20 text-amber-200 hover:bg-amber-500/30"
-                    : "bg-surface-elevated text-slate-200 hover:bg-surface-hover"
+                    ? "bg-amber-500/20 text-amber-800 dark:text-amber-200 hover:bg-amber-500/30"
+                    : "bg-surface-elevated text-slate-800 dark:text-slate-200 hover:bg-surface-hover"
                 }`}
               >
                 {totalFindings > 0 && unverifiedCount === 0 && (
-                  <CheckCircle2 className="h-3.5 w-3.5 text-emerald-400" aria-hidden="true" />
+                  <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
                 )}
                 <span>3. Triage</span>
                 <span className="font-mono tabular-nums">
                   {unverifiedCount > 0 ? `${unverifiedCount} pending` : totalFindings}
                 </span>
               </button>
-              <span className="text-slate-600 text-xs" aria-hidden="true">→</span>
+              <span className="text-slate-400 dark:text-slate-600 text-xs" aria-hidden="true">→</span>
               <button
                 type="button"
                 onClick={() => handleTabChange("reports")}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-surface-elevated text-slate-200 hover:bg-surface-hover transition-colors"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-surface-elevated text-slate-800 dark:text-slate-200 hover:bg-surface-hover transition-colors"
               >
                 {latestReport && (
-                  <CheckCircle2 className="h-3.5 w-3.5 text-emerald-400" aria-hidden="true" />
+                  <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
                 )}
                 <span>4. Report</span>
               </button>
@@ -312,8 +312,8 @@ export function AssessmentDetailPage() {
           onClick={() => handleTabChange("overview")}
           className={`flex items-center space-x-2 rounded-lg py-2 px-4 text-sm font-medium transition-colors ${
             activeTab === "overview"
-              ? "bg-cyan-500 text-slate-950 font-semibold"
-              : "text-slate-300 hover:bg-surface-elevated hover:text-white"
+              ? "bg-cyan-600 text-white dark:bg-cyan-500 dark:text-slate-950 font-semibold"
+              : "text-slate-700 hover:bg-surface-elevated hover:text-slate-900 dark:text-slate-300 dark:hover:text-white"
           }`}
         >
           <Layers className="h-4 w-4" />
@@ -324,8 +324,8 @@ export function AssessmentDetailPage() {
           onClick={() => handleTabChange("scans")}
           className={`flex items-center space-x-2 rounded-lg py-2 px-4 text-sm font-medium transition-colors ${
             activeTab === "scans"
-              ? "bg-cyan-500 text-slate-950 font-semibold"
-              : "text-slate-300 hover:bg-surface-elevated hover:text-white"
+              ? "bg-cyan-600 text-white dark:bg-cyan-500 dark:text-slate-950 font-semibold"
+              : "text-slate-700 hover:bg-surface-elevated hover:text-slate-900 dark:text-slate-300 dark:hover:text-white"
           }`}
         >
           <Radar className="h-4 w-4" />
@@ -339,8 +339,8 @@ export function AssessmentDetailPage() {
           onClick={() => handleTabChange("assets")}
           className={`flex items-center space-x-2 rounded-lg py-2 px-4 text-sm font-medium transition-colors ${
             activeTab === "assets"
-              ? "bg-cyan-500 text-slate-950 font-semibold"
-              : "text-slate-300 hover:bg-surface-elevated hover:text-white"
+              ? "bg-cyan-600 text-white dark:bg-cyan-500 dark:text-slate-950 font-semibold"
+              : "text-slate-700 hover:bg-surface-elevated hover:text-slate-900 dark:text-slate-300 dark:hover:text-white"
           }`}
         >
           <Server className="h-4 w-4" />
@@ -351,8 +351,8 @@ export function AssessmentDetailPage() {
           onClick={() => handleTabChange("findings")}
           className={`flex items-center space-x-2 rounded-lg py-2 px-4 text-sm font-medium transition-colors ${
             activeTab === "findings"
-              ? "bg-cyan-500 text-slate-950 font-semibold"
-              : "text-slate-300 hover:bg-surface-elevated hover:text-white"
+              ? "bg-cyan-600 text-white dark:bg-cyan-500 dark:text-slate-950 font-semibold"
+              : "text-slate-700 hover:bg-surface-elevated hover:text-slate-900 dark:text-slate-300 dark:hover:text-white"
           }`}
         >
           <Terminal className="h-4 w-4" />
@@ -361,8 +361,8 @@ export function AssessmentDetailPage() {
             <span
               className={`text-xs font-semibold px-2 py-0.5 rounded-md tabular-nums ${
                 activeTab === "findings"
-                  ? "bg-slate-950/20 text-slate-950"
-                  : "bg-amber-500/20 text-amber-300"
+                  ? "bg-white/20 text-white dark:bg-slate-950/20 dark:text-slate-950"
+                  : "bg-amber-500/20 text-amber-800 dark:text-amber-300"
               }`}
             >
               {unverifiedCount} unverified
@@ -374,8 +374,8 @@ export function AssessmentDetailPage() {
           onClick={() => handleTabChange("reports")}
           className={`flex items-center space-x-2 rounded-lg py-2 px-4 text-sm font-medium transition-colors ${
             activeTab === "reports"
-              ? "bg-cyan-500 text-slate-950 font-semibold"
-              : "text-slate-300 hover:bg-surface-elevated hover:text-white"
+              ? "bg-cyan-600 text-white dark:bg-cyan-500 dark:text-slate-950 font-semibold"
+              : "text-slate-700 hover:bg-surface-elevated hover:text-slate-900 dark:text-slate-300 dark:hover:text-white"
           }`}
         >
           <FileText className="h-4 w-4" />
@@ -396,8 +396,8 @@ export function AssessmentDetailPage() {
           <RequireRole roles={["admin", "assessor"]}>
             <section className="space-y-4">
               <div className="flex items-center space-x-2.5">
-                <Radar className="h-5 w-5 text-cyan-400" />
-                <h2 className="text-lg font-bold text-white">Trigger New Scan</h2>
+                <Radar className="h-5 w-5 text-cyan-600 dark:text-cyan-400" />
+                <h2 className="text-lg font-bold text-slate-900 dark:text-white">Trigger New Scan</h2>
               </div>
               <ScanLauncher assessmentId={assessment.id} defaultTarget={target?.base_url} />
             </section>

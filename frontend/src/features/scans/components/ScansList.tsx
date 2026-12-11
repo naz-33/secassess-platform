@@ -76,7 +76,7 @@ export function ScansList({ assessmentId }: ScansListProps) {
     <div className="space-y-4">
       <div className="overflow-hidden rounded-2xl bg-surface">
         <table className="min-w-full text-left text-sm">
-          <thead className="bg-surface-inset text-xs font-semibold uppercase tracking-wider text-slate-400">
+          <thead className="bg-surface-inset text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400">
             <tr>
               <th className="px-6 py-3.5">Tool</th>
               <th className="px-6 py-3.5">Status</th>
@@ -86,20 +86,20 @@ export function ScansList({ assessmentId }: ScansListProps) {
               <th className="px-6 py-3.5 text-right">Details</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-white/[0.04] text-slate-300">
+          <tbody className="divide-y divide-slate-200/80 dark:divide-white/[0.04] text-slate-700 dark:text-slate-300">
             {scans.map((scan) => (
               <tr key={scan.id} className="hover:bg-surface-elevated/60 transition-colors">
-                <td className="px-6 py-4 font-semibold text-slate-100 uppercase tracking-wide">
+                <td className="px-6 py-4 font-semibold text-slate-900 dark:text-slate-100 uppercase tracking-wide">
                   {scan.tool}
                 </td>
                 <td className="px-6 py-4">{getStatusBadge(scan.status)}</td>
-                <td className="px-6 py-4 font-mono text-xs text-slate-400">
+                <td className="px-6 py-4 font-mono text-xs text-slate-600 dark:text-slate-400">
                   {scan.started_at ? new Date(scan.started_at).toLocaleTimeString() : "Queued"}
                 </td>
-                <td className="px-6 py-4 text-xs text-slate-400">{calculateDuration(scan)}</td>
-                <td className="px-6 py-4 font-mono text-xs text-slate-300 max-w-xs truncate">
+                <td className="px-6 py-4 text-xs text-slate-600 dark:text-slate-400">{calculateDuration(scan)}</td>
+                <td className="px-6 py-4 font-mono text-xs text-slate-700 dark:text-slate-300 max-w-xs truncate">
                   {scan.status === "rejected" ? (
-                    <span className="text-rose-400 font-sans text-xs">
+                    <span className="text-rose-600 dark:text-rose-400 font-sans text-xs">
                       {scan.error || "Attempt logged: Target asset is outside authorized scope."}
                     </span>
                   ) : (

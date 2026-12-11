@@ -2,10 +2,25 @@
 <html lang="en" class="dark">
   <head>
     <meta charset="UTF-8" />
-    <meta name="color-scheme" content="dark" />
+    <meta name="color-scheme" content="dark light" />
     <link rel="icon" type="image/svg+xml" href="/prism-mark.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>PRISM — Security Assessment Platform</title>
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem("prism_theme");
+          var theme = saved === "light" || saved === "dark" ? saved : "dark";
+          var root = document.documentElement;
+          if (theme === "dark") {
+            root.classList.add("dark");
+          } else {
+            root.classList.remove("dark");
+          }
+          root.style.colorScheme = theme;
+        } catch (e) {}
+      })();
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -13,9 +28,8 @@
       rel="stylesheet"
     />
   </head>
-  <body class="bg-[#090D16] text-slate-100 antialiased font-sans">
+  <body class="bg-canvas text-slate-900 dark:text-slate-100 antialiased font-sans">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
-

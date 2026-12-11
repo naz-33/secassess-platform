@@ -64,16 +64,16 @@ export function TargetCreatePage() {
   return (
     <div className="max-w-2xl mx-auto space-y-6">
       <div>
-        <h1 className="text-2xl font-extrabold tracking-tight text-white">Create Assessment Target</h1>
-        <p className="text-sm text-slate-400 mt-1">
+        <h1 className="text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white">Create Assessment Target</h1>
+        <p className="text-sm text-slate-600 dark:text-slate-400 mt-1">
           Register an approved environment and establish initial authorization bounds.
         </p>
       </div>
 
-      <div className="rounded-2xl bg-cyan-500/10 p-4 text-xs sm:text-sm text-cyan-100/90 flex items-start gap-3">
-        <Shield className="h-5 w-5 text-cyan-400 shrink-0 mt-0.5" />
+      <div className="rounded-2xl bg-cyan-500/10 p-4 text-xs sm:text-sm text-cyan-900 dark:text-cyan-100/90 flex items-start gap-3">
+        <Shield className="h-5 w-5 text-cyan-700 dark:text-cyan-400 shrink-0 mt-0.5" />
         <div>
-          <span className="font-semibold text-cyan-300">Policy Guidance: </span>
+          <span className="font-semibold text-cyan-800 dark:text-cyan-300">Policy Guidance: </span>
           Only configure instructor-approved targets or sandbox services. Scans targeting unauthorized domain
           infrastructure will be blocked by backend scope policy.
         </div>
@@ -101,12 +101,12 @@ export function TargetCreatePage() {
         />
 
         <div>
-          <label className="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">
+          <label className="block text-xs font-semibold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1.5">
             Description
           </label>
           <textarea
             rows={3}
-            className="block w-full rounded-xl bg-surface-inset px-3.5 py-2.5 text-sm text-slate-100 placeholder-slate-500 transition-colors focus:bg-surface-elevated focus:outline-none focus:ring-2 focus:ring-cyan-500/30"
+            className="block w-full rounded-xl bg-surface-inset px-3.5 py-2.5 text-sm text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 transition-colors focus:bg-surface-elevated focus:outline-none focus:ring-2 focus:ring-cyan-500/30"
             placeholder="Target tech stack, port ranges, deployment topology..."
             value={formData.description || ""}
             onChange={(e) => setFormData({ ...formData, description: e.target.value })}
@@ -124,8 +124,8 @@ export function TargetCreatePage() {
         />
 
         {createMutation.isError && (
-          <div className="rounded-xl bg-rose-500/10 p-3 text-xs text-rose-300 flex items-center gap-2">
-            <AlertCircle className="h-4 w-4 shrink-0 text-rose-400" />
+          <div className="rounded-xl bg-rose-500/10 p-3 text-xs text-rose-700 dark:text-rose-300 flex items-center gap-2">
+            <AlertCircle className="h-4 w-4 shrink-0 text-rose-600 dark:text-rose-400" />
             <span>{createMutation.error?.message || "Failed to create target."}</span>
           </div>
         )}

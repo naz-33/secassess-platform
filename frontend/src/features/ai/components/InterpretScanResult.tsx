@@ -64,10 +64,10 @@ export function InterpretScanResult({ analysis, assessmentId }: InterpretScanRes
     <AIResultFrame analysis={analysis} title="AI Scan Interpretation">
       {/* Plain text summary */}
       <div className="space-y-1.5 bg-surface-inset p-4 rounded-xl">
-        <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-400">
+        <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400">
           Technical Summary
         </h3>
-        <p className="text-xs text-slate-200 whitespace-pre-wrap leading-relaxed font-sans">
+        <p className="text-xs text-slate-800 dark:text-slate-200 whitespace-pre-wrap leading-relaxed font-sans">
           {summary}
         </p>
       </div>
@@ -75,14 +75,14 @@ export function InterpretScanResult({ analysis, assessmentId }: InterpretScanRes
       {/* Key Observations with cited evidence links */}
       {keyObservations.length > 0 && (
         <div className="space-y-2">
-          <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-400">
+          <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400">
             Key Observations ({keyObservations.length})
           </h3>
           <div className="space-y-2">
             {keyObservations.map((obs, i) => (
               <div key={i} className="p-3.5 rounded-xl bg-surface-inset text-xs space-y-1">
-                <p className="font-semibold text-slate-100">{obs.observation}</p>
-                <p className="text-slate-400 text-[11px]">{obs.why_it_matters}</p>
+                <p className="font-semibold text-slate-900 dark:text-slate-100">{obs.observation}</p>
+                <p className="text-slate-600 dark:text-slate-400 text-[11px]">{obs.why_it_matters}</p>
                 {obs.evidence_ids && obs.evidence_ids.length > 0 && (
                   <div className="flex flex-wrap items-center gap-1.5 pt-1">
                     <span className="text-[10px] text-slate-500 uppercase font-mono">Cited Evidence:</span>
@@ -90,7 +90,7 @@ export function InterpretScanResult({ analysis, assessmentId }: InterpretScanRes
                       <a
                         key={eid}
                         href={`#evidence-${eid}`}
-                        className="text-[10px] font-mono text-cyan-400 hover:text-cyan-300 hover:underline bg-surface-elevated px-1.5 py-0.5 rounded-md"
+                        className="text-[10px] font-mono text-cyan-700 hover:text-cyan-800 dark:text-cyan-400 dark:hover:text-cyan-300 hover:underline bg-surface-elevated px-1.5 py-0.5 rounded-md"
                       >
                         {eid.slice(0, 8)}
                       </a>
@@ -106,7 +106,7 @@ export function InterpretScanResult({ analysis, assessmentId }: InterpretScanRes
       {/* Suggested Candidate Findings */}
       <div className="space-y-2.5 pt-2">
         <div className="flex items-center justify-between">
-          <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-400">
+          <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400">
             Suggested Candidate Findings ({candidateFindings.length})
           </h3>
           <span className="text-[10px] text-slate-500">
@@ -119,7 +119,7 @@ export function InterpretScanResult({ analysis, assessmentId }: InterpretScanRes
         )}
 
         {candidateFindings.length === 0 ? (
-          <p className="text-xs text-slate-400 italic py-2">No candidate findings suggested by AI.</p>
+          <p className="text-xs text-slate-600 dark:text-slate-400 italic py-2">No candidate findings suggested by AI.</p>
         ) : (
           <div className="space-y-3">
             {candidateFindings.map((cf, idx) => {
@@ -133,10 +133,10 @@ export function InterpretScanResult({ analysis, assessmentId }: InterpretScanRes
                   <div className="flex flex-wrap items-start justify-between gap-2">
                     <div>
                       <div className="flex items-center gap-2">
-                        <span className="font-semibold text-xs text-slate-100">{cf.title}</span>
+                        <span className="font-semibold text-xs text-slate-900 dark:text-slate-100">{cf.title}</span>
                         <SeverityBadge severity={cf.suggested_severity} isAdvisory />
                       </div>
-                      <span className="text-[11px] text-slate-400 font-mono mt-0.5 block">
+                      <span className="text-[11px] text-slate-600 dark:text-slate-400 font-mono mt-0.5 block">
                         Category: {cf.category} {cf.wstg_id && `• WSTG: ${cf.wstg_id}`}
                       </span>
                       <span className="text-[10px] text-slate-500 mt-1 block">
@@ -146,12 +146,12 @@ export function InterpretScanResult({ analysis, assessmentId }: InterpretScanRes
 
                     <RequireRole roles={["admin", "assessor"]}>
                       {promotedFindingId ? (
-                        <div className="flex items-center gap-1.5 text-xs text-emerald-400 font-medium">
+                        <div className="flex items-center gap-1.5 text-xs text-emerald-700 dark:text-emerald-400 font-medium">
                           <CheckCircle2 className="h-4 w-4 shrink-0" />
                           <span>Created as unverified finding:</span>
                           <Link
                             to={`/assessments/${assessmentId}/findings/${promotedFindingId}`}
-                            className="font-mono underline text-cyan-400 hover:text-cyan-300 ml-1"
+                            className="font-mono underline text-cyan-700 hover:text-cyan-800 dark:text-cyan-400 dark:hover:text-cyan-300 ml-1"
                           >
                             View Finding
                           </Link>
@@ -172,19 +172,19 @@ export function InterpretScanResult({ analysis, assessmentId }: InterpretScanRes
                     </RequireRole>
                   </div>
 
-                  <p className="text-xs text-slate-300 whitespace-pre-wrap font-sans">
+                  <p className="text-xs text-slate-700 dark:text-slate-300 whitespace-pre-wrap font-sans">
                     {cf.explanation || cf.description}
                   </p>
 
                   {cf.evidence_excerpt && (
-                    <blockquote className="border-l-2 border-cyan-700 pl-3 text-xs text-cyan-200/90 whitespace-pre-wrap font-mono">
+                    <blockquote className="border-l-2 border-cyan-600 dark:border-cyan-700 pl-3 text-xs text-cyan-800 dark:text-cyan-200/90 whitespace-pre-wrap font-mono">
                       Evidence excerpt: {cf.evidence_excerpt}
                     </blockquote>
                   )}
 
                   {(cf.recommended_fix || cf.remediation) && (
-                    <div className="p-3 rounded-lg bg-surface-elevated text-xs text-slate-300">
-                      <span className="text-[10px] uppercase font-semibold text-slate-400 block mb-0.5">
+                    <div className="p-3 rounded-lg bg-surface-elevated text-xs text-slate-700 dark:text-slate-300">
+                      <span className="text-[10px] uppercase font-semibold text-slate-500 dark:text-slate-400 block mb-0.5">
                         Suggested Remediation:
                       </span>
                       <p className="whitespace-pre-wrap font-sans">{cf.recommended_fix || cf.remediation}</p>
@@ -198,7 +198,7 @@ export function InterpretScanResult({ analysis, assessmentId }: InterpretScanRes
                         <a
                           key={eid}
                           href={`#evidence-${eid}`}
-                          className="font-mono text-cyan-400 hover:underline text-[10px] bg-surface-elevated px-1.5 py-0.5 rounded-md"
+                          className="font-mono text-cyan-700 dark:text-cyan-400 hover:underline text-[10px] bg-surface-elevated px-1.5 py-0.5 rounded-md"
                         >
                           {eid.slice(0, 8)}
                         </a>

@@ -96,11 +96,11 @@ export function AssessmentDashboardView({ assessmentId, onNavigateTab }: Assessm
       {unverifiedCount > 0 && (
         <div
           role="alert"
-          className="rounded-xl border-l-4 border-amber-400 bg-amber-500/10 px-4 py-3 text-amber-100 flex items-center gap-3"
+          className="rounded-xl border-l-4 border-amber-500 dark:border-amber-400 bg-amber-500/10 px-4 py-3 text-amber-900 dark:text-amber-100 flex items-center gap-3"
         >
-          <AlertTriangle className="h-5 w-5 text-amber-400 shrink-0" />
+          <AlertTriangle className="h-5 w-5 text-amber-600 dark:text-amber-400 shrink-0" />
           <div className="text-sm">
-            <span className="font-semibold text-amber-300">
+            <span className="font-semibold text-amber-800 dark:text-amber-300">
               {unverifiedCount} {unverifiedCount === 1 ? "finding has" : "findings have"} not been verified.
             </span>{" "}
             They are not confirmed vulnerabilities. Verification by an authorized assessor is required before inclusion in official reports.
@@ -111,48 +111,48 @@ export function AssessmentDashboardView({ assessmentId, onNavigateTab }: Assessm
       {/* b) Stat row */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
         <div className="rounded-xl bg-surface p-4">
-          <span className="text-xs font-semibold uppercase tracking-wider text-slate-400">
+          <span className="text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400">
             Total Findings
           </span>
-          <p className="text-2xl font-extrabold text-white mt-1.5 tabular-nums">{totalFindings}</p>
-          <span className="text-xs text-slate-400 mt-0.5 block">Candidate + Confirmed</span>
+          <p className="text-2xl font-extrabold text-slate-900 dark:text-white mt-1.5 tabular-nums">{totalFindings}</p>
+          <span className="text-xs text-slate-600 dark:text-slate-400 mt-0.5 block">Candidate + Confirmed</span>
         </div>
 
         <div className="rounded-xl bg-surface p-4">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold uppercase tracking-wider text-slate-400">
+            <span className="text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400">
               Confirmed
             </span>
-            <CheckCircle2 className="h-4 w-4 text-emerald-400" />
+            <CheckCircle2 className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
           </div>
-          <p className="text-2xl font-extrabold text-emerald-400 mt-1.5 tabular-nums">{confirmedCount}</p>
-          <span className="text-xs text-slate-400 mt-0.5 block">Official vulnerabilities</span>
+          <p className="text-2xl font-extrabold text-emerald-600 dark:text-emerald-400 mt-1.5 tabular-nums">{confirmedCount}</p>
+          <span className="text-xs text-slate-600 dark:text-slate-400 mt-0.5 block">Official vulnerabilities</span>
         </div>
 
         <div className="rounded-xl bg-surface p-4">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold uppercase tracking-wider text-slate-400">
+            <span className="text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400">
               Unverified
             </span>
-            <Clock className="h-4 w-4 text-amber-400" />
+            <Clock className="h-4 w-4 text-amber-600 dark:text-amber-400" />
           </div>
-          <p className="text-2xl font-extrabold text-amber-400 mt-1.5 tabular-nums">{unverifiedCount}</p>
-          <span className="text-xs text-slate-400 mt-0.5 block">Pending review</span>
+          <p className="text-2xl font-extrabold text-amber-600 dark:text-amber-400 mt-1.5 tabular-nums">{unverifiedCount}</p>
+          <span className="text-xs text-slate-600 dark:text-slate-400 mt-0.5 block">Pending review</span>
         </div>
 
         <div className="rounded-xl bg-surface p-4">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold uppercase tracking-wider text-slate-400">
+            <span className="text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400">
               Verification
             </span>
-            <span className="text-sm font-bold text-cyan-400 tabular-nums">{progressPercent}%</span>
+            <span className="text-sm font-bold text-cyan-700 dark:text-cyan-400 tabular-nums">{progressPercent}%</span>
           </div>
-          <p className="text-sm font-semibold text-slate-200 mt-2 tabular-nums">
+          <p className="text-sm font-semibold text-slate-800 dark:text-slate-200 mt-2 tabular-nums">
             {confirmedCount} of {totalFindings} verified
           </p>
           <div className="w-full bg-surface-inset rounded-full h-2 mt-2 overflow-hidden">
             <div
-              className="bg-cyan-400 h-2 rounded-full transition-all duration-300"
+              className="bg-cyan-600 dark:bg-cyan-400 h-2 rounded-full transition-all duration-300"
               style={{ width: `${progressPercent}%` }}
             />
           </div>
@@ -176,14 +176,14 @@ export function AssessmentDashboardView({ assessmentId, onNavigateTab }: Assessm
           <div className="space-y-2">
             <div className="flex items-center justify-between">
               <div className="flex items-center space-x-2">
-                <Server className="h-4 w-4 text-cyan-400" />
-                <h3 className="text-sm font-bold text-white">Coverage</h3>
+                <Server className="h-4 w-4 text-cyan-600 dark:text-cyan-400" />
+                <h3 className="text-sm font-bold text-slate-900 dark:text-white">Coverage</h3>
               </div>
-              <span className="text-xs font-mono bg-surface-elevated px-2 py-0.5 rounded text-slate-300 tabular-nums">
+              <span className="text-xs font-mono bg-surface-elevated px-2 py-0.5 rounded text-slate-700 dark:text-slate-300 tabular-nums">
                 {assets.total} assets
               </span>
             </div>
-            <p className="text-xs text-slate-300 tabular-nums">
+            <p className="text-xs text-slate-700 dark:text-slate-300 tabular-nums">
               {hosts} {hosts === 1 ? "host" : "hosts"} · {ports} {ports === 1 ? "port" : "ports"} ·{" "}
               {services} {services === 1 ? "service" : "services"} · {endpoints}{" "}
               {endpoints === 1 ? "endpoint" : "endpoints"}
@@ -193,7 +193,7 @@ export function AssessmentDashboardView({ assessmentId, onNavigateTab }: Assessm
             <button
               type="button"
               onClick={() => onNavigateTab("assets")}
-              className="text-xs font-medium text-cyan-400 hover:text-cyan-300 inline-flex items-center space-x-1 w-fit"
+              className="text-xs font-medium text-cyan-700 hover:text-cyan-800 dark:text-cyan-400 dark:hover:text-cyan-300 inline-flex items-center space-x-1 w-fit"
             >
               <span>Explore all assets</span>
               <ArrowRight className="h-3.5 w-3.5" />
@@ -206,10 +206,10 @@ export function AssessmentDashboardView({ assessmentId, onNavigateTab }: Assessm
           <div className="space-y-2">
             <div className="flex items-center justify-between">
               <div className="flex items-center space-x-2">
-                <Radar className="h-4 w-4 text-cyan-400" />
-                <h3 className="text-sm font-bold text-white">Scans</h3>
+                <Radar className="h-4 w-4 text-cyan-600 dark:text-cyan-400" />
+                <h3 className="text-sm font-bold text-slate-900 dark:text-white">Scans</h3>
               </div>
-              <span className="text-xs text-slate-300 tabular-nums">
+              <span className="text-xs text-slate-700 dark:text-slate-300 tabular-nums">
                 {completedScans} completed, {failedScans} failed
               </span>
             </div>
@@ -221,12 +221,12 @@ export function AssessmentDashboardView({ assessmentId, onNavigateTab }: Assessm
                     key={tool}
                     className={`inline-flex items-center gap-1 rounded px-2 py-0.5 text-[11px] font-mono tabular-nums ${
                       count === 0
-                        ? "bg-amber-500/10 text-amber-300/80"
-                        : "bg-surface-elevated text-slate-200"
+                        ? "bg-amber-500/10 text-amber-800 dark:text-amber-300/80"
+                        : "bg-surface-elevated text-slate-800 dark:text-slate-200"
                     }`}
                   >
                     <span>{tool}</span>
-                    <span className={count === 0 ? "text-amber-400/80" : "text-cyan-400"}>
+                    <span className={count === 0 ? "text-amber-700 dark:text-amber-400/80" : "text-cyan-700 dark:text-cyan-400"}>
                       {count}
                     </span>
                   </span>
@@ -238,7 +238,7 @@ export function AssessmentDashboardView({ assessmentId, onNavigateTab }: Assessm
             <button
               type="button"
               onClick={() => onNavigateTab("scans")}
-              className="text-xs font-medium text-cyan-400 hover:text-cyan-300 inline-flex items-center space-x-1 w-fit"
+              className="text-xs font-medium text-cyan-700 hover:text-cyan-800 dark:text-cyan-400 dark:hover:text-cyan-300 inline-flex items-center space-x-1 w-fit"
             >
               <span>View scan logs</span>
               <ArrowRight className="h-3.5 w-3.5" />
@@ -251,8 +251,8 @@ export function AssessmentDashboardView({ assessmentId, onNavigateTab }: Assessm
           <div className="space-y-2">
             <div className="flex items-center justify-between">
               <div className="flex items-center space-x-2">
-                <Sparkles className="h-4 w-4 text-cyan-400" />
-                <h3 className="text-sm font-bold text-white">Next steps</h3>
+                <Sparkles className="h-4 w-4 text-cyan-600 dark:text-cyan-400" />
+                <h3 className="text-sm font-bold text-slate-900 dark:text-white">Next steps</h3>
               </div>
               {reports && (
                 <Badge variant={reports.status === "completed" ? "success" : "info"}>
@@ -260,22 +260,22 @@ export function AssessmentDashboardView({ assessmentId, onNavigateTab }: Assessm
                 </Badge>
               )}
             </div>
-            <div className="space-y-1 text-xs text-slate-300">
+            <div className="space-y-1 text-xs text-slate-700 dark:text-slate-300">
               <div className="flex justify-between">
-                <span className="text-slate-400">Analyses run</span>
-                <span className="font-semibold text-slate-200 tabular-nums">
+                <span className="text-slate-600 dark:text-slate-400">Analyses run</span>
+                <span className="font-semibold text-slate-900 dark:text-slate-200 tabular-nums">
                   {ai.total} ({ai.approved_count} approved)
                 </span>
               </div>
               <div className="flex justify-between">
-                <span className="text-slate-400">Executive summary ready</span>
-                <span className="font-semibold text-slate-200">
+                <span className="text-slate-600 dark:text-slate-400">Executive summary ready</span>
+                <span className="font-semibold text-slate-900 dark:text-slate-200">
                   {ai.has_approved_executive_summary ? "Yes" : "No"}
                 </span>
               </div>
               <div className="flex justify-between">
-                <span className="text-slate-400">Report status</span>
-                <span className="font-semibold text-slate-200">
+                <span className="text-slate-600 dark:text-slate-400">Report status</span>
+                <span className="font-semibold text-slate-900 dark:text-slate-200">
                   {reports ? formatSentenceCase(reports.status) : "No report yet"}
                 </span>
               </div>
@@ -286,7 +286,7 @@ export function AssessmentDashboardView({ assessmentId, onNavigateTab }: Assessm
               <button
                 type="button"
                 onClick={() => onNavigateTab("reports")}
-                className="text-xs font-medium text-cyan-400 hover:text-cyan-300 inline-flex items-center space-x-1 w-fit"
+                className="text-xs font-medium text-cyan-700 hover:text-cyan-800 dark:text-cyan-400 dark:hover:text-cyan-300 inline-flex items-center space-x-1 w-fit"
               >
                 <span>Generate report</span>
                 <ArrowRight className="h-3.5 w-3.5" />
@@ -300,13 +300,13 @@ export function AssessmentDashboardView({ assessmentId, onNavigateTab }: Assessm
       <div className="rounded-xl bg-surface p-4 space-y-2">
         <div className="flex items-center justify-between">
           <div className="flex items-center space-x-2">
-            <Activity className="h-4 w-4 text-cyan-400" />
-            <h3 className="text-sm font-bold text-white">Recent Assessment Activity</h3>
+            <Activity className="h-4 w-4 text-cyan-600 dark:text-cyan-400" />
+            <h3 className="text-sm font-bold text-slate-900 dark:text-white">Recent Assessment Activity</h3>
           </div>
           <RequireRole roles={["admin"]}>
             <Link
               to="/audit"
-              className="text-xs font-medium text-cyan-400 hover:text-cyan-300 inline-flex items-center space-x-1"
+              className="text-xs font-medium text-cyan-700 hover:text-cyan-800 dark:text-cyan-400 dark:hover:text-cyan-300 inline-flex items-center space-x-1"
             >
               <span>View all</span>
               <ArrowRight className="h-3.5 w-3.5" />
@@ -315,7 +315,7 @@ export function AssessmentDashboardView({ assessmentId, onNavigateTab }: Assessm
         </div>
 
         {recent_activity && recent_activity.length > 0 ? (
-          <div className="divide-y divide-white/[0.04] text-xs">
+          <div className="divide-y divide-slate-200/80 dark:divide-white/[0.04] text-xs">
             {recent_activity.slice(0, 3).map((act) => {
               const actorLabel = act.user_id
                 ? userMap.get(act.user_id) || `user ${act.user_id.slice(0, 8)}`
@@ -323,9 +323,9 @@ export function AssessmentDashboardView({ assessmentId, onNavigateTab }: Assessm
               return (
                 <div key={act.id} className="py-2 flex items-center justify-between gap-2">
                   <div className="truncate">
-                    <span className="font-mono text-cyan-400 font-medium">{act.action}</span>
+                    <span className="font-mono text-cyan-700 dark:text-cyan-400 font-medium">{act.action}</span>
                     {actorLabel && (
-                      <span className="text-slate-400 ml-2">by {actorLabel}</span>
+                      <span className="text-slate-600 dark:text-slate-400 ml-2">by {actorLabel}</span>
                     )}
                   </div>
                   <span className="text-slate-500 font-mono text-[11px] shrink-0">

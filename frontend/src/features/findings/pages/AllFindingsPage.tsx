@@ -103,8 +103,8 @@ export function AllFindingsPage() {
       {/* Page Header */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div className="space-y-1">
-          <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">Findings & Verification</h1>
-          <p className="text-xs sm:text-sm text-slate-400">
+          <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">Findings & Verification</h1>
+          <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400">
             Track unverified candidate findings, triage vulnerability severities, and record verified results.
           </p>
         </div>
@@ -119,8 +119,8 @@ export function AllFindingsPage() {
           onClick={() => setActiveTab("assessments")}
           className={`flex items-center space-x-2 rounded-lg py-2 px-4 text-sm font-medium transition-colors ${
             activeTab === "assessments"
-              ? "bg-cyan-500 text-slate-950 font-semibold"
-              : "text-slate-300 hover:bg-surface-elevated hover:text-white"
+              ? "bg-cyan-600 text-white dark:bg-cyan-500 dark:text-slate-950 font-semibold"
+              : "text-slate-700 hover:bg-surface-elevated hover:text-slate-900 dark:text-slate-300 dark:hover:text-white"
           }`}
         >
           <Layers className="h-4 w-4" />
@@ -131,8 +131,8 @@ export function AllFindingsPage() {
           onClick={() => setActiveTab("all")}
           className={`flex items-center space-x-2 rounded-lg py-2 px-4 text-sm font-medium transition-colors ${
             activeTab === "all"
-              ? "bg-cyan-500 text-slate-950 font-semibold"
-              : "text-slate-300 hover:bg-surface-elevated hover:text-white"
+              ? "bg-cyan-600 text-white dark:bg-cyan-500 dark:text-slate-950 font-semibold"
+              : "text-slate-700 hover:bg-surface-elevated hover:text-slate-900 dark:text-slate-300 dark:hover:text-white"
           }`}
         >
           <Terminal className="h-4 w-4" />
@@ -144,7 +144,7 @@ export function AllFindingsPage() {
       {activeTab === "assessments" && (
         <div className="space-y-4">
           <div className="flex items-center justify-between">
-            <h2 className="text-sm font-semibold text-slate-100">
+            <h2 className="text-sm font-semibold text-slate-900 dark:text-slate-100">
               Assessments with Unverified & Confirmed Finding Counts
             </h2>
           </div>
@@ -158,7 +158,7 @@ export function AllFindingsPage() {
             <div className="rounded-2xl bg-surface overflow-hidden">
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-xs">
-                  <thead className="bg-surface-inset text-slate-400">
+                  <thead className="bg-surface-inset text-slate-600 dark:text-slate-400">
                     <tr>
                       <th className="py-3.5 px-4 font-semibold uppercase tracking-wider">Assessment</th>
                       <th className="py-3.5 px-4 font-semibold uppercase tracking-wider">Status</th>
@@ -176,15 +176,15 @@ export function AllFindingsPage() {
                       </th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-white/[0.04] text-slate-300">
+                  <tbody className="divide-y divide-slate-200/80 dark:divide-white/[0.04] text-slate-700 dark:text-slate-300">
                     {(assessments || []).map((a: AssessmentRead) => {
                       const counts = countsPerAssessment[a.id] || { unverified: 0, confirmed: 0, total: 0 };
                       return (
                         <tr key={a.id} className="hover:bg-surface-elevated/60 transition-colors">
-                          <td className="py-3 px-4 font-medium text-slate-100">
+                          <td className="py-3 px-4 font-medium text-slate-900 dark:text-slate-100">
                             <Link
                               to={`/assessments/${a.id}?tab=findings`}
-                              className="font-semibold hover:text-cyan-400 hover:underline"
+                              className="font-semibold hover:text-cyan-700 dark:hover:text-cyan-400 hover:underline"
                             >
                               {a.name}
                             </Link>
@@ -199,31 +199,31 @@ export function AllFindingsPage() {
                           </td>
                           <td className="py-3 px-4 text-right">
                             {counts.unverified > 0 ? (
-                              <span className="inline-flex items-center space-x-1 font-mono text-amber-300 bg-amber-500/20 px-2 py-0.5 rounded-md">
+                              <span className="inline-flex items-center space-x-1 font-mono text-amber-800 dark:text-amber-300 bg-amber-500/20 px-2 py-0.5 rounded-md">
                                 <Clock className="h-3 w-3 mr-1" />
                                 {counts.unverified} unverified
                               </span>
                             ) : (
-                              <span className="font-mono text-slate-500">0</span>
+                              <span className="font-mono text-slate-400 dark:text-slate-500">0</span>
                             )}
                           </td>
                           <td className="py-3 px-4 text-right">
                             {counts.confirmed > 0 ? (
-                              <span className="inline-flex items-center space-x-1 font-mono text-emerald-300 bg-emerald-500/20 px-2 py-0.5 rounded-md">
+                              <span className="inline-flex items-center space-x-1 font-mono text-emerald-800 dark:text-emerald-300 bg-emerald-500/20 px-2 py-0.5 rounded-md">
                                 <CheckCircle2 className="h-3 w-3 mr-1" />
                                 {counts.confirmed} confirmed
                               </span>
                             ) : (
-                              <span className="font-mono text-slate-500">0</span>
+                              <span className="font-mono text-slate-400 dark:text-slate-500">0</span>
                             )}
                           </td>
-                          <td className="py-3 px-4 text-right font-mono font-medium text-slate-200">
+                          <td className="py-3 px-4 text-right font-mono font-medium text-slate-900 dark:text-slate-200">
                             {counts.total}
                           </td>
                           <td className="py-3 px-4 text-right">
                             <Link
                               to={`/assessments/${a.id}?tab=findings`}
-                              className="inline-flex items-center text-cyan-400 hover:text-cyan-300 font-medium"
+                              className="inline-flex items-center text-cyan-700 hover:text-cyan-800 dark:text-cyan-400 dark:hover:text-cyan-300 font-medium"
                             >
                               <span>View Findings</span>
                               <ArrowRight className="h-3.5 w-3.5 ml-1" />
