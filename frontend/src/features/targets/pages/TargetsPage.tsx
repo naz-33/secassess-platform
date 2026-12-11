@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { Plus, Search, ShieldCheck, ExternalLink, Trash2 } from "lucide-react";
+import { Plus, Search, ExternalLink, Trash2 } from "lucide-react";
 import { useTargets, useDeleteTarget } from "../hooks";
 import { Button } from "../../../components/Button";
 import { Badge } from "../../../components/Badge";
@@ -42,15 +42,6 @@ export function TargetsPage() {
             </Button>
           </Link>
         </RequireRole>
-      </div>
-
-      <div className="flex items-start gap-2.5 rounded-md border border-amber-700/60 bg-amber-950/15 p-3 text-xs leading-relaxed text-amber-100/80 shadow-none">
-        <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-amber-400" />
-        <div className="min-w-0">
-          <span className="font-semibold text-amber-300">Authorized Testing Boundary Notice:</span>{" "}
-          Only configure instructor-approved testing targets (e.g. synthetic local environments, designated test ranges).
-          Do not target public domain endpoints or unauthorized production servers.
-        </div>
       </div>
 
       {/* Filter Toolbar */}
