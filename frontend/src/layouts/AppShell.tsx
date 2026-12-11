@@ -17,6 +17,18 @@ import { Badge } from "../components/Badge";
 import { RequireRole } from "../auth/RequireRole";
 import { AIStatusIndicator } from "../features/ai/components/AIStatusIndicator";
 
+function getInitials(name?: string | null): string {
+  const parts = (name ?? "").trim().split(/\s+/).filter(Boolean);
+  if (parts.length === 0) return "U";
+  if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+  return `${parts[0][0]}${parts[parts.length - 1][0]}`.toUpperCase();
+}
+
+function formatRole(role?: string | null): string {
+  const value = (role || "viewer").trim();
+  return value.charAt(0).toUpperCase() + value.slice(1).toLowerCase();
+}
+
 export function AppShell() {
   const { user, role, logout } = useAuth();
   const location = useLocation();
@@ -47,37 +59,57 @@ export function AppShell() {
   };
 
   return (
-    <div className="flex h-screen bg-canvas text-slate-100 overflow-hidden">
+    <div className="flex h-dvh w-full bg-canvas text-slate-100 overflow-hidden box-border">
       {/* Sidebar for Desktop */}
-      <aside className="hidden md:flex md:w-64 md:flex-col md:inset-y-0 bg-surface">
-        <div className="flex flex-col flex-1 min-h-0">
-          {/* Logo / Header */}
-          <div className="flex items-center h-16 shrink-0 px-5">
-            <div className="flex items-center space-x-3">
-              <img
-                src="/prism-logo.png"
-                alt="PRISM"
-                className="h-9 w-9 object-contain"
-              />
-              <div>
-                <span className="font-extrabold text-lg tracking-tight text-white block leading-none">
-                  PRISM
-                </span>
-                <span className="text-[11px] font-medium text-slate-400">
-                  Security Workbench
-                </span>
-              </div>
-            </div>
+      <aside className="hidden md:flex md:w-64 md:flex-col h-full bg-surface box-border shrink-0">
+        {/* Logo / Header */}
+        <div className="flex items-center h-14 shrink-0 px-3">
+          <div className="flex items-center gap-3 px-3.5">
+            <img
+              src="/prism-logo.png"
+              alt="PRISM"
+              className="h-10 w-10 object-contain shrink-0"
+            />
+            <span className="font-extrabold text-lg tracking-tight text-white leading-none">
+              PRISM
+            </span>
+          </div>
+        </div>
+
+        {/* Navigation Links */}
+        <nav className="flex-1 min-h-0 overflow-y-auto px-3 py-3">
+          <span className="block px-3.5 text-xs font-semibold text-slate-400">
+            Workspace
+          </span>
+          <div className="mt-1.5 space-y-1">
+            {navItems.map((item) => {
+              const isActive = location.pathname.startsWith(item.path);
+              return (
+                <Link
+                  key={item.path}
+                  to={item.path}
+                  className={`flex items-center justify-between px-3.5 py-2.5 text-sm rounded-lg transition-colors ${isActive
+                      ? "bg-cyan-500/15 text-cyan-300 font-semibold border-l-[3px] border-cyan-400"
+                      : "text-slate-300 font-medium hover:bg-surface-elevated hover:text-white"
+                    }`}
+                >
+                  <div className="flex items-center space-x-3">
+                    {item.icon}
+                    <span>{item.label}</span>
+                  </div>
+                </Link>
+              );
+            })}
           </div>
 
-          {/* Navigation Links */}
-          <div className="flex-1 flex flex-col justify-between overflow-y-auto px-3 py-5">
-            <nav className="space-y-1">
-              <span className="px-3.5 text-xs font-semibold uppercase tracking-wider text-slate-500">
-                Workspace
+          {/* Admin Placeholders */}
+          <RequireRole roles={["admin"]}>
+            <div className="mt-3 pt-3 border-t border-slate-800/80">
+              <span className="block px-3.5 text-xs font-semibold text-slate-400">
+                Administration
               </span>
-              <div className="mt-2.5 space-y-1">
-                {navItems.map((item) => {
+              <div className="mt-1.5 space-y-1">
+                {adminNavItems.map((item) => {
                   const isActive = location.pathname.startsWith(item.path);
                   return (
                     <Link
@@ -96,54 +128,39 @@ export function AppShell() {
                   );
                 })}
               </div>
-
-              {/* Admin Placeholders */}
-              <RequireRole roles={["admin"]}>
-                <div className="pt-7">
-                  <span className="px-3.5 text-xs font-semibold uppercase tracking-wider text-slate-500">
-                    Administration
-                  </span>
-                  <div className="mt-2.5 space-y-1">
-                    {adminNavItems.map((item) => {
-                      const isActive = location.pathname.startsWith(item.path);
-                      return (
-                        <Link
-                          key={item.path}
-                          to={item.path}
-                          className={`flex items-center justify-between px-3.5 py-2.5 text-sm rounded-lg transition-colors ${isActive
-                              ? "bg-cyan-500/15 text-cyan-300 font-semibold border-l-[3px] border-cyan-400"
-                              : "text-slate-300 font-medium hover:bg-surface-elevated hover:text-white"
-                            }`}
-                        >
-                          <div className="flex items-center space-x-3">
-                            {item.icon}
-                            <span>{item.label}</span>
-                          </div>
-                        </Link>
-                      );
-                    })}
-                  </div>
-                </div>
-              </RequireRole>
-            </nav>
-
-            {/* Bottom User Profile */}
-            <div className="pt-4 mt-4 rounded-xl bg-surface-inset p-3.5 space-y-2.5">
-              <p className="text-sm font-semibold text-slate-100 truncate">{user?.name || "User"}</p>
-              <div className="flex items-center justify-between">
-                <Badge variant={getRoleBadgeVariant(role)} size="sm">
-                  {role?.toUpperCase() || "VIEWER"}
-                </Badge>
-                <button
-                  onClick={logout}
-                  className="text-slate-400 hover:text-rose-400 text-xs font-medium flex items-center space-x-1.5 transition-colors"
-                  title="Sign out"
-                >
-                  <LogOut className="h-3.5 w-3.5" />
-                  <span>Sign Out</span>
-                </button>
-              </div>
             </div>
+          </RequireRole>
+        </nav>
+
+        {/* Bottom User Profile */}
+        <div className="shrink-0 mx-3 mb-3 rounded-xl bg-surface-inset px-3 py-2.5">
+          <div className="flex items-center gap-2.5 min-w-0">
+            <div
+              className="h-8 w-8 rounded-full bg-cyan-500/15 text-cyan-300 border border-cyan-500/30 flex items-center justify-center text-xs font-semibold shrink-0 select-none"
+              aria-hidden="true"
+            >
+              {getInitials(user?.name)}
+            </div>
+            <div className="min-w-0 flex-1">
+              <p
+                className="text-sm font-semibold text-slate-100 leading-snug break-words"
+                title={user?.name || "User"}
+              >
+                {user?.name || "User"}
+              </p>
+              <p className="text-xs text-slate-400 truncate">
+                {formatRole(role)}
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={logout}
+              aria-label="Sign out"
+              title="Sign out"
+              className="shrink-0 p-1.5 rounded-lg text-slate-400 hover:text-rose-400 hover:bg-surface-elevated/60 transition-colors"
+            >
+              <LogOut className="h-4 w-4" />
+            </button>
           </div>
         </div>
       </aside>
