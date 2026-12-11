@@ -4,6 +4,7 @@ import { Lock, AlertCircle, Clock, Eye, EyeOff } from "lucide-react";
 import { useAuth } from "../../../auth";
 import { Button } from "../../../components/Button";
 import { Input } from "../../../components/Input";
+import { PrismBrand } from "../../../components/PrismBrand";
 import { ApiError } from "../../../api/client";
 
 const PRISM_PILLARS = [
@@ -99,22 +100,7 @@ export function LoginPage() {
       {/* Left Brand & Capabilities Column (Flat Tonal Canvas) */}
       <section className="lg:col-span-7 flex flex-col justify-between p-8 sm:p-12 lg:p-16">
         <div className="flex items-center justify-between">
-          <div className="flex items-center space-x-3">
-            <img
-              src="/prism-logo.png"
-              alt=""
-              aria-hidden="true"
-              className="h-11 w-11 object-contain"
-            />
-            <div>
-              <span className="block text-xl font-extrabold tracking-tight text-white leading-none">
-                PRISM
-              </span>
-              <span className="text-xs font-medium text-slate-400">
-                Security Assessment Platform
-              </span>
-            </div>
-          </div>
+          <PrismBrand size="lg" subtitle="Security Assessment Platform" />
 
           <span className="hidden sm:inline-flex items-center gap-2 rounded-md bg-surface px-3 py-1.5 text-xs font-mono text-cyan-300">
             <span className="h-2 w-2 rounded-full bg-cyan-400" />

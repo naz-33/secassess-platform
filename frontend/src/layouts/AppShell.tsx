@@ -14,6 +14,7 @@ import {
   ChevronDown,
 } from "lucide-react";
 import { useAuth } from "../auth";
+import { PrismBrand } from "../components/PrismBrand";
 import { RequireRole } from "../auth/RequireRole";
 import { AIStatusIndicator } from "../features/ai/components/AIStatusIndicator";
 
@@ -81,17 +82,10 @@ export function AppShell() {
       {/* Sidebar for Desktop */}
       <aside className="hidden md:flex md:w-64 md:flex-col h-full bg-surface box-border shrink-0">
         {/* Logo / Header */}
-        <div className="flex items-center h-14 shrink-0 px-3">
-          <div className="flex items-center gap-3 px-3.5">
-            <img
-              src="/prism-logo.png"
-              alt="PRISM"
-              className="h-10 w-10 object-contain shrink-0"
-            />
-            <span className="font-extrabold text-lg tracking-tight text-white leading-none">
-              PRISM
-            </span>
-          </div>
+        <div className="flex items-center h-16 shrink-0 px-3">
+          <Link to="/dashboard" className="px-3.5 py-1.5 rounded-lg hover:bg-surface-elevated/60 transition-colors">
+            <PrismBrand size="sm" />
+          </Link>
         </div>
 
         {/* Navigation Links */}
