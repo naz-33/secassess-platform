@@ -8,7 +8,7 @@ from app.core.database import get_db
 from app.core.deps import get_current_user, require_roles
 from app.core.exceptions import NotFoundException
 from app.modules.auth import User
-from app.modules.assessments.schemas import AssessmentCreate, AssessmentRead
+from app.modules.assessments.schemas import AssessmentCreate, AssessmentRead, AssessmentUpdate
 from app.modules.assessments.service import AssessmentService
 from app.modules.scans import ScanService, ScanCreate, ScanRead
 from app.modules.recon import ReconService
@@ -63,6 +63,22 @@ def get_assessment(
     if not assessment:
         raise NotFoundException(resource="Assessment", identifier=assessment_id)
     return assessment
+
+
+@router.patch("/{assessment_id}", response_model=AssessmentRead, status_code=status.HTTP_200_OK)
+def update_assessment_status(
+    assessment_id: uuid.UUID,
+    assessment_in: AssessmentUpdate,
+    current_user: User = Depends(require_roles("assessor", "admin")),
+    db: Session = Depends(get_db),
+) -> AssessmentRead:
+    """Transition an assessment's lifecycle status."""
+    service = AssessmentService(db)
+    return service.update_status(
+        assessment_id=assessment_id,
+        new_status=assessment_in.status,
+        user_id=current_user.id,
+    )
 
 
 @router.post("/{assessment_id}/scans", response_model=ScanRead, status_code=status.HTTP_202_ACCEPTED)

@@ -5,18 +5,25 @@ from pydantic import BaseModel, ConfigDict
 from app.modules.assessments.models import AssessmentStatus
 
 
-class AssessmentBase(BaseModel):
+class AssessmentCreate(BaseModel):
     name: str
     target_id: uuid.UUID
-    status: AssessmentStatus = AssessmentStatus.DRAFT
-
-
-class AssessmentCreate(AssessmentBase):
     created_by: Optional[uuid.UUID] = None
 
+    model_config = ConfigDict(extra="forbid")
 
-class AssessmentRead(AssessmentBase):
+
+class AssessmentUpdate(BaseModel):
+    status: AssessmentStatus
+
+    model_config = ConfigDict(extra="forbid")
+
+
+class AssessmentRead(BaseModel):
     id: uuid.UUID
+    name: str
+    target_id: uuid.UUID
+    status: AssessmentStatus
     created_by: Optional[uuid.UUID] = None
     created_at: datetime
 

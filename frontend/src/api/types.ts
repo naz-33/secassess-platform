@@ -16,8 +16,12 @@ export type ScopeItemCreate = Schemas["ScopeItemCreate"];
 export type ScopeValidationRequest = Schemas["ScopeValidationRequest"];
 export type ScopeValidationResponse = Schemas["ScopeValidationResponse"];
 
+export type AssessmentStatus = "draft" | "in_progress" | "running" | "completed" | "archived";
 export type AssessmentRead = Schemas["AssessmentRead"];
-export type AssessmentCreate = Schemas["AssessmentCreate"];
+export type AssessmentCreate = Omit<Schemas["AssessmentCreate"], "status">;
+export type AssessmentUpdate = {
+  status: AssessmentStatus;
+};
 
 export type ScanRead = Schemas["ScanRead"];
 export type ScanCreate = Schemas["ScanCreate"];

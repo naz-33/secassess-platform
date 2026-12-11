@@ -10,11 +10,11 @@ from urllib.parse import urlsplit
 from sqlalchemy.orm import Session
 
 from app.core.config import settings
-from app.core.exceptions import NotFoundException, ScopeViolationException
+from app.core.exceptions import ConflictException, NotFoundException, ScopeViolationException
 from app.modules.audit import AuditService
 from app.modules.targets import TargetService
 from app.modules.recon import ReconService
-from app.modules.assessments.service import AssessmentService
+from app.modules.assessments import AssessmentService, AssessmentStatus
 from app.modules.scans.artifacts import save_raw_artifact, to_raw_bytes
 from app.modules.scans.models import Scan, ScanStatus, ScanTool
 from app.modules.scans.repository import ScanRepository
@@ -71,10 +71,14 @@ class ScanRunner:
         Returns:
             (created_scan, adapter_instance, argv_list)
         """
-        # 1. Verify assessment exists
+        # 1. Verify assessment exists and can accept new scans
         assessment = self.assessment_service.get_assessment(assessment_id)
         if not assessment:
             raise NotFoundException("Assessment", assessment_id)
+        if assessment.status in (AssessmentStatus.COMPLETED, AssessmentStatus.ARCHIVED):
+            raise ConflictException(
+                f"Cannot start a new scan on an assessment with status '{assessment.status.value}'."
+            )
 
         # 2. Resolve adapter
         adapter = self.get_adapter(tool)
@@ -207,6 +211,7 @@ class ScanRunner:
             status=ScanStatus.PENDING,
         )
         created_scan = self.repository.create(scan)
+        self.assessment_service.start_if_draft(assessment_id, user_id=user_id)
 
         # Audit entry: scan enqueued/started
         start_detail: Dict[str, Any] = {

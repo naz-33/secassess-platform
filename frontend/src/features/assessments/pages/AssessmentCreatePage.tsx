@@ -36,7 +36,6 @@ export function AssessmentCreatePage() {
       {
         name: name.trim(),
         target_id: targetId,
-        status: "draft",
       },
       {
         onSuccess: (data) => {

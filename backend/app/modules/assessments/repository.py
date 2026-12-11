@@ -28,6 +28,11 @@ class AssessmentRepository:
         self.db.refresh(assessment)
         return assessment
 
+    def update(self, assessment: Assessment) -> Assessment:
+        self.db.commit()
+        self.db.refresh(assessment)
+        return assessment
+
     def list_all(self, limit: int = 100, offset: int = 0) -> List[Assessment]:
         return list(
             self.db.execute(

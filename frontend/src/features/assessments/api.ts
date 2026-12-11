@@ -2,6 +2,7 @@ import { apiClient } from "../../api/client";
 import type {
   AssessmentRead,
   AssessmentCreate,
+  AssessmentUpdate,
   ScanRead,
   ScanCreate,
   WebAssessmentRequest,
@@ -19,6 +20,16 @@ export async function fetchAssessment(id: string): Promise<AssessmentRead> {
 export async function createAssessment(payload: AssessmentCreate): Promise<AssessmentRead> {
   return apiClient<AssessmentRead>("/api/v1/assessments", {
     method: "POST",
+    body: JSON.stringify(payload),
+  });
+}
+
+export async function updateAssessmentStatus(
+  id: string,
+  payload: AssessmentUpdate
+): Promise<AssessmentRead> {
+  return apiClient<AssessmentRead>(`/api/v1/assessments/${id}`, {
+    method: "PATCH",
     body: JSON.stringify(payload),
   });
 }

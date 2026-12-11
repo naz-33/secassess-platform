@@ -10,8 +10,17 @@ import {
   Terminal,
   Download,
   CheckCircle2,
+  Archive,
+  RotateCcw,
+  AlertCircle,
 } from "lucide-react";
-import { useAssessment, useAssessmentScans, useAssessmentAssets } from "../hooks";
+import {
+  useAssessment,
+  useAssessmentScans,
+  useAssessmentAssets,
+  useUpdateAssessmentStatus,
+} from "../hooks";
+import { getAssessmentStatusBadge } from "../statusBadge";
 import { useTarget } from "../../targets/hooks";
 import { Badge } from "../../../components/Badge";
 import { Button } from "../../../components/Button";
@@ -64,6 +73,7 @@ export function AssessmentDetailPage() {
   const { data: assets } = useAssessmentAssets(id);
   const { data: findingsSummary } = useFindingsSummary(id);
   const { data: dashboard } = useAssessmentDashboard(id);
+  const updateStatusMutation = useUpdateAssessmentStatus(id || "");
 
 
   if (isLoading) return <LoadingState message="Loading assessment..." />;
@@ -161,13 +171,46 @@ export function AssessmentDetailPage() {
               <h1 className="text-3xl font-extrabold tracking-tight text-white">
                 {assessment.name}
               </h1>
-              <Badge variant={assessment.status === "completed" ? "success" : "info"}>
-                {assessment.status.toUpperCase()}
+              <Badge variant={getAssessmentStatusBadge(assessment.status).variant}>
+                {getAssessmentStatusBadge(assessment.status).label}
               </Badge>
               {activeScanCount > 0 && (
                 <Badge variant="warning" icon={<Activity className="h-3.5 w-3.5 animate-spin" />}>
                   {activeScanCount} scan{activeScanCount > 1 ? "s" : ""} active
                 </Badge>
+              )}
+              {canPerformActions && assessment.status === "in_progress" && (
+                <Button
+                  size="sm"
+                  variant="secondary"
+                  isLoading={updateStatusMutation.isPending}
+                  onClick={() => updateStatusMutation.mutate({ status: "completed" })}
+                >
+                  <CheckCircle2 className="h-3.5 w-3.5" />
+                  <span>Mark Completed</span>
+                </Button>
+              )}
+              {canPerformActions && assessment.status === "completed" && (
+                <>
+                  <Button
+                    size="sm"
+                    variant="secondary"
+                    isLoading={updateStatusMutation.isPending}
+                    onClick={() => updateStatusMutation.mutate({ status: "in_progress" })}
+                  >
+                    <RotateCcw className="h-3.5 w-3.5" />
+                    <span>Reopen</span>
+                  </Button>
+                  <Button
+                    size="sm"
+                    variant="ghost"
+                    isLoading={updateStatusMutation.isPending}
+                    onClick={() => updateStatusMutation.mutate({ status: "archived" })}
+                  >
+                    <Archive className="h-3.5 w-3.5" />
+                    <span>Archive</span>
+                  </Button>
+                </>
               )}
             </div>
             {target && (
@@ -183,6 +226,18 @@ export function AssessmentDetailPage() {
                   {target.base_url}
                 </span>
               </p>
+            )}
+            {updateStatusMutation.isError && (
+              <div
+                role="alert"
+                className="mt-3 rounded-lg border border-rose-500/40 bg-rose-950/30 px-3.5 py-2.5 text-xs text-rose-200 flex items-center gap-2"
+              >
+                <AlertCircle className="h-4 w-4 shrink-0 text-rose-400" />
+                <span>
+                  {(updateStatusMutation.error as any)?.message ||
+                    "Could not update assessment status."}
+                </span>
+              </div>
             )}
           </div>
 

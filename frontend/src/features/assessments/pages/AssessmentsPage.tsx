@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { Plus, Search, ShieldCheck, ExternalLink, Calendar } from "lucide-react";
 import { useAssessments } from "../hooks";
+import { getAssessmentStatusBadge } from "../statusBadge";
 import { useTargets } from "../../targets/hooks";
 import { Button } from "../../../components/Button";
 import { Badge } from "../../../components/Badge";
@@ -99,12 +100,7 @@ export function AssessmentsPage() {
             <tbody className="divide-y divide-slate-800 text-slate-300">
               {filteredAssessments.map((a) => {
                 const targetObj = targetMap.get(a.target_id);
-                const statusVariant =
-                  a.status === "completed"
-                    ? "success"
-                    : a.status === "in_progress" || a.status === "running"
-                    ? "info"
-                    : "neutral";
+                const statusBadge = getAssessmentStatusBadge(a.status);
 
                 return (
                   <tr key={a.id} className="hover:bg-slate-850/50 transition-colors">
@@ -135,8 +131,8 @@ export function AssessmentsPage() {
                       )}
                     </td>
                     <td className="px-6 py-4">
-                      <Badge variant={statusVariant} size="sm">
-                        {a.status.toUpperCase()}
+                      <Badge variant={statusBadge.variant} size="sm">
+                        {statusBadge.label}
                       </Badge>
                     </td>
                     <td className="px-6 py-4 text-xs text-slate-400 font-mono">

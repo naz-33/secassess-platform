@@ -7,8 +7,8 @@ from fastapi import BackgroundTasks
 from sqlalchemy.orm import Session
 
 from app.core.database import SessionLocal
-from app.core.exceptions import NotFoundException, ScopeViolationException
-from app.modules.assessments import AssessmentService
+from app.core.exceptions import ConflictException, NotFoundException, ScopeViolationException
+from app.modules.assessments import AssessmentService, AssessmentStatus
 from app.modules.targets import TargetService
 from app.modules.audit import AuditService
 from app.modules.scans import ScanService, Scan, ScanStatus, ScanTool, ScanRead
@@ -153,10 +153,14 @@ class WebAssessmentService:
         Enforces mandatory scope validation, creates parent scan row, logs audit trail,
         and enqueues background scan worker.
         """
-        # 1. Verify assessment exists
+        # 1. Verify assessment exists and can accept new scans
         assessment = self.assessment_service.get_assessment(assessment_id)
         if not assessment:
             raise NotFoundException("Assessment", assessment_id)
+        if assessment.status in (AssessmentStatus.COMPLETED, AssessmentStatus.ARCHIVED):
+            raise ConflictException(
+                f"Cannot start a new scan on an assessment with status '{assessment.status.value}'."
+            )
 
         # 2. Verify target exists
         target = self.target_service.get_target(assessment.target_id)
@@ -225,6 +229,7 @@ class WebAssessmentService:
             status=ScanStatus.PENDING,
         )
         created_scan = self.scan_service.repository.create(scan)
+        self.assessment_service.start_if_draft(assessment_id, user_id=user_id)
 
         # 8. Record audit log
         self.audit_service.log_action(
