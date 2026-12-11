@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
-import { Lock, AlertCircle, Clock } from "lucide-react";
+import { Lock, AlertCircle, Clock, Eye, EyeOff } from "lucide-react";
 import { useAuth } from "../../../auth";
 import { Button } from "../../../components/Button";
 import { Input } from "../../../components/Input";
@@ -13,6 +13,7 @@ export function LoginPage() {
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [lockedInfo, setLockedInfo] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -56,36 +57,33 @@ export function LoginPage() {
     }
   };
 
+  const inputClassName =
+    "!h-[42px] !rounded-md border !border-slate-600/80 !bg-[#0D1526] !px-3.5 !shadow-none hover:!border-slate-500 hover:!bg-[#101A2E] focus:!border-[#0EA5E9] focus:!ring-2 focus:!ring-[#0EA5E9]/50";
+
   return (
-    <main className="flex min-h-screen flex-col bg-[#090D16] px-6 text-slate-100 sm:px-10 lg:px-[9.1vw]">
-      <header className="mx-auto flex w-full max-w-[680px] flex-col items-center pt-3 text-center sm:pt-4">
+    <main className="flex min-h-screen flex-col justify-center bg-[#090D16] px-4 py-4 text-slate-100 sm:px-8 sm:py-6">
+      <header className="mx-auto flex w-full max-w-[600px] flex-col items-center text-center">
         <img
           src="/prism-logo.png"
           alt=""
           aria-hidden="true"
           className="h-24 w-24 object-contain sm:h-28 sm:w-28"
         />
-        <h1 className="mt-1 text-[30px] font-extrabold leading-none tracking-[0.18em] text-white sm:text-[34px]">
+        <h1 className="mt-1.5 text-2xl font-extrabold leading-none tracking-[0.08em] text-white sm:text-[28px]">
           PRISM
         </h1>
-        <p className="mt-2 max-w-[600px] text-[13px] leading-snug text-slate-400 sm:text-sm">
+        <p className="mt-1.5 max-w-[540px] text-xs leading-snug text-slate-400 sm:text-[13px]">
           An AI-Assisted Platform for Reconnaissance, Inspection, Security Assessment, and Vulnerability Mitigation Planning
         </p>
       </header>
 
-      <section className="flex flex-1 justify-center">
-        <div className="w-full max-w-[560px] py-5">
-          <div className="rounded-md border border-white/[0.09] bg-[#0D121F] p-5 sm:p-7">
-          <div className="mb-6 text-center">
-            <p className="mb-2 text-xs font-semibold tracking-[0.14em] text-sky-400">
-              AUTHORIZED WORKSPACE
-            </p>
-            <h2 className="text-[30px] font-semibold leading-tight tracking-tight text-white">
+      <section className="flex justify-center">
+        <div className="w-full max-w-[460px] pt-4">
+          <div className="rounded-md border border-white/[0.09] bg-[#0D121F] p-5 sm:p-6">
+          <div className="mb-4 text-center">
+            <h2 className="text-2xl font-semibold leading-tight tracking-tight text-white">
               Sign in
             </h2>
-            <p className="mt-1.5 text-sm text-slate-400">
-              Continue to the PRISM assessment platform.
-            </p>
           </div>
 
           {sessionExpired && (
@@ -109,7 +107,7 @@ export function LoginPage() {
             </div>
           )}
 
-          <form onSubmit={handleSubmit} className="space-y-4">
+          <form onSubmit={handleSubmit} className="space-y-3.5">
             <Input
               label="Email Address"
               type="email"
@@ -118,23 +116,38 @@ export function LoginPage() {
               placeholder="assessor@example.com"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="!h-11 !rounded-md !border-slate-700/80 !bg-[#0D1526] !px-4 !shadow-none focus:!border-sky-500 focus:!ring-1 focus:!ring-sky-500"
+              className={inputClassName}
             />
 
             <Input
               label="Password"
-              type="password"
+              type={showPassword ? "text" : "password"}
               required
               autoComplete="current-password"
-              placeholder="••••••••••••"
+              placeholder="Enter your password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="!h-11 !rounded-md !border-slate-700/80 !bg-[#0D1526] !px-4 !shadow-none focus:!border-sky-500 focus:!ring-1 focus:!ring-sky-500"
+              className={`${inputClassName} !pr-11`}
+              rightElement={
+                <button
+                  type="button"
+                  onClick={() => setShowPassword((prev) => !prev)}
+                  aria-label={showPassword ? "Hide password" : "Show password"}
+                  aria-pressed={showPassword}
+                  className="absolute inset-y-0 right-0 flex items-center rounded-r-md px-3 text-slate-400 transition-colors hover:text-slate-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0EA5E9] focus-visible:text-slate-100"
+                >
+                  {showPassword ? (
+                    <EyeOff className="h-4 w-4" aria-hidden="true" />
+                  ) : (
+                    <Eye className="h-4 w-4" aria-hidden="true" />
+                  )}
+                </button>
+              }
             />
 
             <Button
               type="submit"
-              className="mt-1 !h-11 w-full !rounded-md !border-[#0EA5E9] !bg-[#0EA5E9] text-sm font-semibold hover:!bg-sky-500"
+              className="mt-1 !h-[42px] w-full !rounded-md !border-[#0EA5E9] !bg-[#0EA5E9] text-sm font-semibold hover:!bg-sky-500 focus:!ring-[#0EA5E9]"
               isLoading={isSubmitting}
               disabled={isSubmitting}
             >
@@ -144,10 +157,6 @@ export function LoginPage() {
           </div>
         </div>
       </section>
-
-      <footer className="border-t border-white/[0.06] py-3 text-center text-[11px] text-slate-600">
-        Authorized testing only · Use approved targets
-      </footer>
     </main>
   );
 }

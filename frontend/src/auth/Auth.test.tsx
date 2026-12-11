@@ -77,7 +77,7 @@ describe("Authentication & Token Security", () => {
     );
 
     const emailInput = screen.getByLabelText(/Email Address/i);
-    const passwordInput = screen.getByLabelText(/Password/i);
+    const passwordInput = screen.getByLabelText(/^Password/i);
     const submitBtn = screen.getByRole("button", { name: /^Sign In$/i });
 
     await userEvent.type(emailInput, "alice@example.com");
@@ -107,7 +107,7 @@ describe("Authentication & Token Security", () => {
     );
 
     const emailInput = screen.getByLabelText(/Email Address/i);
-    const passwordInput = screen.getByLabelText(/Password/i);
+    const passwordInput = screen.getByLabelText(/^Password/i);
     const submitBtn = screen.getByRole("button", { name: /^Sign In$/i });
 
     await userEvent.type(emailInput, "unknown@example.com");
@@ -129,7 +129,7 @@ describe("Authentication & Token Security", () => {
     );
 
     const emailInput = screen.getByLabelText(/Email Address/i);
-    const passwordInput = screen.getByLabelText(/Password/i);
+    const passwordInput = screen.getByLabelText(/^Password/i);
     const submitBtn = screen.getByRole("button", { name: /^Sign In$/i });
 
     await userEvent.type(emailInput, "locked@example.com");
