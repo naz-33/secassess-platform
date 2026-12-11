@@ -3,6 +3,7 @@
 This is the SOLE module in the application permitted to import the Google GenAI SDK.
 It enforces strict type safety: outbound prompts are rejected unless wrapped in RedactedText.
 """
+import hashlib
 import json
 import logging
 import time
@@ -40,6 +41,41 @@ def _get_genai_client() -> genai.Client:
             timeout=settings.AI_TIMEOUT_SECONDS * 1000,
         ),
     )
+
+
+_HEALTH_CACHE_TTL_SECONDS = 60.0
+_health_cache: Optional[Tuple[str, str, float, bool]] = None
+
+
+def check_gemini_health() -> bool:
+    """Verify the Gemini provider responds without consuming generation quota.
+
+    Uses a lightweight model metadata lookup cached briefly in memory so
+    repeated status polls do not hammer the provider or use call budget.
+    """
+    global _health_cache
+
+    if not settings.AI_ENABLED or not settings.GEMINI_API_KEY or not settings.GEMINI_API_KEY.strip():
+        return False
+
+    key_fingerprint = hashlib.sha256(settings.GEMINI_API_KEY.encode("utf-8")).hexdigest()[:16]
+    model = settings.GEMINI_MODEL
+    now = time.monotonic()
+
+    if _health_cache is not None:
+        cached_key, cached_model, checked_at, cached_ok = _health_cache
+        if cached_key == key_fingerprint and cached_model == model and (now - checked_at) < _HEALTH_CACHE_TTL_SECONDS:
+            return cached_ok
+
+    try:
+        client = _get_genai_client()
+        client.models.get(model=model)
+        _health_cache = (key_fingerprint, model, now, True)
+        return True
+    except Exception as exc:
+        logger.warning("Gemini provider health check failed for model %s: %s", model, type(exc).__name__)
+        _health_cache = (key_fingerprint, model, now, False)
+        return False
 
 
 def _build_generate_content_config(

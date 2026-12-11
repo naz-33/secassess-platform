@@ -2321,6 +2321,8 @@ export interface components {
             enabled: boolean;
             /** Configured */
             configured: boolean;
+            /** Provider Reachable */
+            provider_reachable?: boolean;
             /** Model */
             model: string;
             /** Limits */

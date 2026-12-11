@@ -1,6 +1,6 @@
 import React from "react";
 import { describe, it, expect, beforeAll, afterAll, afterEach, vi } from "vitest";
-import { render, screen } from "@testing-library/react";
+import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { http, HttpResponse } from "msw";
 import { setupServer } from "msw/node";
@@ -22,9 +22,10 @@ import type { AIAnalysisRead, AIStatusRead } from "../../api/types";
 let mockStatus: AIStatusRead = {
   enabled: true,
   configured: true,
+  provider_reachable: true,
   model: "gemini-1.5-pro",
-  limits: { max_calls: 20 },
-  remaining_budget: { calls: 12 },
+  limits: { max_calls_per_user_per_hour: 100 },
+  remaining_budget: { user_hourly_remaining: 100 },
 };
 
 const mockInterpretAnalysis: AIAnalysisRead = {
@@ -176,9 +177,10 @@ afterEach(() => {
   mockStatus = {
     enabled: true,
     configured: true,
+    provider_reachable: true,
     model: "gemini-1.5-pro",
-    limits: { max_calls: 20 },
-    remaining_budget: { calls: 12 },
+    limits: { max_calls_per_user_per_hour: 100 },
+    remaining_budget: { user_hourly_remaining: 100 },
   };
 });
 afterAll(() => server.close());
@@ -201,18 +203,66 @@ function renderWithProviders(ui: React.ReactElement) {
 }
 
 describe("AI Features, Result Frames & Review Flows", () => {
-  it("AI status indicator displays model and calls left when active", async () => {
+  it("AI status indicator displays ready state and opens popover with model and quota limit", async () => {
+    const user = userEvent.setup();
     renderWithProviders(<AIStatusIndicator />);
 
-    expect(await screen.findByText("AI configured")).toBeInTheDocument();
-    expect(screen.getByText("(gemini-1.5-pro)")).toBeInTheDocument();
-    expect(screen.getByText("12 calls left")).toBeInTheDocument();
+    expect(await screen.findByText("AI ready, 100 calls left")).toBeInTheDocument();
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+
+    await user.click(screen.getByRole("button", { name: /AI ready, 100 calls left/i }));
+    const dialog = await screen.findByRole("dialog", { name: /AI status details/i });
+    expect(dialog).toBeInTheDocument();
+    expect(within(dialog).getByText("gemini-1.5-pro")).toBeInTheDocument();
+    expect(within(dialog).getByText("100 / 100 left")).toBeInTheDocument();
+
+    await user.keyboard("{Escape}");
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+  });
+
+  it("AI status indicator shows low, exhausted, unavailable, and not configured states", async () => {
+    mockStatus = {
+      enabled: true,
+      configured: true,
+      provider_reachable: true,
+      model: "gemini-1.5-pro",
+      limits: { max_calls_per_user_per_hour: 100 },
+      remaining_budget: { user_hourly_remaining: 12 },
+    };
+    const { unmount } = renderWithProviders(<AIStatusIndicator />);
+    expect(await screen.findByText("AI low, 12 calls left")).toBeInTheDocument();
+    unmount();
+
+    mockStatus = {
+      enabled: true,
+      configured: true,
+      provider_reachable: true,
+      model: "gemini-1.5-pro",
+      limits: { max_calls_per_user_per_hour: 100 },
+      remaining_budget: { user_hourly_remaining: 0 },
+    };
+    const exhaustedRender = renderWithProviders(<AIStatusIndicator />);
+    expect(await screen.findByText("No AI calls left")).toBeInTheDocument();
+    exhaustedRender.unmount();
+
+    mockStatus = {
+      enabled: true,
+      configured: true,
+      provider_reachable: false,
+      model: "gemini-1.5-pro",
+      limits: { max_calls_per_user_per_hour: 100 },
+      remaining_budget: { user_hourly_remaining: 100 },
+    };
+    const unavailableRender = renderWithProviders(<AIStatusIndicator />);
+    expect(await screen.findByText("AI unavailable")).toBeInTheDocument();
+    unavailableRender.unmount();
   });
 
   it("AI status indicator shows 'AI not configured' when unconfigured without crashing", async () => {
     mockStatus = {
       enabled: false,
       configured: false,
+      provider_reachable: false,
       model: "none",
       limits: {},
       remaining_budget: {},

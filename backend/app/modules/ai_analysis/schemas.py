@@ -168,6 +168,7 @@ class AIAnalysisRead(BaseModel):
 class AIStatusRead(BaseModel):
     enabled: bool
     configured: bool
+    provider_reachable: bool = False
     model: str
     limits: Dict[str, int]
     remaining_budget: Dict[str, int]

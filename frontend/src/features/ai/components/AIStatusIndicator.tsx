@@ -1,44 +1,237 @@
-import { Sparkles, AlertCircle, Cpu } from "lucide-react";
+import { useEffect, useId, useRef, useState } from "react";
 import { useAIStatus } from "../hooks";
+
+type AIStatusState =
+  | "loading"
+  | "not_configured"
+  | "unavailable"
+  | "exhausted"
+  | "low"
+  | "ready";
+
+interface StatusPresentation {
+  state: AIStatusState;
+  dotClass: string;
+  chipClass: string;
+  fullLabel: string;
+  shortLabel: string;
+  title: string;
+  description: string;
+}
+
+const LOW_QUOTA_THRESHOLD = 20;
 
 export function AIStatusIndicator() {
   const { data: status, isLoading, error } = useAIStatus();
+  const [isOpen, setIsOpen] = useState(false);
+  const containerRef = useRef<HTMLDivElement>(null);
+  const triggerRef = useRef<HTMLButtonElement>(null);
+  const pointerInteractionRef = useRef(false);
+  const popoverId = useId();
 
-  if (isLoading) {
-    return (
-      <div className="flex items-center gap-2 text-xs text-slate-400">
-        <Sparkles className="h-3.5 w-3.5 text-cyan-400" />
-        <span>Checking AI engine...</span>
-      </div>
-    );
-  }
+  const budget = status?.remaining_budget;
+  const callsRemaining = budget?.user_hourly_remaining ?? (budget ? Object.values(budget)[0] : undefined);
+  const hourlyLimit = status?.limits?.max_calls_per_user_per_hour;
 
-  if (error || !status || !status.configured) {
-    return (
-      <div
-        className="flex items-center gap-2 rounded-lg bg-amber-500/15 px-3 py-1.5 text-xs font-medium text-amber-300"
-        title="AI features are disabled because no LLM provider or API key is configured on the backend."
-      >
-        <AlertCircle className="h-3.5 w-3.5 text-amber-400 shrink-0" />
-        <span>AI not configured</span>
-      </div>
-    );
-  }
+  const presentation = ((): StatusPresentation => {
+    if (isLoading) {
+      return {
+        state: "loading",
+        dotClass: "bg-slate-400 animate-pulse",
+        chipClass: "bg-surface-elevated text-slate-300 border-slate-700/70",
+        fullLabel: "Checking AI",
+        shortLabel: "Checking AI",
+        title: "Checking AI",
+        description: "Verifying AI provider connectivity and quota.",
+      };
+    }
 
-  const budget = status.remaining_budget;
-  const callsRemaining = budget ? Object.values(budget)[0] : undefined;
+    if (error || !status) {
+      return {
+        state: "unavailable",
+        dotClass: "bg-rose-400",
+        chipClass: "bg-rose-500/10 text-rose-200 border-rose-500/30",
+        fullLabel: "AI unavailable",
+        shortLabel: "AI unavailable",
+        title: "AI unavailable",
+        description: "Unable to reach the AI status endpoint.",
+      };
+    }
+
+    if (!status.configured) {
+      return {
+        state: "not_configured",
+        dotClass: "bg-slate-400",
+        chipClass: "bg-surface-elevated text-slate-300 border-slate-700/70",
+        fullLabel: "AI not configured",
+        shortLabel: "Not configured",
+        title: "AI not configured",
+        description: "No AI provider API key is configured on the backend.",
+      };
+    }
+
+    if (!status.enabled || status.provider_reachable !== true) {
+      return {
+        state: "unavailable",
+        dotClass: "bg-rose-400",
+        chipClass: "bg-rose-500/10 text-rose-200 border-rose-500/30",
+        fullLabel: "AI unavailable",
+        shortLabel: "AI unavailable",
+        title: "AI unavailable",
+        description: !status.enabled
+          ? "AI features are disabled on the backend."
+          : "The AI provider did not respond to the health check.",
+      };
+    }
+
+    if (callsRemaining !== undefined && callsRemaining <= 0) {
+      return {
+        state: "exhausted",
+        dotClass: "bg-rose-400",
+        chipClass: "bg-rose-500/10 text-rose-200 border-rose-500/30",
+        fullLabel: "No AI calls left",
+        shortLabel: "No calls left",
+        title: "Quota exhausted",
+        description: "Hourly AI call quota has been reached.",
+      };
+    }
+
+    if (callsRemaining !== undefined && callsRemaining < LOW_QUOTA_THRESHOLD) {
+      return {
+        state: "low",
+        dotClass: "bg-amber-400",
+        chipClass: "bg-amber-500/10 text-amber-200 border-amber-500/30",
+        fullLabel: `AI low, ${callsRemaining} calls left`,
+        shortLabel: `AI low (${callsRemaining})`,
+        title: "Low AI quota",
+        description: "AI provider is responding, but hourly quota is running low.",
+      };
+    }
+
+    const callsSuffix = callsRemaining !== undefined ? `, ${callsRemaining} calls left` : "";
+    const shortSuffix = callsRemaining !== undefined ? ` (${callsRemaining})` : "";
+
+    return {
+      state: "ready",
+      dotClass: "bg-emerald-400",
+      chipClass: "bg-surface-elevated text-slate-200 border-slate-700/70",
+      fullLabel: `AI ready${callsSuffix}`,
+      shortLabel: `AI ready${shortSuffix}`,
+      title: "AI ready",
+      description: "AI provider verified and ready for assessment tasks.",
+    };
+  })();
+
+  useEffect(() => {
+    if (!isOpen) return;
+
+    const handlePointerDown = (event: PointerEvent) => {
+      if (containerRef.current && !containerRef.current.contains(event.target as Node)) {
+        setIsOpen(false);
+      }
+    };
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setIsOpen(false);
+        triggerRef.current?.focus();
+      }
+    };
+
+    document.addEventListener("pointerdown", handlePointerDown);
+    document.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.removeEventListener("pointerdown", handlePointerDown);
+      document.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [isOpen]);
+
+  const hasModel = Boolean(status?.model && status.model !== "none");
 
   return (
-    <div className="flex items-center gap-2.5 rounded-lg bg-surface-elevated px-3 py-1.5 text-xs text-slate-200">
-      <span className="h-2 w-2 rounded-full bg-emerald-400 shrink-0" />
-      <Cpu className="h-3.5 w-3.5 shrink-0 text-cyan-400" />
-      <span className="font-semibold">AI configured</span>
-      <span className="hidden lg:inline font-mono text-xs text-slate-400">({status.model})</span>
-      {!status.enabled && <span className="text-xs text-amber-300">(disabled)</span>}
-      {callsRemaining !== undefined && (
-        <span className="rounded-md bg-surface-inset px-2 py-0.5 font-mono text-xs tabular-nums text-cyan-300">
-          {callsRemaining} calls left
-        </span>
+    <div
+      ref={containerRef}
+      className="relative min-w-0 max-w-full"
+      onBlur={(event) => {
+        const nextFocus = event.relatedTarget as Node | null;
+        if (nextFocus && !containerRef.current?.contains(nextFocus)) {
+          setIsOpen(false);
+        }
+      }}
+    >
+      <button
+        ref={triggerRef}
+        type="button"
+        aria-expanded={isOpen}
+        aria-haspopup="dialog"
+        aria-controls={popoverId}
+        onPointerDown={() => {
+          pointerInteractionRef.current = true;
+        }}
+        onFocus={() => {
+          if (!pointerInteractionRef.current) {
+            setIsOpen(true);
+          }
+        }}
+        onClick={() => {
+          pointerInteractionRef.current = false;
+          setIsOpen((prev) => !prev);
+        }}
+        className={`flex items-center gap-2 rounded-full border px-3 py-1.5 text-xs font-medium transition-colors max-w-full min-w-0 hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 focus-visible:ring-offset-2 focus-visible:ring-offset-surface ${presentation.chipClass}`}
+      >
+        <span
+          className={`h-2 w-2 rounded-full shrink-0 ${presentation.dotClass}`}
+          aria-hidden="true"
+        />
+        {presentation.fullLabel === presentation.shortLabel ? (
+          <span className="truncate">{presentation.fullLabel}</span>
+        ) : (
+          <>
+            <span className="hidden sm:inline truncate">{presentation.fullLabel}</span>
+            <span className="sm:hidden truncate" aria-hidden="true">
+              {presentation.shortLabel}
+            </span>
+          </>
+        )}
+      </button>
+
+      {isOpen && (
+        <div
+          id={popoverId}
+          role="dialog"
+          aria-label="AI status details"
+          className="absolute right-0 top-full mt-2 z-50 w-64 max-w-[calc(100vw-2rem)] rounded-xl border border-slate-700/80 bg-surface-elevated p-3.5 text-xs text-slate-200 shadow-xl"
+        >
+          <div className="flex items-center gap-2 font-semibold text-slate-100">
+            <span
+              className={`h-2 w-2 rounded-full shrink-0 ${presentation.dotClass}`}
+              aria-hidden="true"
+            />
+            <span>{presentation.title}</span>
+          </div>
+          <p className="mt-1 text-slate-400 leading-relaxed">{presentation.description}</p>
+
+          {(hasModel || hourlyLimit !== undefined) && (
+            <dl className="mt-3 space-y-1.5 border-t border-slate-700/70 pt-2.5">
+              {hasModel && (
+                <div className="flex items-center justify-between gap-3">
+                  <dt className="text-slate-400">Model</dt>
+                  <dd className="font-medium text-slate-100 truncate">{status?.model}</dd>
+                </div>
+              )}
+              {hourlyLimit !== undefined && (
+                <div className="flex items-center justify-between gap-3">
+                  <dt className="text-slate-400">Hourly limit</dt>
+                  <dd className="font-medium text-slate-100 tabular-nums">
+                    {callsRemaining !== undefined
+                      ? `${callsRemaining} / ${hourlyLimit} left`
+                      : `${hourlyLimit} calls / hr`}
+                  </dd>
+                </div>
+              )}
+            </dl>
+          )}
+        </div>
       )}
     </div>
   );

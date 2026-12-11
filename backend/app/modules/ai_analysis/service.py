@@ -39,7 +39,7 @@ from app.modules.ai_analysis.models import (
 )
 from app.modules.ai_analysis.repository import AIAnalysisRepository
 from app.modules.ai_analysis.redaction import redact_scan_output, redact_text
-from app.modules.ai_analysis.gemini_client import call_gemini_api
+from app.modules.ai_analysis.gemini_client import call_gemini_api, check_gemini_health
 from app.modules.ai_analysis.schemas import (
     ScanInterpretationResponse,
     PrioritizationResponse,
@@ -125,10 +125,13 @@ class AIAnalysisService:
         one_hour_ago = datetime.now(timezone.utc) - timedelta(hours=1)
         used_this_hour = self.repository.count_calls_for_user_since(user.id, one_hour_ago)
         remaining_hourly = max(0, settings.AI_MAX_CALLS_PER_USER_PER_HOUR - used_this_hour)
+        configured = bool(settings.GEMINI_API_KEY and settings.GEMINI_API_KEY.strip())
+        provider_reachable = check_gemini_health() if (settings.AI_ENABLED and configured) else False
 
         return AIStatusRead(
             enabled=settings.AI_ENABLED,
-            configured=bool(settings.GEMINI_API_KEY and settings.GEMINI_API_KEY.strip()),
+            configured=configured,
+            provider_reachable=provider_reachable,
             model=settings.GEMINI_MODEL,
             limits={
                 "max_calls_per_assessment": settings.AI_MAX_CALLS_PER_ASSESSMENT,
