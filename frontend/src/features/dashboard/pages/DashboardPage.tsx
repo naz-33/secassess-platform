@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import {
-  BarChart3,
   Layers,
   Shield,
   Clock,
@@ -58,10 +57,6 @@ export function DashboardPage() {
       {/* Page Header */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div className="space-y-1">
-          <div className="flex items-center space-x-2 text-cyan-400 text-xs font-semibold uppercase tracking-wider">
-            <BarChart3 className="h-4 w-4" />
-            <span>Platform Overview</span>
-          </div>
           <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
             Security Assessment Dashboard
           </h1>

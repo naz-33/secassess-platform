@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Filter, ChevronDown, ChevronRight, Shield } from "lucide-react";
+import { Filter, ChevronDown, ChevronRight } from "lucide-react";
 import { useAuditLogs, useUsers } from "../../dashboard/hooks";
 import { LoadingState, ErrorState, EmptyState } from "../../../components/StatusStates";
 import { Button } from "../../../components/Button";
@@ -74,10 +74,6 @@ export function AuditLogPage() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b border-slate-800 pb-5">
         <div className="space-y-1">
-          <div className="flex items-center space-x-2 text-cyan-400 text-xs font-medium uppercase tracking-wider">
-            <Shield className="h-4 w-4" />
-            <span>Compliance & Administration</span>
-          </div>
           <h1 className="text-xl sm:text-2xl font-bold text-slate-100">
             Security Audit Trail
           </h1>

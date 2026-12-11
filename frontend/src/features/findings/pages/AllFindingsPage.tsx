@@ -103,10 +103,6 @@ export function AllFindingsPage() {
       {/* Page Header */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div className="space-y-1">
-          <div className="flex items-center space-x-2 text-cyan-400 text-xs font-semibold uppercase tracking-wider">
-            <Terminal className="h-4 w-4" />
-            <span>Vulnerability Management</span>
-          </div>
           <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">Findings & Verification</h1>
           <p className="text-xs sm:text-sm text-slate-400">
             Track unverified candidate findings, triage vulnerability severities, and record verified results.

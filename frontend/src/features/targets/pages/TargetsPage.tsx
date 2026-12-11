@@ -29,7 +29,6 @@ export function TargetsPage() {
     <div className="space-y-5">
       <div className="flex flex-col gap-4 border-b border-white/10 pb-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <p className="mb-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-sky-400">01 / Reconnaissance</p>
           <h1 className="text-xl font-semibold tracking-tight text-slate-100">Assessment Targets</h1>
           <p className="mt-1 text-xs text-slate-400">
             Approved infrastructure and domain boundaries for automated reconnaissance and security testing.

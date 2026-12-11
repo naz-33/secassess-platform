@@ -1,5 +1,4 @@
 import React, { useState } from "react";
-import { Shield } from "lucide-react";
 import { useUsers, useCreateUser, useUpdateUser } from "../../dashboard/hooks";
 import { useAuth } from "../../../auth/AuthContext";
 import { Button } from "../../../components/Button";
@@ -133,10 +132,6 @@ export function UsersPage() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b border-slate-800 pb-5">
         <div className="space-y-1">
-          <div className="flex items-center space-x-2 text-cyan-400 text-xs font-medium uppercase tracking-wider">
-            <Shield className="h-4 w-4" />
-            <span>Administration</span>
-          </div>
           <h1 className="text-xl sm:text-2xl font-bold text-slate-100">User Management</h1>
           <p className="text-xs sm:text-sm text-slate-400">
             Provision user accounts, configure role access privileges, and manage account statuses.
