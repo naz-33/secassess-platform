@@ -23,10 +23,10 @@ export function AppShell() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const navItems = [
+    { label: "Dashboard", path: "/dashboard", icon: <BarChart3 className="h-4 w-4" /> },
     { label: "Targets & Scope", path: "/targets", icon: <Shield className="h-4 w-4" /> },
     { label: "Assessments", path: "/assessments", icon: <Layers className="h-4 w-4" /> },
     { label: "Findings", path: "/findings", icon: <Terminal className="h-4 w-4" /> },
-    { label: "Dashboard", path: "/dashboard", icon: <BarChart3 className="h-4 w-4" /> },
     { label: "Reports", path: "/reports", icon: <FileText className="h-4 w-4" /> },
   ];
 
