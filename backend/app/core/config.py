@@ -97,7 +97,7 @@ class Settings(BaseSettings):
     REPORT_MAX_TOTAL_MB: int = 50
     REPORT_CLASSIFICATION: str = "Confidential: Academic Assessment"
     REPORT_GROUP_NAME: str = "Security Assessment Group"
-    REPORT_COURSE: str = "Cybersecurity Assessment Capstone"
+    REPORT_COURSE: str = "CS24L(4755)"
     REPORT_MEMBERS: str = "Lead Assessor, Security Analyst"
     DASHBOARD_TOP_FINDINGS: int = 5
     DASHBOARD_RECENT_ACTIVITY: int = 10
