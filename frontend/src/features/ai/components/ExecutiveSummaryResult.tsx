@@ -121,7 +121,7 @@ export function ExecutiveSummaryResult({ analysis }: ExecutiveSummaryResultProps
               </p>
             </div>
             {scopeMethod && (
-              <div className="pt-2 border-t border-white/[0.04]">
+              <div className="pt-2">
                 <span className="text-[10px] uppercase font-semibold text-slate-400 block mb-1">
                   Scope & Methodology
                 </span>
@@ -129,7 +129,7 @@ export function ExecutiveSummaryResult({ analysis }: ExecutiveSummaryResultProps
               </div>
             )}
             {keyRisks && (
-              <div className="pt-2 border-t border-white/[0.04]">
+              <div className="pt-2">
                 <span className="text-[10px] uppercase font-semibold text-slate-400 block mb-1">
                   Key Identified Risks
                 </span>
@@ -137,7 +137,7 @@ export function ExecutiveSummaryResult({ analysis }: ExecutiveSummaryResultProps
               </div>
             )}
             {nextSteps && (
-              <div className="pt-2 border-t border-white/[0.04]">
+              <div className="pt-2">
                 <span className="text-[10px] uppercase font-semibold text-slate-400 block mb-1">
                   Recommended Next Steps
                 </span>

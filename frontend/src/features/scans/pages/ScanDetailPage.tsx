@@ -173,7 +173,7 @@ export function ScanDetailPage() {
 
       {/* Scope Rejection Alert */}
       {scan.status === "rejected" && (
-        <div className="rounded-xl border-l-4 border-rose-400 bg-rose-500/10 p-5 text-rose-100 space-y-2">
+        <div className="rounded-2xl bg-rose-500/10 p-5 text-rose-100 space-y-2">
           <div className="flex items-center space-x-2 text-rose-300 font-bold">
             <ShieldAlert className="h-5 w-5" />
             <span>Scope Rejection: Unauthorized Target Asset</span>

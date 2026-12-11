@@ -29,7 +29,7 @@ export function AIResultFrame({ analysis, title, children }: AIResultFrameProps)
       {/* Top Advisory Disclaimer (NON-NEGOTIABLE) */}
       <div
         role="alert"
-        className="flex items-start gap-2.5 p-3.5 rounded-xl border-l-4 border-indigo-400 bg-indigo-500/10 text-xs text-indigo-100"
+        className="flex items-start gap-2.5 p-3.5 rounded-xl bg-indigo-500/10 text-xs text-indigo-100"
       >
         <ShieldAlert className="h-4 w-4 shrink-0 text-indigo-400 mt-0.5" aria-hidden="true" />
         <div>

@@ -75,7 +75,7 @@ export function TargetDetailPage() {
   };
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-8 max-w-7xl mx-auto">
       {/* Back and Title Header */}
       <div>
         <button
@@ -85,15 +85,15 @@ export function TargetDetailPage() {
           <ArrowLeft className="h-4 w-4 mr-1.5" />
           Back to Targets
         </button>
-        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b border-slate-800 pb-5">
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div>
-            <div className="flex items-center space-x-3">
-              <h1 className="text-2xl font-bold tracking-tight text-slate-100">{target.name}</h1>
+            <div className="flex items-center gap-3">
+              <h1 className="text-2xl font-extrabold tracking-tight text-white">{target.name}</h1>
               <Badge variant="info">Active Target</Badge>
             </div>
             <p className="text-sm font-mono text-cyan-400 mt-1">{target.base_url}</p>
           </div>
-          <div className="flex items-center space-x-3">
+          <div className="flex items-center gap-3">
             <RequireRole roles={["admin", "assessor"]}>
               <Link to={`/assessments/new?target_id=${target.id}`}>
                 <Button size="sm">Create Assessment Here</Button>
@@ -105,25 +105,27 @@ export function TargetDetailPage() {
 
       {/* Target Info Cards */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div className="rounded-lg border border-slate-800 bg-slate-900/60 p-5 space-y-3">
+        <div className="rounded-2xl bg-surface p-6 space-y-3">
           <h2 className="text-xs font-semibold uppercase tracking-wider text-slate-400">Target Metadata</h2>
           <div>
-            <span className="text-xs text-slate-500">Description:</span>
-            <p className="text-sm text-slate-200 mt-0.5 whitespace-pre-wrap">{target.description || "No description provided."}</p>
+            <span className="text-xs text-slate-400">Description</span>
+            <p className="text-sm text-slate-200 mt-1 whitespace-pre-wrap">
+              {target.description || "No description provided."}
+            </p>
           </div>
           <div>
-            <span className="text-xs text-slate-500">Created At:</span>
-            <p className="text-sm text-slate-300 font-mono mt-0.5">
+            <span className="text-xs text-slate-400">Created At</span>
+            <p className="text-sm text-slate-300 font-mono mt-1 tabular-nums">
               {new Date(target.created_at).toLocaleString()}
             </p>
           </div>
         </div>
 
-        <div className="rounded-lg border border-slate-800 bg-slate-900/60 p-5 space-y-3">
+        <div className="rounded-2xl bg-surface p-6 space-y-3">
           <h2 className="text-xs font-semibold uppercase tracking-wider text-slate-400">Authorization Agreement</h2>
           <div>
-            <span className="text-xs text-slate-500">Recorded Documentation:</span>
-            <div className="rounded-md border border-slate-700 bg-slate-950 p-3 mt-1 text-xs text-slate-200 font-mono">
+            <span className="text-xs text-slate-400">Recorded Documentation</span>
+            <div className="rounded-xl bg-surface-inset p-3.5 mt-1.5 text-xs text-slate-200 font-mono">
               {target.authorization_note || "No authorization documentation recorded."}
             </div>
           </div>
@@ -132,9 +134,9 @@ export function TargetDetailPage() {
 
       {/* Scope Management Section */}
       <div className="space-y-4">
-        <div className="flex items-center justify-between border-b border-slate-800 pb-3">
+        <div className="flex items-center justify-between">
           <div>
-            <h2 className="text-lg font-bold text-slate-100 flex items-center space-x-2">
+            <h2 className="text-lg font-bold text-white flex items-center gap-2">
               <Shield className="h-5 w-5 text-cyan-400" />
               <span>Scope Boundaries ({target.scope_items?.length || 0})</span>
             </h2>
@@ -158,7 +160,7 @@ export function TargetDetailPage() {
         {showAddScope && (
           <form
             onSubmit={handleAddScope}
-            className="rounded-lg border border-cyan-800/50 bg-slate-900 p-5 space-y-4 animate-in fade-in duration-150"
+            className="rounded-2xl bg-surface-elevated p-6 space-y-4"
           >
             <h3 className="text-sm font-semibold text-cyan-300">New Scope Boundary Rule</h3>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -176,14 +178,14 @@ export function TargetDetailPage() {
                 <label className="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">
                   Scope Type
                 </label>
-                <div className="flex items-center space-x-4 mt-2">
+                <div className="flex items-center gap-4 mt-2.5">
                   <label className="inline-flex items-center text-xs text-emerald-300 cursor-pointer">
                     <input
                       type="radio"
                       name="inScope"
                       checked={newInScope === true}
                       onChange={() => setNewInScope(true)}
-                      className="mr-1.5 text-cyan-600 focus:ring-cyan-500"
+                      className="mr-1.5"
                     />
                     In-Scope (Allowed)
                   </label>
@@ -193,7 +195,7 @@ export function TargetDetailPage() {
                       name="inScope"
                       checked={newInScope === false}
                       onChange={() => setNewInScope(false)}
-                      className="mr-1.5 text-rose-600 focus:ring-rose-500"
+                      className="mr-1.5"
                     />
                     Out-of-Scope (Forbidden)
                   </label>
@@ -208,7 +210,7 @@ export function TargetDetailPage() {
               onChange={(e) => setNewNotes(e.target.value)}
             />
 
-            <div className="flex justify-end space-x-2 pt-2 border-t border-slate-800">
+            <div className="flex justify-end gap-2 pt-2">
               <Button type="button" size="sm" variant="ghost" onClick={() => setShowAddScope(false)}>
                 Cancel
               </Button>
@@ -220,79 +222,81 @@ export function TargetDetailPage() {
         )}
 
         {/* Scope Items Table */}
-        {(!target.scope_items || target.scope_items.length === 0) ? (
-          <div className="rounded-lg border border-dashed border-slate-800 p-8 text-center bg-slate-900/40">
+        {!target.scope_items || target.scope_items.length === 0 ? (
+          <div className="rounded-2xl bg-surface p-8 text-center">
             <p className="text-sm text-slate-400">
-              No scope rules defined yet. By default, only the target's base URL will be permitted.
+              No scope rules defined yet. By default, only the target&apos;s base URL will be permitted.
             </p>
           </div>
         ) : (
-          <div className="overflow-hidden rounded border border-slate-800 bg-slate-900/60 shadow">
-            <table className="min-w-full divide-y divide-slate-800 text-left text-sm">
-              <thead className="bg-slate-900 text-xs font-semibold uppercase tracking-wider text-slate-400">
-                <tr>
-                  <th className="px-6 py-3.5">Asset Rule</th>
-                  <th className="px-6 py-3.5">Boundary Status</th>
-                  <th className="px-6 py-3.5">Notes</th>
-                  <th className="px-6 py-3.5 text-right">Actions</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-slate-800 text-slate-300">
-                {target.scope_items.map((item) => (
-                  <tr key={item.id} className="hover:bg-slate-850/50">
-                    <td className="px-6 py-4 font-mono text-xs font-medium text-slate-200">
-                      {item.asset}
-                    </td>
-                    <td className="px-6 py-4">
-                      {item.in_scope ? (
-                        <Badge variant="success" size="sm" icon={<ShieldCheck className="h-3.5 w-3.5" />}>
-                          IN-SCOPE (Allowed)
-                        </Badge>
-                      ) : (
-                        <div className="flex flex-col items-start gap-1">
-                          <Badge variant="danger" size="sm" icon={<ShieldAlert className="h-3.5 w-3.5" />}>
-                            OUT-OF-SCOPE (Blacklist)
-                          </Badge>
-                          <span className="text-[11px] text-rose-400 font-mono">
-                            Blocked (blacklist wins over in-scope rules)
-                          </span>
-                        </div>
-                      )}
-                    </td>
-                    <td className="px-6 py-4 text-xs text-slate-400 max-w-xs truncate">
-                      {item.notes || "—"}
-                    </td>
-                    <td className="px-6 py-4 text-right">
-                      <RequireRole roles={["admin", "assessor"]}>
-                        <Button
-                          size="sm"
-                          variant="ghost"
-                          onClick={() => setItemToDelete(item)}
-                          className="text-rose-400 hover:text-rose-300"
-                          title="Delete scope rule"
-                        >
-                          <Trash2 className="h-4 w-4" />
-                        </Button>
-                      </RequireRole>
-                    </td>
+          <div className="rounded-2xl bg-surface overflow-hidden">
+            <div className="overflow-x-auto">
+              <table className="min-w-full text-left text-sm">
+                <thead className="bg-surface-inset text-xs font-semibold uppercase tracking-wider text-slate-400">
+                  <tr>
+                    <th className="px-6 py-3.5">Asset Rule</th>
+                    <th className="px-6 py-3.5">Boundary Status</th>
+                    <th className="px-6 py-3.5">Notes</th>
+                    <th className="px-6 py-3.5 text-right">Actions</th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
+                </thead>
+                <tbody className="divide-y divide-white/[0.04] text-slate-300">
+                  {target.scope_items.map((item) => (
+                    <tr key={item.id} className="transition-colors hover:bg-surface-elevated/60">
+                      <td className="px-6 py-4 font-mono text-xs font-medium text-slate-200">
+                        {item.asset}
+                      </td>
+                      <td className="px-6 py-4">
+                        {item.in_scope ? (
+                          <Badge variant="success" size="sm" icon={<ShieldCheck className="h-3.5 w-3.5" />}>
+                            IN-SCOPE (Allowed)
+                          </Badge>
+                        ) : (
+                          <div className="flex flex-col items-start gap-1">
+                            <Badge variant="danger" size="sm" icon={<ShieldAlert className="h-3.5 w-3.5" />}>
+                              OUT-OF-SCOPE (Blacklist)
+                            </Badge>
+                            <span className="text-xs text-rose-400 font-mono">
+                              Blocked (blacklist wins over in-scope rules)
+                            </span>
+                          </div>
+                        )}
+                      </td>
+                      <td className="px-6 py-4 text-xs text-slate-400 max-w-xs truncate">
+                        {item.notes || "—"}
+                      </td>
+                      <td className="px-6 py-4 text-right">
+                        <RequireRole roles={["admin", "assessor"]}>
+                          <Button
+                            size="sm"
+                            variant="ghost"
+                            onClick={() => setItemToDelete(item)}
+                            className="text-rose-400 hover:text-rose-300"
+                            title="Delete scope rule"
+                          >
+                            <Trash2 className="h-4 w-4" />
+                          </Button>
+                        </RequireRole>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
           </div>
         )}
       </div>
 
-      {/* Scope Check Tool (Demo and Oral-Defense feature) */}
-      <div className="rounded-lg border border-slate-800 bg-slate-900/60 p-6 space-y-4">
+      {/* Scope Check Tool */}
+      <div className="rounded-2xl bg-surface p-6 space-y-4">
         <div>
-          <h2 className="text-base font-bold text-slate-100 flex items-center space-x-2">
+          <h2 className="text-base font-bold text-white flex items-center gap-2">
             <HelpCircle className="h-5 w-5 text-cyan-400" />
             <span>Scope Check Verification Tool</span>
           </h2>
           <p className="text-xs text-slate-400 mt-1">
-            Test candidate URLs, hostnames, IP addresses, or path prefixes against the backend's scope decision engine
-            (`POST /api/v1/targets/{"{id}"}/scope/validate`).
+            Test candidate URLs, hostnames, IP addresses, or path prefixes against the backend&apos;s scope decision engine
+            (<code className="font-mono text-slate-300">POST /api/v1/targets/{"{id}"}/scope/validate</code>).
           </p>
         </div>
 
@@ -303,7 +307,7 @@ export function TargetDetailPage() {
               placeholder="e.g. http://localhost:8080/admin or 192.168.1.50"
               value={candidateAsset}
               onChange={(e) => setCandidateAsset(e.target.value)}
-              className="w-full rounded-md border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-slate-100 placeholder-slate-500 focus:border-cyan-500 focus:outline-none focus:ring-1 focus:ring-cyan-500"
+              className="w-full rounded-xl bg-surface-inset px-3.5 py-2.5 text-sm text-slate-100 placeholder-slate-500 transition-colors focus:bg-surface-elevated focus:outline-none focus:ring-2 focus:ring-cyan-500/30"
             />
           </div>
           <Button type="submit" isLoading={scopeValidatorMutation.isPending}>
@@ -313,20 +317,20 @@ export function TargetDetailPage() {
 
         {scopeValidatorMutation.data && (
           <div
-            className={`rounded-lg border p-4 text-sm animate-in fade-in duration-200 ${
+            className={`rounded-2xl p-4 text-sm ${
               scopeValidatorMutation.data.in_scope
-                ? "border-emerald-800/80 bg-emerald-950/30 text-emerald-200"
-                : "border-rose-800/80 bg-rose-950/30 text-rose-200"
+                ? "bg-emerald-500/10 text-emerald-100"
+                : "bg-rose-500/10 text-rose-100"
             }`}
           >
-            <div className="flex items-start space-x-3">
+            <div className="flex items-start gap-3">
               {scopeValidatorMutation.data.in_scope ? (
                 <CheckCircle2 className="h-5 w-5 text-emerald-400 shrink-0 mt-0.5" />
               ) : (
                 <XCircle className="h-5 w-5 text-rose-400 shrink-0 mt-0.5" />
               )}
               <div className="space-y-1">
-                <div className="flex items-center space-x-2">
+                <div className="flex items-center gap-2">
                   <span className="font-semibold text-sm">
                     {scopeValidatorMutation.data.in_scope ? "AUTHORIZED / IN-SCOPE" : "REJECTED / OUT-OF-SCOPE"}
                   </span>
@@ -347,7 +351,7 @@ export function TargetDetailPage() {
         )}
 
         {scopeValidatorMutation.isError && (
-          <div className="rounded-lg border border-rose-900/50 bg-rose-950/20 p-4 text-xs text-rose-300">
+          <div className="rounded-xl bg-rose-500/10 p-4 text-xs text-rose-300">
             Validation check failed: {scopeValidatorMutation.error?.message}
           </div>
         )}

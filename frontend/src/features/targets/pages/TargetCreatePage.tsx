@@ -63,14 +63,14 @@ export function TargetCreatePage() {
 
   return (
     <div className="max-w-2xl mx-auto space-y-6">
-      <div className="border-b border-slate-800 pb-4">
-        <h1 className="text-2xl font-bold tracking-tight text-slate-100">Create Assessment Target</h1>
+      <div>
+        <h1 className="text-2xl font-extrabold tracking-tight text-white">Create Assessment Target</h1>
         <p className="text-sm text-slate-400 mt-1">
           Register an approved environment and establish initial authorization bounds.
         </p>
       </div>
 
-      <div className="rounded-lg border border-cyan-900/40 bg-cyan-950/20 p-4 text-xs text-cyan-200/90 flex items-start space-x-3">
+      <div className="rounded-2xl bg-cyan-500/10 p-4 text-xs sm:text-sm text-cyan-100/90 flex items-start gap-3">
         <Shield className="h-5 w-5 text-cyan-400 shrink-0 mt-0.5" />
         <div>
           <span className="font-semibold text-cyan-300">Policy Guidance: </span>
@@ -79,7 +79,7 @@ export function TargetCreatePage() {
         </div>
       </div>
 
-      <form onSubmit={handleSubmit} className="space-y-5 rounded-lg border border-slate-800 bg-slate-900/60 p-6">
+      <form onSubmit={handleSubmit} className="space-y-5 rounded-2xl bg-surface p-6">
         <Input
           label="Target Name"
           required
@@ -106,7 +106,7 @@ export function TargetCreatePage() {
           </label>
           <textarea
             rows={3}
-            className="block w-full rounded-md border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-slate-100 placeholder-slate-500 focus:border-cyan-500 focus:outline-none focus:ring-1 focus:ring-cyan-500"
+            className="block w-full rounded-xl bg-surface-inset px-3.5 py-2.5 text-sm text-slate-100 placeholder-slate-500 transition-colors focus:bg-surface-elevated focus:outline-none focus:ring-2 focus:ring-cyan-500/30"
             placeholder="Target tech stack, port ranges, deployment topology..."
             value={formData.description || ""}
             onChange={(e) => setFormData({ ...formData, description: e.target.value })}
@@ -124,13 +124,13 @@ export function TargetCreatePage() {
         />
 
         {createMutation.isError && (
-          <div className="rounded-md border border-rose-900/50 bg-rose-950/20 p-3 text-xs text-rose-300 flex items-center space-x-2">
+          <div className="rounded-xl bg-rose-500/10 p-3 text-xs text-rose-300 flex items-center gap-2">
             <AlertCircle className="h-4 w-4 shrink-0 text-rose-400" />
             <span>{createMutation.error?.message || "Failed to create target."}</span>
           </div>
         )}
 
-        <div className="flex items-center justify-end space-x-3 pt-4 border-t border-slate-800">
+        <div className="flex items-center justify-end gap-3 pt-2">
           <Button type="button" variant="secondary" onClick={() => navigate("/targets")}>
             Cancel
           </Button>
@@ -142,4 +142,3 @@ export function TargetCreatePage() {
     </div>
   );
 }
-

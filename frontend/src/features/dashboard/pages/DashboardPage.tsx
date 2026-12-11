@@ -57,6 +57,9 @@ export function DashboardPage() {
       {/* Page Header */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div className="space-y-1">
+          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-cyan-400">
+            Platform Overview
+          </p>
           <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
             Security Assessment Dashboard
           </h1>
@@ -70,7 +73,7 @@ export function DashboardPage() {
       {unverifiedTotal > 0 && (
         <div
           role="alert"
-          className="rounded-xl border-l-4 border-amber-400 bg-amber-500/10 p-4 text-amber-100 flex items-start space-x-3"
+          className="rounded-2xl bg-amber-500/10 p-4 text-amber-100 flex items-start gap-3"
         >
           <AlertTriangle className="h-5 w-5 text-amber-400 shrink-0 mt-0.5" />
           <div className="text-xs sm:text-sm">

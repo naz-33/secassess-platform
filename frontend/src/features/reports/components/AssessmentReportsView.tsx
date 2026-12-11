@@ -165,11 +165,11 @@ export function AssessmentReportsView({ assessmentId }: AssessmentReportsViewPro
   const hasApprovedExecutiveSummary = dashboardData?.ai?.has_approved_executive_summary ?? false;
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-6">
       {/* Export Section */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 p-4 rounded-lg border border-slate-800 bg-slate-900/60">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 p-5 rounded-2xl bg-surface">
         <div>
-          <h2 className="text-sm font-semibold text-slate-100 flex items-center space-x-2">
+          <h2 className="text-sm font-semibold text-white flex items-center gap-2">
             <FileSpreadsheet className="h-4 w-4 text-cyan-400" />
             <span>Raw Finding Exports (Authenticated)</span>
           </h2>
@@ -177,10 +177,10 @@ export function AssessmentReportsView({ assessmentId }: AssessmentReportsViewPro
             Export confirmed assessment findings directly via authenticated stream download.
           </p>
         </div>
-        <div className="flex items-center space-x-2">
+        <div className="flex items-center gap-2">
           <Button
             size="sm"
-            variant="outline"
+            variant="secondary"
             isLoading={exportingType === "csv"}
             onClick={() => handleExportFindings("csv")}
           >
@@ -189,7 +189,7 @@ export function AssessmentReportsView({ assessmentId }: AssessmentReportsViewPro
           </Button>
           <Button
             size="sm"
-            variant="outline"
+            variant="secondary"
             isLoading={exportingType === "json"}
             onClick={() => handleExportFindings("json")}
           >
@@ -203,17 +203,17 @@ export function AssessmentReportsView({ assessmentId }: AssessmentReportsViewPro
       <RequireRole roles={["admin", "assessor"]}>
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           {/* Readiness Checklist */}
-          <div className="rounded-lg border border-slate-800 bg-slate-900/60 p-5 space-y-4">
-            <div className="flex items-center space-x-2 border-b border-slate-800 pb-3">
+          <div className="rounded-2xl bg-surface p-5 space-y-4">
+            <div className="flex items-center gap-2 pb-1">
               <ShieldAlert className="h-4 w-4 text-cyan-400" />
-              <h3 className="text-sm font-semibold text-slate-100">
+              <h3 className="text-sm font-semibold text-white">
                 Report Readiness Checklist
               </h3>
             </div>
 
             <div className="space-y-3 text-xs">
               {/* Unverified Findings Notice */}
-              <div className="p-2.5 rounded border border-slate-800 bg-slate-950/60 space-y-1">
+              <div className="p-3.5 rounded-xl bg-surface-inset space-y-1.5">
                 <div className="flex items-center justify-between font-medium">
                   <span className="text-slate-300">Unverified Findings:</span>
                   <Badge variant={unverifiedCount > 0 ? "warning" : "success"} size="sm">
@@ -221,18 +221,18 @@ export function AssessmentReportsView({ assessmentId }: AssessmentReportsViewPro
                   </Badge>
                 </div>
                 {unverifiedCount > 0 ? (
-                  <p className="text-amber-400/90 text-[11px] leading-tight">
-                    Warning: Report will be marked as "Draft" because unverified candidate findings remain.
+                  <p className="text-amber-300/90 text-xs leading-relaxed">
+                    Warning: Report will be marked as &quot;Draft&quot; because unverified candidate findings remain.
                   </p>
                 ) : (
-                  <p className="text-emerald-400/90 text-[11px] leading-tight">
+                  <p className="text-emerald-300/90 text-xs leading-relaxed">
                     All findings have been verified by an assessor.
                   </p>
                 )}
               </div>
 
               {/* Confirmed Findings Count */}
-              <div className="p-2.5 rounded border border-slate-800 bg-slate-950/60 space-y-1">
+              <div className="p-3.5 rounded-xl bg-surface-inset space-y-1.5">
                 <div className="flex items-center justify-between font-medium">
                   <span className="text-slate-300">Confirmed Findings:</span>
                   <Badge variant={confirmedCount > 0 ? "success" : "neutral"} size="sm">
@@ -240,14 +240,14 @@ export function AssessmentReportsView({ assessmentId }: AssessmentReportsViewPro
                   </Badge>
                 </div>
                 {confirmedCount === 0 && (
-                  <p className="text-slate-400 text-[11px] leading-tight">
+                  <p className="text-slate-400 text-xs leading-relaxed">
                     Notice: Zero confirmed findings recorded. The report will reflect a clean or pending posture.
                   </p>
                 )}
               </div>
 
               {/* Approved Executive Summary */}
-              <div className="p-2.5 rounded border border-slate-800 bg-slate-950/60 space-y-1">
+              <div className="p-3.5 rounded-xl bg-surface-inset space-y-1.5">
                 <div className="flex items-center justify-between font-medium">
                   <span className="text-slate-300">Executive Summary:</span>
                   <Badge variant={hasApprovedExecutiveSummary ? "success" : "warning"} size="sm">
@@ -255,7 +255,7 @@ export function AssessmentReportsView({ assessmentId }: AssessmentReportsViewPro
                   </Badge>
                 </div>
                 {!hasApprovedExecutiveSummary ? (
-                  <p className="text-amber-400/90 text-[11px] leading-tight">
+                  <p className="text-amber-300/90 text-xs leading-relaxed">
                     No approved AI executive summary exists. You can review and approve a draft in the{" "}
                     <Link
                       to={`/assessments/${assessmentId}`}
@@ -266,7 +266,7 @@ export function AssessmentReportsView({ assessmentId }: AssessmentReportsViewPro
                     .
                   </p>
                 ) : (
-                  <p className="text-emerald-400/90 text-[11px] leading-tight">
+                  <p className="text-emerald-300/90 text-xs leading-relaxed">
                     Approved executive narrative ready for inclusion.
                   </p>
                 )}
@@ -275,11 +275,11 @@ export function AssessmentReportsView({ assessmentId }: AssessmentReportsViewPro
           </div>
 
           {/* Report Generation Form */}
-          <div className="lg:col-span-2 rounded-lg border border-slate-800 bg-slate-900/60 p-5 space-y-4">
-            <div className="flex items-center justify-between border-b border-slate-800 pb-3">
-              <div className="flex items-center space-x-2">
+          <div className="lg:col-span-2 rounded-2xl bg-surface p-6 space-y-4">
+            <div className="flex items-center justify-between pb-1">
+              <div className="flex items-center gap-2">
                 <FileText className="h-4 w-4 text-cyan-400" />
-                <h3 className="text-sm font-semibold text-slate-100">
+                <h3 className="text-sm font-semibold text-white">
                   Compile New Assessment Report
                 </h3>
               </div>
@@ -287,17 +287,17 @@ export function AssessmentReportsView({ assessmentId }: AssessmentReportsViewPro
 
             {/* Error alerts */}
             {conflictError && (
-              <div role="alert" className="p-3 rounded bg-amber-950/60 border border-amber-800 text-amber-200 text-xs">
+              <div role="alert" className="p-3.5 rounded-xl bg-amber-500/10 text-amber-200 text-xs">
                 {conflictError}
               </div>
             )}
             {pdfUnavailableError && (
-              <div role="alert" className="p-3 rounded bg-amber-950/60 border border-amber-800 text-amber-200 text-xs">
+              <div role="alert" className="p-3.5 rounded-xl bg-amber-500/10 text-amber-200 text-xs">
                 {pdfUnavailableError}
               </div>
             )}
             {generalError && (
-              <div role="alert" className="p-3 rounded bg-rose-950/60 border border-rose-800 text-rose-200 text-xs">
+              <div role="alert" className="p-3.5 rounded-xl bg-rose-500/10 text-rose-200 text-xs">
                 {generalError}
               </div>
             )}
@@ -305,13 +305,14 @@ export function AssessmentReportsView({ assessmentId }: AssessmentReportsViewPro
             <form onSubmit={handleGenerate} className="space-y-4 text-xs">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block font-medium text-slate-300 mb-1">
+                  <label htmlFor="report-format-select" className="block font-medium text-slate-300 mb-1.5">
                     Output Format
                   </label>
                   <select
+                    id="report-format-select"
                     value={format}
                     onChange={(e: React.ChangeEvent<HTMLSelectElement>) => setFormat(e.target.value as "docx" | "pdf")}
-                    className="w-full bg-slate-950 border border-slate-800 rounded px-3 py-2 text-slate-200 focus:outline-none focus:border-cyan-500"
+                    className="w-full bg-surface-inset rounded-xl px-3.5 py-2.5 text-slate-200 transition-colors focus:bg-surface-elevated focus:outline-none focus:ring-2 focus:ring-cyan-500/30"
                   >
                     <option value="docx">Microsoft Word (DOCX)</option>
                     <option value="pdf">Adobe PDF (PDF)</option>
@@ -319,12 +320,12 @@ export function AssessmentReportsView({ assessmentId }: AssessmentReportsViewPro
                 </div>
 
                 <div className="flex items-center pt-5">
-                  <label className="flex items-center space-x-2 cursor-pointer text-slate-300">
+                  <label className="flex items-center gap-2.5 cursor-pointer text-slate-300">
                     <input
                       type="checkbox"
                       checked={includeAppendix}
                       onChange={(e: React.ChangeEvent<HTMLInputElement>) => setIncludeAppendix(e.target.checked)}
-                      className="rounded border-slate-700 bg-slate-950 text-cyan-600 focus:ring-0"
+                      className="rounded bg-surface-inset text-cyan-500 focus:ring-2 focus:ring-cyan-500/30"
                     />
                     <span>Include Unverified Findings Appendix</span>
                   </label>
@@ -341,23 +342,24 @@ export function AssessmentReportsView({ assessmentId }: AssessmentReportsViewPro
               </div>
 
               <div>
-                <label className="block font-medium text-slate-300 mb-1">
+                <label htmlFor="report-notes-textarea" className="block font-medium text-slate-300 mb-1.5">
                   Report Executive Notes / Scope Addendum (Optional)
                 </label>
                 <textarea
+                  id="report-notes-textarea"
                   rows={2}
                   value={notes}
                   onChange={(e: React.ChangeEvent<HTMLTextAreaElement>) => setNotes(e.target.value)}
                   placeholder="Additional context or notes for report stakeholders..."
-                  className="w-full bg-slate-950 border border-slate-800 rounded p-2.5 text-slate-200 text-xs focus:outline-none focus:border-cyan-500"
+                  className="w-full bg-surface-inset rounded-xl p-3 text-slate-200 text-xs placeholder-slate-500 transition-colors focus:bg-surface-elevated focus:outline-none focus:ring-2 focus:ring-cyan-500/30"
                 />
               </div>
 
               <div className="pt-2 flex items-center justify-between">
-                <div className="text-[11px] text-slate-400">
+                <div className="text-xs text-slate-400">
                   {isPolling && (
                     <span className="flex items-center text-cyan-400">
-                      <RefreshCw className="h-3 w-3 animate-spin mr-1.5" />
+                      <RefreshCw className="h-3.5 w-3.5 animate-spin mr-1.5" />
                       Compiling report... polling status.
                     </span>
                   )}
@@ -384,7 +386,7 @@ export function AssessmentReportsView({ assessmentId }: AssessmentReportsViewPro
       {/* Generated Reports Table */}
       <div className="space-y-4">
         <div className="flex items-center justify-between">
-          <h2 className="text-base font-bold text-slate-100 flex items-center space-x-2">
+          <h2 className="text-base font-bold text-slate-100 flex items-center gap-2">
             <FileText className="h-4 w-4 text-cyan-400" />
             <span>Generated Reports</span>
           </h2>
@@ -394,37 +396,37 @@ export function AssessmentReportsView({ assessmentId }: AssessmentReportsViewPro
             onClick={() => refetchReports()}
             title="Refresh list"
           >
-            <RefreshCw className="h-3.5 w-3.5 mr-1" />
+            <RefreshCw className="h-3.5 w-3.5 mr-1.5" />
             Refresh
           </Button>
         </div>
 
         {reports && reports.length > 0 ? (
-          <div className="rounded border border-slate-800 bg-slate-900/60 overflow-hidden">
+          <div className="rounded-2xl bg-surface overflow-hidden">
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs">
-                <thead className="bg-slate-950/70 border-b border-slate-800 text-slate-400">
+                <thead className="bg-surface-inset text-slate-400">
                   <tr>
-                    <th className="py-3 px-4 font-semibold uppercase tracking-wider">Version</th>
-                    <th className="py-3 px-4 font-semibold uppercase tracking-wider">Format</th>
-                    <th className="py-3 px-4 font-semibold uppercase tracking-wider">Status</th>
-                    <th className="py-3 px-4 font-semibold uppercase tracking-wider">Generated At</th>
-                    <th className="py-3 px-4 font-semibold uppercase tracking-wider">Confirmed / Unverified</th>
-                    <th className="py-3 px-4 font-semibold uppercase tracking-wider">Size</th>
-                    <th className="py-3 px-4 font-semibold uppercase tracking-wider">SHA-256 Digest</th>
-                    <th className="py-3 px-4 font-semibold uppercase tracking-wider text-right">Actions</th>
+                    <th className="py-3.5 px-4 font-semibold uppercase tracking-wider">Version</th>
+                    <th className="py-3.5 px-4 font-semibold uppercase tracking-wider">Format</th>
+                    <th className="py-3.5 px-4 font-semibold uppercase tracking-wider">Status</th>
+                    <th className="py-3.5 px-4 font-semibold uppercase tracking-wider">Generated At</th>
+                    <th className="py-3.5 px-4 font-semibold uppercase tracking-wider">Confirmed / Unverified</th>
+                    <th className="py-3.5 px-4 font-semibold uppercase tracking-wider">Size</th>
+                    <th className="py-3.5 px-4 font-semibold uppercase tracking-wider">SHA-256 Digest</th>
+                    <th className="py-3.5 px-4 font-semibold uppercase tracking-wider text-right">Actions</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-800 text-slate-300">
+                <tbody className="divide-y divide-white/[0.04] text-slate-300">
                   {reports.map((report: ReportRead) => (
-                    <tr key={report.id} className="hover:bg-slate-800/40 transition-colors">
-                      <td className="py-3 px-4 font-mono font-medium text-slate-100">
+                    <tr key={report.id} className="hover:bg-surface-elevated/60 transition-colors">
+                      <td className="py-3.5 px-4 font-mono font-medium text-slate-100">
                         v{report.version}
                       </td>
-                      <td className="py-3 px-4 uppercase font-semibold text-slate-300">
+                      <td className="py-3.5 px-4 uppercase font-semibold text-slate-300">
                         {report.format}
                       </td>
-                      <td className="py-3 px-4">
+                      <td className="py-3.5 px-4">
                         <Badge
                           size="sm"
                           variant={
@@ -438,17 +440,17 @@ export function AssessmentReportsView({ assessmentId }: AssessmentReportsViewPro
                           {report.status}
                         </Badge>
                         {report.error && (
-                          <span className="block text-[10px] text-rose-400 truncate max-w-xs mt-0.5">
+                          <span className="block text-xs text-rose-400 truncate max-w-xs mt-0.5">
                             {report.error}
                           </span>
                         )}
                       </td>
-                      <td className="py-3 px-4 font-mono text-slate-400">
+                      <td className="py-3.5 px-4 font-mono text-slate-400 tabular-nums">
                         {report.generated_at
                           ? new Date(report.generated_at).toLocaleString()
                           : "In progress"}
                       </td>
-                      <td className="py-3 px-4 font-mono">
+                      <td className="py-3.5 px-4 font-mono tabular-nums">
                         <span className="text-emerald-400">
                           {report.confirmed_count_at_generation}
                         </span>{" "}
@@ -457,15 +459,15 @@ export function AssessmentReportsView({ assessmentId }: AssessmentReportsViewPro
                           {report.unverified_count_at_generation}
                         </span>
                       </td>
-                      <td className="py-3 px-4 font-mono text-slate-400">
+                      <td className="py-3.5 px-4 font-mono text-slate-400 tabular-nums">
                         {report.size_bytes
                           ? `${(report.size_bytes / 1024).toFixed(1)} KB`
                           : "—"}
                       </td>
-                      <td className="py-3 px-4 font-mono">
+                      <td className="py-3.5 px-4 font-mono">
                         {report.sha256 ? (
-                          <div className="flex items-center space-x-1.5">
-                            <span className="text-[10px] text-slate-400 truncate max-w-[120px]">
+                          <div className="flex items-center gap-1.5">
+                            <span className="text-xs text-slate-400 truncate max-w-[120px]">
                               {report.sha256}
                             </span>
                             <button
@@ -474,9 +476,9 @@ export function AssessmentReportsView({ assessmentId }: AssessmentReportsViewPro
                               title="Copy SHA-256 Digest"
                             >
                               {copiedSha === report.sha256 ? (
-                                <Check className="h-3 w-3 text-emerald-400" />
+                                <Check className="h-3.5 w-3.5 text-emerald-400" />
                               ) : (
-                                <Copy className="h-3 w-3" />
+                                <Copy className="h-3.5 w-3.5" />
                               )}
                             </button>
                           </div>
@@ -484,7 +486,7 @@ export function AssessmentReportsView({ assessmentId }: AssessmentReportsViewPro
                           <span className="text-slate-500">—</span>
                         )}
                       </td>
-                      <td className="py-3 px-4 text-right">
+                      <td className="py-3.5 px-4 text-right">
                         {report.status === "completed" && (
                           <Button
                             size="sm"

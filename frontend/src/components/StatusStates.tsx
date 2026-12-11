@@ -49,7 +49,7 @@ export function ErrorState({
   const details = (error as any)?.details;
 
   return (
-    <div className="rounded-xl border-l-4 border-rose-400 bg-rose-500/10 p-6 text-slate-200">
+    <div className="rounded-2xl bg-rose-500/10 p-6 text-slate-200">
       <div className="flex items-start space-x-3">
         <AlertCircle className="h-6 w-6 text-rose-400 shrink-0 mt-0.5" />
         <div className="flex-1 space-y-2">
@@ -67,7 +67,7 @@ export function ErrorState({
           )}
           {onRetry && (
             <div className="pt-2">
-              <Button size="sm" variant="outline" onClick={onRetry}>
+              <Button size="sm" variant="secondary" onClick={onRetry}>
                 <RefreshCw className="h-3.5 w-3.5 mr-1.5" />
                 Retry
               </Button>

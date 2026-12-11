@@ -101,7 +101,7 @@ export function FindingDetailPage() {
       {isAiProposed && (
         <div
           role="alert"
-          className="p-4 rounded-xl border-l-4 border-indigo-400 bg-indigo-500/10 text-xs text-indigo-100 flex items-start gap-3"
+          className="p-4 rounded-2xl bg-indigo-500/10 text-xs text-indigo-100 flex items-start gap-3"
         >
           <Bot className="h-5 w-5 text-purple-400 shrink-0 mt-0.5" aria-hidden="true" />
           <div className="space-y-1">
@@ -167,7 +167,7 @@ export function FindingDetailPage() {
 
       {/* AI Explanation Panel */}
       {displayedExplainAnalysis?.status === "pending" && (
-        <div role="status" className="p-4 rounded-xl border-l-4 border-indigo-400 bg-indigo-500/10 text-xs text-indigo-200 flex items-center gap-2.5">
+        <div role="status" className="p-4 rounded-2xl bg-indigo-500/10 text-xs text-indigo-200 flex items-center gap-2.5">
           <Clock className="h-4 w-4 animate-spin text-indigo-400 shrink-0" />
           <span>AI deep explanation and remediation guidance is generating in the background...</span>
         </div>

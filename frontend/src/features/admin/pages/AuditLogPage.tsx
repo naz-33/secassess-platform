@@ -70,11 +70,11 @@ export function AuditLogPage() {
   const userMap = new Map<string, UserRead>((users || []).map((u: UserRead) => [u.id, u]));
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-6 max-w-7xl mx-auto">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b border-slate-800 pb-5">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div className="space-y-1">
-          <h1 className="text-xl sm:text-2xl font-bold text-slate-100">
+          <h1 className="text-2xl font-extrabold tracking-tight text-white">
             Security Audit Trail
           </h1>
           <p className="text-xs sm:text-sm text-slate-400">
@@ -84,31 +84,36 @@ export function AuditLogPage() {
       </div>
 
       {/* Filters Toolbar */}
-      <div className="rounded-lg border border-slate-800 bg-slate-900/60 p-4 space-y-4">
-        <div className="flex items-center space-x-2 text-xs font-semibold uppercase tracking-wider text-slate-400">
+      <div className="rounded-2xl bg-surface p-5 space-y-4">
+        <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-slate-400">
           <Filter className="h-3.5 w-3.5 text-cyan-400" />
           <span>Filter Audit Trail</span>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
           <div>
-            <label htmlFor="audit-action-filter" className="block text-slate-400 font-medium mb-1">Action Type</label>
+            <label htmlFor="audit-action-filter" className="block text-slate-300 font-medium mb-1.5">
+              Action Type
+            </label>
             <input
               id="audit-action-filter"
               type="text"
               placeholder="e.g. login, verify, scan"
               value={actionInput}
               onChange={(e) => setActionInput(e.target.value)}
-              className="w-full bg-slate-950 border border-slate-800 rounded px-2.5 py-1.5 text-slate-200 placeholder-slate-600 focus:outline-none focus:border-cyan-500"
+              className="w-full bg-surface-inset rounded-xl px-3 py-2 text-slate-200 placeholder-slate-500 transition-colors focus:bg-surface-elevated focus:outline-none focus:ring-2 focus:ring-cyan-500/30"
             />
           </div>
 
           <div>
-            <label className="block text-slate-400 font-medium mb-1">Actor User</label>
+            <label htmlFor="audit-user-filter" className="block text-slate-300 font-medium mb-1.5">
+              Actor User
+            </label>
             <select
+              id="audit-user-filter"
               value={userInput}
               onChange={(e) => setUserInput(e.target.value)}
-              className="w-full bg-slate-950 border border-slate-800 rounded px-2.5 py-1.5 text-slate-200 focus:outline-none focus:border-cyan-500"
+              className="w-full bg-surface-inset rounded-xl px-3 py-2 text-slate-200 transition-colors focus:bg-surface-elevated focus:outline-none focus:ring-2 focus:ring-cyan-500/30"
             >
               <option value="">All Users</option>
               {(users || []).map((u: UserRead) => (
@@ -120,57 +125,63 @@ export function AuditLogPage() {
           </div>
 
           <div>
-            <label className="block text-slate-400 font-medium mb-1">From Date</label>
+            <label htmlFor="audit-start-date" className="block text-slate-300 font-medium mb-1.5">
+              From Date
+            </label>
             <input
+              id="audit-start-date"
               type="date"
               value={startDateInput}
               onChange={(e) => setStartDateInput(e.target.value)}
-              className="w-full bg-slate-950 border border-slate-800 rounded px-2.5 py-1.5 text-slate-200 focus:outline-none focus:border-cyan-500"
+              className="w-full bg-surface-inset rounded-xl px-3 py-2 text-slate-200 transition-colors focus:bg-surface-elevated focus:outline-none focus:ring-2 focus:ring-cyan-500/30"
             />
           </div>
 
           <div>
-            <label className="block text-slate-400 font-medium mb-1">To Date</label>
+            <label htmlFor="audit-end-date" className="block text-slate-300 font-medium mb-1.5">
+              To Date
+            </label>
             <input
+              id="audit-end-date"
               type="date"
               value={endDateInput}
               onChange={(e) => setEndDateInput(e.target.value)}
-              className="w-full bg-slate-950 border border-slate-800 rounded px-2.5 py-1.5 text-slate-200 focus:outline-none focus:border-cyan-500"
+              className="w-full bg-surface-inset rounded-xl px-3 py-2 text-slate-200 transition-colors focus:bg-surface-elevated focus:outline-none focus:ring-2 focus:ring-cyan-500/30"
             />
           </div>
         </div>
 
-          <div className="flex items-center space-x-2">
-            <Button
-              size="sm"
-              variant="outline"
-              onClick={handleApplyFilters}
-            >
-              Apply Filter
+        <div className="flex items-center gap-2">
+          <Button
+            size="sm"
+            variant="secondary"
+            onClick={handleApplyFilters}
+          >
+            Apply Filter
+          </Button>
+          {(appliedFilters.action || appliedFilters.user_id || appliedFilters.start_date || appliedFilters.end_date || actionInput || userInput || startDateInput || endDateInput) && (
+            <Button size="sm" variant="ghost" onClick={handleResetFilters}>
+              Clear Filters
             </Button>
-            {(appliedFilters.action || appliedFilters.user_id || appliedFilters.start_date || appliedFilters.end_date || actionInput || userInput || startDateInput || endDateInput) && (
-              <Button size="sm" variant="ghost" onClick={handleResetFilters}>
-                Clear Filters
-              </Button>
-            )}
-          </div>
+          )}
+        </div>
       </div>
 
       {/* Logs Table (Read-Only) */}
-      <div className="rounded border border-slate-800 bg-slate-900/60 overflow-hidden">
+      <div className="rounded-2xl bg-surface overflow-hidden">
         {logs && logs.length > 0 ? (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="bg-slate-950/70 border-b border-slate-800 text-slate-400">
+              <thead className="bg-surface-inset text-slate-400">
                 <tr>
-                  <th className="w-8 py-3 px-3"></th>
-                  <th className="py-3 px-4 font-semibold uppercase tracking-wider">Timestamp</th>
-                  <th className="py-3 px-4 font-semibold uppercase tracking-wider">Action</th>
-                  <th className="py-3 px-4 font-semibold uppercase tracking-wider">User</th>
-                  <th className="py-3 px-4 font-semibold uppercase tracking-wider">Audit Details Preview</th>
+                  <th className="w-8 py-3.5 px-3"></th>
+                  <th className="py-3.5 px-4 font-semibold uppercase tracking-wider">Timestamp</th>
+                  <th className="py-3.5 px-4 font-semibold uppercase tracking-wider">Action</th>
+                  <th className="py-3.5 px-4 font-semibold uppercase tracking-wider">User</th>
+                  <th className="py-3.5 px-4 font-semibold uppercase tracking-wider">Audit Details Preview</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-800 text-slate-300">
+              <tbody className="divide-y divide-white/[0.04] text-slate-300">
                 {logs.map((log: AuditLogRead) => {
                   const isExpanded = expandedIds[log.id];
                   const actor = log.user_id ? userMap.get(log.user_id) : null;
@@ -179,35 +190,35 @@ export function AuditLogPage() {
                     <tr
                       key={log.id}
                       onClick={() => toggleExpand(log.id)}
-                      className="hover:bg-slate-800/40 transition-colors cursor-pointer"
+                      className="hover:bg-surface-elevated/60 transition-colors cursor-pointer"
                     >
-                      <td className="py-3 px-3 text-slate-500">
+                      <td className="py-3.5 px-3 text-slate-500">
                         {isExpanded ? (
                           <ChevronDown className="h-4 w-4" />
                         ) : (
                           <ChevronRight className="h-4 w-4" />
                         )}
                       </td>
-                      <td className="py-3 px-4 font-mono text-slate-400 whitespace-nowrap">
+                      <td className="py-3.5 px-4 font-mono text-slate-400 whitespace-nowrap tabular-nums">
                         {new Date(log.created_at).toLocaleString()}
                       </td>
-                      <td className="py-3 px-4 font-mono font-semibold text-cyan-400">
+                      <td className="py-3.5 px-4 font-mono font-semibold text-cyan-400">
                         {log.action}
                       </td>
-                      <td className="py-3 px-4">
+                      <td className="py-3.5 px-4">
                         {actor ? (
                           <span className="font-medium text-slate-200">
-                            {actor.name} <span className="font-mono text-slate-500 text-[11px]">({actor.email})</span>
+                            {actor.name} <span className="font-mono text-slate-400 text-xs">({actor.email})</span>
                           </span>
                         ) : log.user_id ? (
-                          <span className="font-mono text-slate-500 text-[11px]">
+                          <span className="font-mono text-slate-400 text-xs">
                             {log.user_id}
                           </span>
                         ) : (
                           <span className="text-slate-500 italic">System</span>
                         )}
                       </td>
-                      <td className="py-3 px-4 font-mono text-[11px] text-slate-400 truncate max-w-md">
+                      <td className={`py-3.5 px-4 font-mono text-xs text-slate-400 ${isExpanded ? "whitespace-pre-wrap break-all" : "truncate max-w-md"}`}>
                         {/* Untrusted content rendered purely as text */}
                         <span>{log.detail || "—"}</span>
                       </td>

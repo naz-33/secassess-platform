@@ -22,11 +22,14 @@ export function ReportsPage() {
   }
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-6 max-w-7xl mx-auto">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b border-slate-800 pb-5">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div className="space-y-1">
-          <h1 className="text-xl sm:text-2xl font-bold text-slate-100">
+          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-cyan-400">
+            Reporting Hub
+          </p>
+          <h1 className="text-2xl font-extrabold tracking-tight text-white">
             Assessment Reports
           </h1>
           <p className="text-xs sm:text-sm text-slate-400">
@@ -37,7 +40,7 @@ export function ReportsPage() {
 
       {/* Assessment Reports Navigator */}
       <div className="space-y-4">
-        <h2 className="text-base font-bold text-slate-100 flex items-center space-x-2">
+        <h2 className="text-base font-bold text-slate-100 flex items-center gap-2">
           <Layers className="h-4 w-4 text-cyan-400" />
           <span>Select Assessment to View or Generate Reports</span>
         </h2>
@@ -48,24 +51,24 @@ export function ReportsPage() {
             description="Create an assessment first to compile reports."
           />
         ) : (
-          <div className="rounded border border-slate-800 bg-slate-900/60 overflow-hidden">
+          <div className="rounded-2xl bg-surface overflow-hidden">
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs">
-                <thead className="bg-slate-950/70 border-b border-slate-800 text-slate-400">
+                <thead className="bg-surface-inset text-slate-400">
                   <tr>
-                    <th className="py-3 px-4 font-semibold uppercase tracking-wider">Assessment</th>
-                    <th className="py-3 px-4 font-semibold uppercase tracking-wider">Status</th>
-                    <th className="py-3 px-4 font-semibold uppercase tracking-wider">Created</th>
-                    <th className="py-3 px-4 font-semibold uppercase tracking-wider text-right">Actions</th>
+                    <th className="py-3.5 px-5 font-semibold uppercase tracking-wider">Assessment</th>
+                    <th className="py-3.5 px-5 font-semibold uppercase tracking-wider">Status</th>
+                    <th className="py-3.5 px-5 font-semibold uppercase tracking-wider">Created</th>
+                    <th className="py-3.5 px-5 font-semibold uppercase tracking-wider text-right">Actions</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-800 text-slate-300">
+                <tbody className="divide-y divide-white/[0.04] text-slate-300">
                   {assessments.map((a) => (
-                    <tr key={a.id} className="hover:bg-slate-800/40 transition-colors">
-                      <td className="py-3 px-4 font-semibold text-slate-100">
+                    <tr key={a.id} className="hover:bg-surface-elevated/60 transition-colors">
+                      <td className="py-3.5 px-5 text-sm font-semibold text-slate-100">
                         {a.name}
                       </td>
-                      <td className="py-3 px-4">
+                      <td className="py-3.5 px-5">
                         <Badge
                           size="sm"
                           variant={a.status === "completed" ? "success" : "info"}
@@ -73,13 +76,13 @@ export function ReportsPage() {
                           {a.status}
                         </Badge>
                       </td>
-                      <td className="py-3 px-4 font-mono text-slate-400">
+                      <td className="py-3.5 px-5 font-mono text-slate-400 tabular-nums">
                         {new Date(a.created_at).toLocaleDateString()}
                       </td>
-                      <td className="py-3 px-4 text-right">
+                      <td className="py-3.5 px-5 text-right">
                         <Link
                           to={`/assessments/${a.id}?tab=reports`}
-                          className="inline-flex items-center text-cyan-400 hover:text-cyan-300 font-medium"
+                          className="inline-flex items-center text-cyan-400 hover:text-cyan-300 font-semibold"
                         >
                           <span>Manage Reports</span>
                           <ArrowRight className="h-3.5 w-3.5 ml-1" />

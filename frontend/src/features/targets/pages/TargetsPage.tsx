@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { Plus, Search, ExternalLink, Trash2 } from "lucide-react";
+import { Plus, Search, ExternalLink, Trash2, Shield } from "lucide-react";
 import { useTargets, useDeleteTarget } from "../hooks";
 import { Button } from "../../../components/Button";
 import { Badge } from "../../../components/Badge";
@@ -26,17 +26,17 @@ export function TargetsPage() {
   });
 
   return (
-    <div className="space-y-5">
-      <div className="flex flex-col gap-4 border-b border-white/10 pb-4 sm:flex-row sm:items-center sm:justify-between">
+    <div className="space-y-6 max-w-7xl mx-auto">
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-xl font-semibold tracking-tight text-slate-100">Assessment Targets</h1>
-          <p className="mt-1 text-xs text-slate-400">
+          <h1 className="text-2xl font-extrabold tracking-tight text-white">Assessment Targets</h1>
+          <p className="mt-1 text-xs sm:text-sm text-slate-400">
             Approved infrastructure and domain boundaries for automated reconnaissance and security testing.
           </p>
         </div>
         <RequireRole roles={["admin", "assessor"]}>
           <Link to="/targets/new">
-            <Button size="sm" className="!rounded-md">
+            <Button size="sm">
               <Plus className="mr-1.5 h-3.5 w-3.5" />
               New Target
             </Button>
@@ -44,16 +44,26 @@ export function TargetsPage() {
         </RequireRole>
       </div>
 
+      {/* Scope Policy Guidance */}
+      <div className="rounded-2xl bg-cyan-500/10 p-4 text-xs sm:text-sm text-cyan-100/90 flex items-start gap-3">
+        <Shield className="h-5 w-5 text-cyan-400 shrink-0 mt-0.5" />
+        <div>
+          <span className="font-semibold text-cyan-300">Scope Policy: </span>
+          Only configure instructor-approved testing targets or authorized sandbox environments. Scans outside
+          explicitly permitted boundaries are blocked by the backend scope engine.
+        </div>
+      </div>
+
       {/* Filter Toolbar */}
       <div className="flex items-center gap-3">
         <div className="relative flex-1 max-w-md">
-          <Search className="absolute left-3 top-2.5 h-4 w-4 text-slate-500" />
+          <Search className="pointer-events-none absolute left-3.5 top-2.5 h-4 w-4 text-slate-400" />
           <input
             type="text"
             placeholder="Search targets by name, URL, or description..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="w-full rounded-md border border-white/10 bg-[#11131A] py-2 pl-9 pr-4 text-xs text-slate-100 placeholder-slate-500 focus:border-sky-500/60 focus:outline-none focus:ring-1 focus:ring-sky-500/40"
+            className="w-full rounded-xl bg-surface-inset py-2 pl-10 pr-4 text-sm text-slate-100 placeholder-slate-500 transition-colors focus:bg-surface-elevated focus:outline-none focus:ring-2 focus:ring-cyan-500/30"
           />
         </div>
       </div>
@@ -73,66 +83,68 @@ export function TargetsPage() {
       )}
 
       {!isLoading && !error && filteredTargets.length > 0 && (
-        <div className="overflow-x-auto">
-          <table className="min-w-full border-collapse text-left text-xs">
-            <thead className="border-b border-white/10 text-[10px] font-semibold uppercase tracking-[0.12em] text-slate-500">
-              <tr>
-                <th className="px-3 py-2.5">Target Name</th>
-                <th className="px-3 py-2.5">Base URL</th>
-                <th className="px-3 py-2.5">Scope Rules</th>
-                <th className="px-3 py-2.5">Authorization Note</th>
-                <th className="px-3 py-2.5 text-right">Actions</th>
-              </tr>
-            </thead>
-            <tbody className="text-slate-300">
-              {filteredTargets.map((target) => (
-                <tr key={target.id} className="border-b border-white/[0.07] transition-colors hover:bg-white/[0.02]">
-                  <td className="px-3 py-3 font-medium text-slate-100">
-                    <Link
-                      to={`/targets/${target.id}`}
-                      className="text-cyan-400 hover:text-cyan-300 hover:underline"
-                    >
-                      {target.name}
-                    </Link>
-                    {target.description && (
-                      <p className="mt-0.5 line-clamp-1 text-[11px] font-normal text-slate-500">
-                        {target.description}
-                      </p>
-                    )}
-                  </td>
-                  <td className="px-3 py-3 font-mono text-[11px] tabular-nums text-slate-300">
-                    <span className="break-all">{target.base_url}</span>
-                  </td>
-                  <td className="px-3 py-3 font-mono text-[11px] tabular-nums">
-                    <Badge variant="neutral" size="sm" className="!rounded !border-white/10 !bg-white/[0.035] !px-1.5 !py-0.5 !text-[10px] !font-mono !font-normal !text-slate-400">
-                      {target.scope_items?.length || 0} items
-                    </Badge>
-                  </td>
-                  <td className="max-w-xs truncate px-3 py-3 text-[11px] text-slate-400">
-                    {target.authorization_note || "—"}
-                  </td>
-                  <td className="space-x-1 whitespace-nowrap px-3 py-2 text-right">
-                    <Link to={`/targets/${target.id}`}>
-                      <Button size="sm" variant="ghost" className="!h-7 !w-7 !rounded !p-0" title="View details and scope">
-                        <ExternalLink className="h-3.5 w-3.5" />
-                      </Button>
-                    </Link>
-                    <RequireRole roles={["admin", "assessor"]}>
-                      <Button
-                        size="sm"
-                        variant="ghost"
-                        onClick={() => setTargetToDelete(target)}
-                        className="!h-7 !w-7 !rounded !p-0 text-rose-400 hover:text-rose-300"
-                        title="Delete target"
-                      >
-                        <Trash2 className="h-3.5 w-3.5" />
-                      </Button>
-                    </RequireRole>
-                  </td>
+        <div className="rounded-2xl bg-surface overflow-hidden">
+          <div className="overflow-x-auto">
+            <table className="min-w-full text-left text-xs">
+              <thead className="bg-surface-inset text-slate-400">
+                <tr>
+                  <th className="px-5 py-3.5 font-semibold uppercase tracking-wider">Target Name</th>
+                  <th className="px-5 py-3.5 font-semibold uppercase tracking-wider">Base URL</th>
+                  <th className="px-5 py-3.5 font-semibold uppercase tracking-wider">Scope Rules</th>
+                  <th className="px-5 py-3.5 font-semibold uppercase tracking-wider">Authorization Note</th>
+                  <th className="px-5 py-3.5 font-semibold uppercase tracking-wider text-right">Actions</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody className="divide-y divide-white/[0.04] text-slate-300">
+                {filteredTargets.map((target) => (
+                  <tr key={target.id} className="transition-colors hover:bg-surface-elevated/60">
+                    <td className="px-5 py-3.5 font-medium text-slate-100">
+                      <Link
+                        to={`/targets/${target.id}`}
+                        className="text-sm font-semibold text-cyan-400 hover:text-cyan-300 hover:underline"
+                      >
+                        {target.name}
+                      </Link>
+                      {target.description && (
+                        <p className="mt-0.5 line-clamp-1 text-xs font-normal text-slate-400">
+                          {target.description}
+                        </p>
+                      )}
+                    </td>
+                    <td className="px-5 py-3.5 font-mono text-xs tabular-nums text-slate-300">
+                      <span className="break-all">{target.base_url}</span>
+                    </td>
+                    <td className="px-5 py-3.5 font-mono text-xs tabular-nums">
+                      <Badge variant="neutral" size="sm">
+                        {target.scope_items?.length || 0} items
+                      </Badge>
+                    </td>
+                    <td className="max-w-xs truncate px-5 py-3.5 text-xs text-slate-400">
+                      {target.authorization_note || "—"}
+                    </td>
+                    <td className="space-x-1 whitespace-nowrap px-5 py-3 text-right">
+                      <Link to={`/targets/${target.id}`}>
+                        <Button size="sm" variant="ghost" title="View details and scope">
+                          <ExternalLink className="h-3.5 w-3.5" />
+                        </Button>
+                      </Link>
+                      <RequireRole roles={["admin", "assessor"]}>
+                        <Button
+                          size="sm"
+                          variant="ghost"
+                          onClick={() => setTargetToDelete(target)}
+                          className="text-rose-400 hover:text-rose-300"
+                          title="Delete target"
+                        >
+                          <Trash2 className="h-3.5 w-3.5" />
+                        </Button>
+                      </RequireRole>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         </div>
       )}
 

@@ -128,11 +128,11 @@ export function UsersPage() {
   };
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-6 max-w-7xl mx-auto">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b border-slate-800 pb-5">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div className="space-y-1">
-          <h1 className="text-xl sm:text-2xl font-bold text-slate-100">User Management</h1>
+          <h1 className="text-2xl font-extrabold tracking-tight text-white">User Management</h1>
           <p className="text-xs sm:text-sm text-slate-400">
             Provision user accounts, configure role access privileges, and manage account statuses.
           </p>
@@ -143,49 +143,49 @@ export function UsersPage() {
       </div>
 
       {/* Users Table */}
-      <div className="rounded border border-slate-800 bg-slate-900/60 overflow-hidden">
+      <div className="rounded-2xl bg-surface overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
-            <thead className="bg-slate-950/70 border-b border-slate-800 text-slate-400">
+            <thead className="bg-surface-inset text-slate-400">
               <tr>
-                <th className="py-3 px-4 font-semibold uppercase tracking-wider">Name</th>
-                <th className="py-3 px-4 font-semibold uppercase tracking-wider">Email</th>
-                <th className="py-3 px-4 font-semibold uppercase tracking-wider">Role</th>
-                <th className="py-3 px-4 font-semibold uppercase tracking-wider">Status</th>
-                <th className="py-3 px-4 font-semibold uppercase tracking-wider">Created</th>
-                <th className="py-3 px-4 font-semibold uppercase tracking-wider text-right">Actions</th>
+                <th className="py-3.5 px-5 font-semibold uppercase tracking-wider">Name</th>
+                <th className="py-3.5 px-5 font-semibold uppercase tracking-wider">Email</th>
+                <th className="py-3.5 px-5 font-semibold uppercase tracking-wider">Role</th>
+                <th className="py-3.5 px-5 font-semibold uppercase tracking-wider">Status</th>
+                <th className="py-3.5 px-5 font-semibold uppercase tracking-wider">Created</th>
+                <th className="py-3.5 px-5 font-semibold uppercase tracking-wider text-right">Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-800 text-slate-300">
+            <tbody className="divide-y divide-white/[0.04] text-slate-300">
               {(users || []).map((u: UserRead) => {
                 const isSelf = u.id === currentUser?.id;
                 return (
-                  <tr key={u.id} className="hover:bg-slate-800/40 transition-colors">
-                    <td className="py-3 px-4 font-medium text-slate-100">
+                  <tr key={u.id} className="hover:bg-surface-elevated/60 transition-colors">
+                    <td className="py-3.5 px-5 font-medium text-slate-100">
                       {/* Untrusted content rendered purely as text */}
                       <span>{u.name}</span>
                       {isSelf && (
-                        <span className="ml-2 text-[10px] bg-cyan-950 text-cyan-300 border border-cyan-800 px-1.5 py-0.5 rounded">
+                        <span className="ml-2 text-xs bg-cyan-500/15 text-cyan-300 px-2 py-0.5 rounded-md font-semibold">
                           You
                         </span>
                       )}
                     </td>
-                    <td className="py-3 px-4 font-mono text-slate-400">{u.email}</td>
-                    <td className="py-3 px-4">{roleBadge(u.role)}</td>
-                    <td className="py-3 px-4">
+                    <td className="py-3.5 px-5 font-mono text-slate-400">{u.email}</td>
+                    <td className="py-3.5 px-5">{roleBadge(u.role)}</td>
+                    <td className="py-3.5 px-5">
                       {u.is_active ? (
                         <Badge size="sm" variant="success">Active</Badge>
                       ) : (
                         <Badge size="sm" variant="danger">Deactivated</Badge>
                       )}
                     </td>
-                    <td className="py-3 px-4 font-mono text-slate-500">
+                    <td className="py-3.5 px-5 font-mono text-slate-400 tabular-nums">
                       {new Date(u.created_at).toLocaleDateString()}
                     </td>
-                    <td className="py-3 px-4 text-right space-x-2">
+                    <td className="py-3.5 px-5 text-right space-x-2">
                       <Button
                         size="sm"
-                        variant="outline"
+                        variant="secondary"
                         onClick={() => {
                           setRoleUser(u);
                           setSelectedRole(u.role);
@@ -221,14 +221,14 @@ export function UsersPage() {
       >
         <form onSubmit={handleCreateSubmit} className="space-y-4">
           {createError && (
-            <div role="alert" className="p-3 rounded bg-rose-950/60 border border-rose-800 text-rose-200 text-xs">
+            <div role="alert" className="p-3.5 rounded-xl bg-rose-500/10 text-rose-200 text-xs">
               {createError}
             </div>
           )}
 
           <div className="space-y-3">
             <div>
-              <label htmlFor="user-name-input" className="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1">
+              <label htmlFor="user-name-input" className="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">
                 Full Name <span className="text-rose-400">*</span>
               </label>
               <input
@@ -239,12 +239,12 @@ export function UsersPage() {
                 required
                 value={newName}
                 onChange={(e) => setNewName(e.target.value)}
-                className="block w-full rounded-md border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-slate-100 placeholder-slate-500 shadow-sm focus:outline-none focus:ring-2 focus:ring-cyan-500"
+                className="block w-full rounded-xl bg-surface-inset px-3.5 py-2.5 text-sm text-slate-100 placeholder-slate-500 transition-colors focus:bg-surface-elevated focus:outline-none focus:ring-2 focus:ring-cyan-500/30"
               />
             </div>
 
             <div>
-              <label htmlFor="user-email-input" className="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1">
+              <label htmlFor="user-email-input" className="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">
                 Email Address <span className="text-rose-400">*</span>
               </label>
               <input
@@ -255,12 +255,12 @@ export function UsersPage() {
                 required
                 value={newEmail}
                 onChange={(e) => setNewEmail(e.target.value)}
-                className="block w-full rounded-md border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-slate-100 placeholder-slate-500 shadow-sm focus:outline-none focus:ring-2 focus:ring-cyan-500"
+                className="block w-full rounded-xl bg-surface-inset px-3.5 py-2.5 text-sm text-slate-100 placeholder-slate-500 transition-colors focus:bg-surface-elevated focus:outline-none focus:ring-2 focus:ring-cyan-500/30"
               />
             </div>
 
             <div>
-              <label htmlFor="user-password-input" className="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1">
+              <label htmlFor="user-password-input" className="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">
                 Password (min 12 characters) <span className="text-rose-400">*</span>
               </label>
               <input
@@ -271,9 +271,9 @@ export function UsersPage() {
                 required
                 value={newPassword}
                 onChange={(e) => setNewPassword(e.target.value)}
-                className="block w-full rounded-md border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-slate-100 placeholder-slate-500 shadow-sm focus:outline-none focus:ring-2 focus:ring-cyan-500"
+                className="block w-full rounded-xl bg-surface-inset px-3.5 py-2.5 text-sm text-slate-100 placeholder-slate-500 transition-colors focus:bg-surface-elevated focus:outline-none focus:ring-2 focus:ring-cyan-500/30"
               />
-              <p className="mt-1 text-[11px] text-slate-500">Must be at least 12 characters long.</p>
+              <p className="mt-1 text-xs text-slate-400">Must be at least 12 characters long.</p>
             </div>
           </div>
 
@@ -288,7 +288,7 @@ export function UsersPage() {
             ]}
           />
 
-          <div className="flex justify-end space-x-3 pt-3">
+          <div className="flex justify-end gap-3 pt-3">
             <Button type="button" variant="ghost" onClick={() => setIsCreateOpen(false)}>
               Cancel
             </Button>
@@ -313,13 +313,13 @@ export function UsersPage() {
         >
           <div className="space-y-4 text-xs">
             {roleError && (
-              <div role="alert" className="p-3 rounded bg-rose-950/60 border border-rose-800 text-rose-200">
+              <div role="alert" className="p-3.5 rounded-xl bg-rose-500/10 text-rose-200">
                 {roleError}
               </div>
             )}
 
             {roleUser.id === currentUser?.id && (
-              <div className="p-2.5 rounded bg-amber-950/40 border border-amber-800 text-amber-200">
+              <div className="p-3.5 rounded-xl bg-amber-500/10 text-amber-200">
                 Note: Demoting your own account from Admin will revoke your administrative access.
               </div>
             )}
@@ -335,7 +335,7 @@ export function UsersPage() {
               ]}
             />
 
-            <div className="flex justify-end space-x-3 pt-3">
+            <div className="flex justify-end gap-3 pt-3">
               <Button type="button" variant="ghost" onClick={() => setRoleUser(null)}>
                 Cancel
               </Button>
@@ -360,7 +360,7 @@ export function UsersPage() {
         >
           <div className="space-y-4 text-xs">
             {statusError && (
-              <div role="alert" className="p-3 rounded bg-rose-950/60 border border-rose-800 text-rose-200">
+              <div role="alert" className="p-3.5 rounded-xl bg-rose-500/10 text-rose-200">
                 {statusError}
               </div>
             )}
@@ -376,7 +376,7 @@ export function UsersPage() {
               </p>
             )}
 
-            <div className="flex justify-end space-x-3 pt-3">
+            <div className="flex justify-end gap-3 pt-3">
               <Button type="button" variant="ghost" onClick={() => setStatusUser(null)}>
                 Cancel
               </Button>

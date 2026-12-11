@@ -43,7 +43,7 @@ function ChartTooltip({ active, payload, label }: ChartTooltipProps) {
   const count = item.value ?? item.payload?.count ?? 0;
 
   return (
-    <div className="rounded-md border border-slate-700 bg-slate-900 px-2.5 py-1.5 text-xs text-slate-100 shadow-lg">
+    <div className="rounded-xl bg-surface-elevated px-3 py-2 text-xs text-slate-100 shadow-xl">
       <p className="font-semibold text-slate-100">{itemName}</p>
       <p className="text-slate-300 tabular-nums">
         {count} {Number(count) === 1 ? "finding" : "findings"}

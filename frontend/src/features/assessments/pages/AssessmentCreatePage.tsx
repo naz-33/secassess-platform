@@ -59,14 +59,14 @@ export function AssessmentCreatePage() {
 
   return (
     <div className="max-w-2xl mx-auto space-y-6">
-      <div className="border-b border-slate-800 pb-4">
-        <h1 className="text-2xl font-bold tracking-tight text-slate-100">Initialize New Assessment</h1>
+      <div>
+        <h1 className="text-2xl font-extrabold tracking-tight text-white">Initialize New Assessment</h1>
         <p className="text-sm text-slate-400 mt-1">
           Create an assessment cycle linked to an approved target environment.
         </p>
       </div>
 
-      <form onSubmit={handleSubmit} className="space-y-5 rounded-lg border border-slate-800 bg-slate-900/60 p-6">
+      <form onSubmit={handleSubmit} className="space-y-5 rounded-2xl bg-surface p-6">
         <Input
           label="Assessment Name"
           required
@@ -88,13 +88,13 @@ export function AssessmentCreatePage() {
         />
 
         {createMutation.isError && (
-          <div className="rounded-md border border-rose-900/50 bg-rose-950/20 p-3 text-xs text-rose-300 flex items-center space-x-2">
+          <div className="rounded-xl bg-rose-500/10 p-3 text-xs text-rose-300 flex items-center gap-2">
             <AlertCircle className="h-4 w-4 shrink-0 text-rose-400" />
             <span>{createMutation.error?.message || "Failed to create assessment."}</span>
           </div>
         )}
 
-        <div className="flex items-center justify-end space-x-3 pt-4 border-t border-slate-800">
+        <div className="flex items-center justify-end gap-3 pt-2">
           <Button type="button" variant="secondary" onClick={() => navigate("/assessments")}>
             Cancel
           </Button>

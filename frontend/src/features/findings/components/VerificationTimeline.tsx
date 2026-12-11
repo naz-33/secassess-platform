@@ -86,7 +86,7 @@ export function VerificationTimeline({ verifications }: VerificationTimelineProp
                   )}
 
                   {item.notes ? (
-                    <div className="mt-1.5 p-2 rounded bg-slate-950/70 border border-slate-800 text-xs text-slate-300 whitespace-pre-wrap font-sans">
+                    <div className="mt-1.5 p-3 rounded-xl bg-surface-inset text-xs text-slate-300 whitespace-pre-wrap font-sans">
                       {item.notes}
                     </div>
                   ) : (

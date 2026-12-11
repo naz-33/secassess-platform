@@ -27,17 +27,17 @@ export function AssessmentsPage() {
   });
 
   return (
-    <div className="space-y-6">
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b border-slate-800 pb-5">
+    <div className="space-y-6 max-w-7xl mx-auto">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-100">Security Assessments</h1>
-          <p className="text-sm text-slate-400 mt-1">
+          <h1 className="text-2xl font-extrabold tracking-tight text-white">Security Assessments</h1>
+          <p className="text-xs sm:text-sm text-slate-400 mt-1">
             Reconnaissance cycles, vulnerability evaluations, and test executions across approved targets.
           </p>
         </div>
         <RequireRole roles={["admin", "assessor"]}>
           <Link to="/assessments/new">
-            <Button size="sm" className="!rounded-md">
+            <Button size="sm">
               <Plus className="mr-1.5 h-3.5 w-3.5" />
               New Assessment
             </Button>
@@ -48,19 +48,19 @@ export function AssessmentsPage() {
       {/* Filter and Search Bar */}
       <div className="flex flex-col sm:flex-row gap-3">
         <div className="relative flex-1">
-          <Search className="absolute left-3 top-2.5 h-4 w-4 text-slate-500" />
+          <Search className="pointer-events-none absolute left-3.5 top-2.5 h-4 w-4 text-slate-400" />
           <input
             type="text"
             placeholder="Search assessments by name or target..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="w-full rounded-md border border-slate-700 bg-slate-900 pl-9 pr-4 py-2 text-sm text-slate-100 placeholder-slate-500 focus:border-cyan-500 focus:outline-none focus:ring-1 focus:ring-cyan-500"
+            className="w-full rounded-xl bg-surface-inset pl-10 pr-4 py-2 text-sm text-slate-100 placeholder-slate-500 transition-colors focus:bg-surface-elevated focus:outline-none focus:ring-2 focus:ring-cyan-500/30"
           />
         </div>
         <select
           value={targetFilter}
           onChange={(e) => setTargetFilter(e.target.value)}
-          className="rounded-md border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-slate-100 focus:border-cyan-500 focus:outline-none focus:ring-1 focus:ring-cyan-500"
+          className="rounded-xl bg-surface-inset px-3.5 py-2 text-sm text-slate-100 transition-colors focus:bg-surface-elevated focus:outline-none focus:ring-2 focus:ring-cyan-500/30"
         >
           <option value="all">All Targets</option>
           {targets?.map((t) => (
@@ -86,74 +86,76 @@ export function AssessmentsPage() {
       )}
 
       {!isLoading && !error && filteredAssessments.length > 0 && (
-        <div className="overflow-hidden rounded border border-slate-800 bg-slate-900/60 shadow">
-          <table className="min-w-full divide-y divide-slate-800 text-left text-sm">
-            <thead className="bg-slate-900 text-xs font-semibold uppercase tracking-wider text-slate-400">
-              <tr>
-                <th className="px-6 py-3.5">Assessment Name</th>
-                <th className="px-6 py-3.5">Associated Target</th>
-                <th className="px-6 py-3.5">Status</th>
-                <th className="px-6 py-3.5">Created At</th>
-                <th className="px-6 py-3.5 text-right">Actions</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-slate-800 text-slate-300">
-              {filteredAssessments.map((a) => {
-                const targetObj = targetMap.get(a.target_id);
-                const statusBadge = getAssessmentStatusBadge(a.status);
+        <div className="rounded-2xl bg-surface overflow-hidden">
+          <div className="overflow-x-auto">
+            <table className="min-w-full text-left text-xs">
+              <thead className="bg-surface-inset text-slate-400">
+                <tr>
+                  <th className="px-5 py-3.5 font-semibold uppercase tracking-wider">Assessment Name</th>
+                  <th className="px-5 py-3.5 font-semibold uppercase tracking-wider">Associated Target</th>
+                  <th className="px-5 py-3.5 font-semibold uppercase tracking-wider">Status</th>
+                  <th className="px-5 py-3.5 font-semibold uppercase tracking-wider">Created At</th>
+                  <th className="px-5 py-3.5 font-semibold uppercase tracking-wider text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-white/[0.04] text-slate-300">
+                {filteredAssessments.map((a) => {
+                  const targetObj = targetMap.get(a.target_id);
+                  const statusBadge = getAssessmentStatusBadge(a.status);
 
-                return (
-                  <tr key={a.id} className="hover:bg-slate-850/50 transition-colors">
-                    <td className="px-6 py-4 font-medium text-slate-100">
-                      <Link
-                        to={`/assessments/${a.id}`}
-                        className="text-cyan-400 hover:text-cyan-300 hover:underline"
-                      >
-                        {a.name}
-                      </Link>
-                    </td>
-                    <td className="px-6 py-4">
-                      {targetObj ? (
-                        <div>
-                          <Link
-                            to={`/targets/${targetObj.id}`}
-                            className="text-xs font-medium text-slate-300 hover:text-cyan-300 flex items-center space-x-1"
-                          >
-                            <ShieldCheck className="h-3.5 w-3.5 text-cyan-500 shrink-0" />
-                            <span>{targetObj.name}</span>
-                          </Link>
-                          <p className="text-[11px] font-mono text-slate-500 truncate max-w-xs">
-                            {targetObj.base_url}
-                          </p>
-                        </div>
-                      ) : (
-                        <span className="text-xs text-slate-500 font-mono">{a.target_id}</span>
-                      )}
-                    </td>
-                    <td className="px-6 py-4">
-                      <Badge variant={statusBadge.variant} size="sm">
-                        {statusBadge.label}
-                      </Badge>
-                    </td>
-                    <td className="px-6 py-4 text-xs text-slate-400 font-mono">
-                      <span className="flex items-center space-x-1.5">
-                        <Calendar className="h-3.5 w-3.5 text-slate-500" />
-                        <span>{new Date(a.created_at).toLocaleDateString()}</span>
-                      </span>
-                    </td>
-                    <td className="px-6 py-4 text-right">
-                      <Link to={`/assessments/${a.id}`}>
-                        <Button size="sm" variant="ghost" title="Open assessment workspace">
-                          <ExternalLink className="h-4 w-4 mr-1.5" />
-                          Open
-                        </Button>
-                      </Link>
-                    </td>
-                  </tr>
-                );
-              })}
-            </tbody>
-          </table>
+                  return (
+                    <tr key={a.id} className="hover:bg-surface-elevated/60 transition-colors">
+                      <td className="px-5 py-3.5 font-medium text-slate-100">
+                        <Link
+                          to={`/assessments/${a.id}`}
+                          className="text-sm font-semibold text-cyan-400 hover:text-cyan-300 hover:underline"
+                        >
+                          {a.name}
+                        </Link>
+                      </td>
+                      <td className="px-5 py-3.5">
+                        {targetObj ? (
+                          <div>
+                            <Link
+                              to={`/targets/${targetObj.id}`}
+                              className="text-xs font-medium text-slate-200 hover:text-cyan-300 flex items-center gap-1.5"
+                            >
+                              <ShieldCheck className="h-3.5 w-3.5 text-cyan-400 shrink-0" />
+                              <span>{targetObj.name}</span>
+                            </Link>
+                            <p className="text-xs font-mono text-slate-400 truncate max-w-xs mt-0.5">
+                              {targetObj.base_url}
+                            </p>
+                          </div>
+                        ) : (
+                          <span className="text-xs text-slate-500 font-mono">{a.target_id}</span>
+                        )}
+                      </td>
+                      <td className="px-5 py-3.5">
+                        <Badge variant={statusBadge.variant} size="sm">
+                          {statusBadge.label}
+                        </Badge>
+                      </td>
+                      <td className="px-5 py-3.5 text-xs text-slate-400 font-mono tabular-nums">
+                        <span className="flex items-center gap-1.5">
+                          <Calendar className="h-3.5 w-3.5 text-slate-500" />
+                          <span>{new Date(a.created_at).toLocaleDateString()}</span>
+                        </span>
+                      </td>
+                      <td className="px-5 py-3 text-right">
+                        <Link to={`/assessments/${a.id}`}>
+                          <Button size="sm" variant="ghost" title="Open assessment workspace">
+                            <ExternalLink className="h-3.5 w-3.5 mr-1.5" />
+                            Open
+                          </Button>
+                        </Link>
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
         </div>
       )}
     </div>
