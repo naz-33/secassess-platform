@@ -141,7 +141,7 @@ export function FindingDetailPage() {
           <RequireRole roles={["admin", "assessor"]}>
             <Button
               size="sm"
-              variant="outline"
+              variant="secondary"
               onClick={() => handleExplain(false)}
               disabled={!isAiConfigured || explainMutation.isPending || displayedExplainAnalysis?.status === "pending"}
               isLoading={explainMutation.isPending || displayedExplainAnalysis?.status === "pending"}
@@ -200,9 +200,9 @@ export function FindingDetailPage() {
       )}
 
       {/* Details Grid */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        {/* Left Column (2/3): Details, Remediation, Evidence */}
-        <div className="lg:col-span-2 space-y-6">
+      <div className="grid grid-cols-1 xl:grid-cols-12 gap-6">
+        {/* Left Column: Details, Remediation, Evidence */}
+        <div className="xl:col-span-7 space-y-6">
           {/* Finding Details Card */}
           <div className="rounded-2xl bg-surface p-6 space-y-4">
             <h2 className="text-sm font-bold uppercase tracking-wider text-slate-400">
@@ -262,8 +262,8 @@ export function FindingDetailPage() {
           <VerificationTimeline verifications={verifications || []} />
         </div>
 
-        {/* Right Column (1/3): Verification Actions & Severity */}
-        <div className="space-y-6">
+        {/* Right Column: Verification Actions & Severity */}
+        <div className="xl:col-span-5 space-y-6">
           {/* Verification Decision Form (Assessor/Admin only) */}
           <RequireRole
             roles={["admin", "assessor"]}

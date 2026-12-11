@@ -99,11 +99,11 @@ export function VerificationForm({ finding }: VerificationFormProps) {
           <legend className="text-xs font-semibold uppercase tracking-wider text-slate-400">
             Assessor Decision
           </legend>
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-1">
+          <div className="grid grid-cols-1 gap-2.5 pt-1">
             <label
-              className={`flex items-start p-3 rounded-xl cursor-pointer transition-colors ${
+              className={`flex items-start p-3.5 rounded-xl cursor-pointer transition-colors ${
                 decision === "confirmed"
-                  ? "bg-emerald-500/15 ring-2 ring-emerald-400/70 text-emerald-100"
+                  ? "bg-emerald-500/20 text-emerald-100"
                   : "bg-surface-inset text-slate-300 hover:bg-surface-elevated"
               }`}
             >
@@ -130,9 +130,9 @@ export function VerificationForm({ finding }: VerificationFormProps) {
             </label>
 
             <label
-              className={`flex items-start p-3 rounded-xl cursor-pointer transition-colors ${
+              className={`flex items-start p-3.5 rounded-xl cursor-pointer transition-colors ${
                 decision === "false_positive"
-                  ? "bg-surface-elevated ring-2 ring-slate-400/60 text-slate-100"
+                  ? "bg-surface-elevated text-slate-100"
                   : "bg-surface-inset text-slate-300 hover:bg-surface-elevated"
               }`}
             >
@@ -159,9 +159,9 @@ export function VerificationForm({ finding }: VerificationFormProps) {
             </label>
 
             <label
-              className={`flex items-start p-3 rounded-xl cursor-pointer transition-colors ${
+              className={`flex items-start p-3.5 rounded-xl cursor-pointer transition-colors ${
                 decision === "needs_testing"
-                  ? "bg-indigo-500/15 ring-2 ring-indigo-400/70 text-indigo-100"
+                  ? "bg-indigo-500/20 text-indigo-100"
                   : "bg-surface-inset text-slate-300 hover:bg-surface-elevated"
               }`}
             >
@@ -193,7 +193,7 @@ export function VerificationForm({ finding }: VerificationFormProps) {
         {cannotConfirmDueToEvidence && (
           <div
             role="alert"
-            className="p-3.5 rounded-xl border-l-4 border-amber-400 bg-amber-500/10 text-xs text-amber-200 flex items-start gap-2"
+            className="p-3.5 rounded-xl bg-amber-500/10 text-xs text-amber-200 flex items-start gap-2.5"
           >
             <ShieldAlert className="h-4 w-4 shrink-0 text-amber-400 mt-0.5" />
             <div>
@@ -246,7 +246,7 @@ export function VerificationForm({ finding }: VerificationFormProps) {
 
         {/* Field error banner */}
         {fieldError && (
-          <div role="alert" className="p-3 rounded-xl border-l-4 border-rose-400 bg-rose-500/10 text-xs text-rose-200 flex items-center gap-2">
+          <div role="alert" className="p-3.5 rounded-xl bg-rose-500/10 text-xs text-rose-200 flex items-center gap-2">
             <AlertCircle className="h-4 w-4 shrink-0" />
             <span>{fieldError}</span>
           </div>

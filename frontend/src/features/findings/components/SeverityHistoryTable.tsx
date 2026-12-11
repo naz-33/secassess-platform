@@ -14,14 +14,14 @@ export function SeverityHistoryTable({ history }: SeverityHistoryTableProps) {
 
   return (
     <div className="rounded-2xl bg-surface p-6 space-y-4">
-      <div className="flex items-center justify-between pb-1">
+      <div className="space-y-1 pb-1">
         <div className="flex items-center gap-2">
-          <GitCommit className="h-4 w-4 text-cyan-400" aria-hidden="true" />
+          <GitCommit className="h-4 w-4 shrink-0 text-cyan-400" aria-hidden="true" />
           <h2 className="text-sm font-bold text-slate-100">Severity Override History</h2>
         </div>
-        <span className="text-[11px] text-slate-400 font-medium">
+        <p className="text-xs text-slate-400">
           Chronological record of manual severity adjustments
-        </span>
+        </p>
       </div>
 
       {sorted.length === 0 ? (

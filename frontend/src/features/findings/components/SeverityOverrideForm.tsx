@@ -90,21 +90,25 @@ export function SeverityOverrideForm({ finding }: SeverityOverrideFormProps) {
 
   return (
     <div className="rounded-2xl bg-surface p-6 space-y-4">
-      <div className="flex items-center justify-between pb-1">
+      <div className="space-y-2.5 pb-1">
         <div className="flex items-center gap-2">
-          <Sliders className="h-4 w-4 text-cyan-400" aria-hidden="true" />
-          <h2 className="text-sm font-bold text-slate-100">Adjust Severity & CVSS</h2>
+          <Sliders className="h-4 w-4 shrink-0 text-cyan-400" aria-hidden="true" />
+          <h2 className="text-sm font-bold text-slate-100">Adjust Severity &amp; CVSS</h2>
         </div>
-        <div className="flex items-center gap-2 text-xs">
-          <span className="text-slate-400">Original:</span>
-          <SeverityBadge severity={finding.original_severity} />
-          <span className="text-slate-400 ml-1">Current Effective:</span>
-          <SeverityBadge severity={finding.effective_severity} />
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs">
+          <div className="flex items-center gap-1.5">
+            <span className="text-slate-400">Original:</span>
+            <SeverityBadge severity={finding.original_severity} />
+          </div>
+          <div className="flex items-center gap-1.5">
+            <span className="text-slate-400">Current Effective:</span>
+            <SeverityBadge severity={finding.effective_severity} />
+          </div>
         </div>
       </div>
 
       <form onSubmit={handlePreSubmit} className="space-y-4">
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <Select
             label="New Effective Severity"
             value={severity}
@@ -129,12 +133,14 @@ export function SeverityOverrideForm({ finding }: SeverityOverrideFormProps) {
             placeholder="e.g. 7.5"
           />
 
-          <Input
-            label="CVSS v3.1 Vector"
-            value={cvssVector}
-            onChange={(e) => setCvssVector(e.target.value)}
-            placeholder="CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N"
-          />
+          <div className="sm:col-span-2">
+            <Input
+              label="CVSS v3.1 Vector"
+              value={cvssVector}
+              onChange={(e) => setCvssVector(e.target.value)}
+              placeholder="CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N"
+            />
+          </div>
         </div>
 
         <div>
@@ -152,7 +158,7 @@ export function SeverityOverrideForm({ finding }: SeverityOverrideFormProps) {
         </div>
 
         {errorMsg && (
-          <div role="alert" className="p-3 rounded-xl border-l-4 border-rose-400 bg-rose-500/10 text-xs text-rose-200 flex items-center gap-2">
+          <div role="alert" className="p-3.5 rounded-xl bg-rose-500/10 text-xs text-rose-200 flex items-center gap-2">
             <AlertCircle className="h-4 w-4 shrink-0" />
             <span>{errorMsg}</span>
           </div>
@@ -161,7 +167,7 @@ export function SeverityOverrideForm({ finding }: SeverityOverrideFormProps) {
         <div className="flex justify-end pt-1">
           <Button
             type="submit"
-            variant="outline"
+            variant="secondary"
             disabled={updateSeverityMutation.isPending}
             isLoading={updateSeverityMutation.isPending}
           >
