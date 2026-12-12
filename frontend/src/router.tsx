@@ -69,7 +69,7 @@ export const router = createBrowserRouter([
     children: [
       {
         index: true,
-        element: <Navigate to="/targets" replace />,
+        element: <Navigate to="/dashboard" replace />,
       },
       {
         path: "targets",
