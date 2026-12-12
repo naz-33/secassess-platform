@@ -26,9 +26,6 @@ export function ReportsPage() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div className="space-y-1">
-          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-cyan-700 dark:text-cyan-400">
-            Reporting Hub
-          </p>
           <h1 className="text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white">
             Assessment Reports
           </h1>
